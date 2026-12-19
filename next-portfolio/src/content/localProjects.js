@@ -176,6 +176,34 @@ const LOCAL_PROJECTS = [
     ],
   },
   {
+    slug: "event-poster-design",
+    title: "Event & Poster Design",
+    tagline: "Posters, teasers and merch for college theatre and photography events",
+    category: "DESIGN",
+    featured: true,
+    cover: ["cover.jpg", 1280, 1600],
+    client: "Ehsaas Dramatics Society & the college photography club",
+    role: "Poster Design",
+    year: "2024–2025",
+    objective:
+      "The college dramatics society and photography club needed posters that would get students to show up: audition calls, teasers, main event posters, festive greetings and merch.",
+    engineering:
+      "Every piece starts from one idea and a matching style. Dramanite '25 runs from black-and-white Hindi cinema teasers with a heavy Devanagari logotype to a cartoon-collage main poster. The Ehsaas auditions poster is styled as a Mumbai boarding pass, Dramanite Auditions borrows mid-century film posters, and Fables in Focus uses a split-tile portrait in teal and red.",
+    result:
+      "A full year of event graphics, from audition calls to the main festival poster, plus a T-shirt design for Ehsaas.",
+    software: ["Photoshop"],
+    gallery: [
+      ["fables.jpg", 1600, 1600, "Fables in Focus photography event poster"],
+      ["dramanite-flex.jpg", 1600, 1200, "Dramanite '25 main event poster", "Dramanite '25 — main poster"],
+      ["dramanite-teaser.jpg", 1280, 1600, "Dramanite coming soon teaser", "Dramanite '25 — teaser"],
+      ["dramanite-coming-soon.jpg", 1280, 1600, "Dramanite illustrated coming soon poster", "Dramanite '25 — teaser"],
+      ["ehsaas-auditions.jpg", 1280, 1600, "Ehsaas auditions poster styled as a boarding pass"],
+      ["utkrisht.jpg", 1600, 1066, "Utkrisht photography event cover"],
+      ["eid.jpg", 1280, 1600, "Eid-e-Milad greeting"],
+      ["ehsaas-merch.jpg", 1267, 1600, "Ehsaas T-shirt design"],
+    ],
+  },
+  {
     slug: "goswagger-tee-designs",
     title: "GoSwagger — Tee Designs",
     tagline: "Illustrated print designs and mockups",
