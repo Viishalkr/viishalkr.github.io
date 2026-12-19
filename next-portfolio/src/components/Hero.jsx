@@ -97,7 +97,7 @@ export default function Hero({ tagline }) {
         <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
           <div ref={mediaRef} className="w-full max-w-[400px] aspect-[4/5] bg-zinc-100 rounded-2xl overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.15)] relative group will-change-transform">
             <Image
-              src="/assets/work/photography/hero.jpg"
+              src="/assets/profile.jpg"
               alt="Portrait of Vishal Kumar"
               fill
               preload
