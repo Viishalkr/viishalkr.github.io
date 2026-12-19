@@ -39,7 +39,7 @@ Open `/studio`, create a **Project**, fill in the title, click **Generate** for 
 
 ### Projects stored in code
 
-Newer work (Doerte, Verasana, Lenzzz, Turtle Time Farms, Matrix Trade Institute, SheRocks, GoSwagger, Shopfloor, kashreyy, NuVista AI and the NYC Engraving Reel) is stored in `src/content/localProjects.js`, with its images and videos in `public/work/<slug>/`. These projects appear before the Sanity ones, in the order listed. To move one into Studio, create it there with the same slug, then delete its entry from the file; the Sanity version takes over automatically. `FEATURED_SANITY_SLUGS` in the same file features Sanity projects among them.
+Newer work (Doerte, Verasana, Lenzzz, Turtle Time Farms, Matrix Trade Institute, My Seven Evil Exes, GoSwagger, Shopfloor, kashreyy and NuVista AI) is stored in `src/content/localProjects.js`, with its images and videos in `public/work/<slug>/`. These projects appear before the Sanity ones, in the order listed. To move one into Studio, create it there with the same slug, then delete its entry from the file; the Sanity version takes over automatically. `FEATURED_SANITY_SLUGS` in the same file features Sanity projects among them.
 
 **Photography** projects don't appear in the main work grid. They're shown in the **Extra Skills** section further down the home page.
 

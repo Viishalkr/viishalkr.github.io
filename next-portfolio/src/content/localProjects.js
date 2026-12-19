@@ -41,6 +41,36 @@ const LOCAL_PROJECTS = [
     ],
   },
   {
+    slug: "my-seven-evil-exes",
+    title: "My Seven Evil Exes — Short Film Series",
+    tagline: "A personal short film series, written and directed by me",
+    category: "VIDEO",
+    featured: true,
+    cover: ["cover.jpg", 1080, 1350],
+    video: true,
+    client: "Personal project",
+    role: "Writer, Director, Editor & Poster Design",
+    year: "2026",
+    objective:
+      "A Hindi short film series where each episode tells one relationship story, based on true events. I wanted every episode to feel like its own small film, with its own look and its own poster.",
+    engineering:
+      "I wrote, shot, directed and edited each episode, graded every one to its own mood, from neon pink and purple to warm café light, and wrote the handwritten-style subtitles. The series poster uses halftone eyes, torn paper and a stacked red-and-black title, and each episode gets a minimal poster of its own.",
+    result:
+      "Episode 1, “Koi Iktara”, and Episode 2, “Chand”, are finished, with a series poster in four variations and episode posters for Chand and Payal.",
+    software: ["Premiere Pro", "Photoshop"],
+    gallery: [
+      ["p3.jpg", 1080, 1350, "My Seven Evil Exes poster, halftone version"],
+      ["p1.jpg", 1080, 1350, "My Seven Evil Exes poster, red version"],
+      ["p4.jpg", 1080, 1350, "My Seven Evil Exes poster, dark version"],
+      ["chand.jpg", 900, 1600, "Chand episode poster"],
+      ["payal.jpg", 900, 1600, "Payal episode poster"],
+      ["ep1.jpg", 640, 480, "Still from Episode 1, Koi Iktara", "EP 1 — Koi Iktara"],
+      ["s30.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
+      ["s100.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
+      ["s130.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
+    ],
+  },
+  {
     slug: "verasana-training-videos",
     title: "Verasana — Sales Training Videos",
     tagline: "Training series for automotive service teams",
@@ -271,46 +301,6 @@ const LOCAL_PROJECTS = [
       ["g13.jpg", 1280, 720, "Tyre wear title card"],
       ["g23.jpg", 1280, 720, "Subframe title card"],
       ["g33.jpg", 1280, 720, "Steering system title card"],
-    ],
-  },
-  {
-    slug: "sherocks-diamonds",
-    title: "SheRocks Diamonds — Jewellery Reels",
-    tagline: "AI product video and social design for a jewellery brand",
-    category: "VIDEO",
-    cover: ["cover.jpg", 720, 1280],
-    video: true,
-    client: "SheRocks Diamonds",
-    role: "AI Video & Design",
-    year: "2026",
-    objective:
-      "SheRocks sells diamond jewellery by appointment. It wanted vertical reels that show the pieces being worn, plus posts that bring people to book a call.",
-    engineering:
-      "Generated soft, natural-light shots of the jewellery being worn, cut them into short vertical reels, and designed matching story graphics in the brand's black and pink.",
-    result: "A set of vertical reels and a “Book a Call” story design.",
-    software: ["AI video generation", "Premiere Pro", "Photoshop"],
-    gallery: [
-      ["promo.jpg", 788, 1400, "SheRocks Book a Call story design"],
-      ["g1.jpg", 720, 1280, "Diamond earring close-up"],
-    ],
-  },
-  {
-    slug: "nyc-engraving-reel",
-    title: "NYC Engraving Reel",
-    tagline: "Experimental animation",
-    category: "VIDEO",
-    cover: ["cover.jpg", 1600, 1199],
-    video: true,
-    role: "Concept, Animation & Edit",
-    year: "2026",
-    objective: "A personal experiment: bring old engraving-style illustrations of New York to life.",
-    engineering:
-      "Collected engraving-style artwork, cut out each element and animated the layers as a moving collage, with its own sound design.",
-    result: "A 49-second experimental reel.",
-    gallery: [
-      ["g4.jpg", 1600, 1199, "NYC Engraving Reel frame"],
-      ["g25.jpg", 1600, 1199, "NYC Engraving Reel frame"],
-      ["g40.jpg", 1600, 1199, "NYC Engraving Reel frame"],
     ],
   },
 ];
