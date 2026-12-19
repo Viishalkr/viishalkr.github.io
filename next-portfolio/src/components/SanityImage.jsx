@@ -13,7 +13,10 @@ function sanityLoader({ src, width, quality }) {
   return url.toString();
 }
 
+// Images in /public (projects stored in code) go through Next.js's own
+// optimizer; Sanity images use the CDN loader above.
 export default function SanityImage(props) {
+  const isSanity = typeof props.src === "string" && props.src.startsWith("https://cdn.sanity.io/");
   // eslint-disable-next-line jsx-a11y/alt-text -- alt is passed through props
-  return <Image loader={sanityLoader} {...props} />;
+  return isSanity ? <Image loader={sanityLoader} {...props} /> : <Image {...props} />;
 }

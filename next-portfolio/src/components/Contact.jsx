@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 
 const DEFAULT_PROJECT_TYPES = [
+  "Brand identity & design",
+  "Social media content",
+  "Motion graphics / reels",
+  "Video editing",
   "Photography",
-  "Brand film / video",
-  "Event coverage",
-  "Design & identity",
   "Something else",
 ];
 
@@ -82,7 +83,7 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
       id="contact"
       className="bg-zinc-950 text-white py-24 md:py-32 px-6 md:px-12 relative z-20 scroll-mt-16 selection:bg-white selection:text-black"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-24">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-x-8 xl:gap-x-16">
         <div className="lg:col-span-5">
           <p className="text-xs font-bold tracking-[0.3em] uppercase text-zinc-500 mb-6">{"// CONTACT"}</p>
           <h2 className="text-4xl md:text-6xl font-black tracking-tighter uppercase leading-[0.9] mb-8">

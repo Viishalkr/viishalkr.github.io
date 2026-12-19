@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
 
-export const alt = "Vishal Kumar — Visual Director. Photography, film and design.";
+export const alt = "Vishal Kumar — Designer & Video Editor. Brand design, motion and video.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,7 +34,7 @@ export default async function Image() {
           }}
         >
           <div style={{ fontSize: 22, letterSpacing: 6, color: "#a1a1aa", marginBottom: 28 }}>
-            PHOTOGRAPHY · FILM · DESIGN
+            DESIGN · MOTION · VIDEO
           </div>
           <div style={{ fontSize: 120, fontWeight: 900, lineHeight: 0.9, letterSpacing: -4 }}>
             VISHAL

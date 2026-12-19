@@ -1,16 +1,10 @@
-import { sanityFetch } from "../sanity/lib/fetch";
-import { PROJECT_SLUGS_QUERY } from "../sanity/lib/queries";
+import { getProjectSlugs } from "../lib/projects";
 import { SITE_URL } from "../lib/site";
 
 export const revalidate = 3600;
 
 export default async function sitemap() {
-  let projects = [];
-  try {
-    projects = (await sanityFetch(PROJECT_SLUGS_QUERY)) ?? [];
-  } catch (error) {
-    console.error("Error building sitemap:", error);
-  }
+  const projects = await getProjectSlugs();
 
   return [
     {

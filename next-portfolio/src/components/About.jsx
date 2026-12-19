@@ -39,7 +39,7 @@ export default function About() {
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-x-8 xl:gap-x-16">
 
           {/* Left — Text */}
           <div className="lg:col-span-7">
@@ -48,18 +48,18 @@ export default function About() {
             </p>
 
             <h2 className="about-reveal text-4xl md:text-6xl font-black tracking-tighter uppercase leading-[0.9] mb-12 text-black">
-              I shoot, direct,<br />and design.
+              I design, animate<br />and edit.
             </h2>
 
             <div className="about-reveal space-y-6 text-base md:text-lg text-zinc-600 font-medium leading-relaxed max-w-2xl">
               <p>
-                I&apos;m a visual director working across photography, film, and brand design. My work spans editorial shoots, short film production, motion graphics, and identity systems — whatever the brief demands.
+                I&apos;m a designer and video editor. I build brand identities and social launches for agencies, make product reels and motion graphics for brands, and edit long-form YouTube explainers — from the first frame to the final export.
               </p>
               <p>
-                I got into this through genuine obsession — running the photography club, coordinating short films, leading creative for a 10,000-person college festival. That&apos;s where I learned that the best creative work isn&apos;t accidental. It&apos;s directed.
+                I got into this through genuine obsession — running the photography club, coordinating short films, leading creative for a 10,000-person college festival. Today I work with clients like NuVista AI, GoSwagger, Shopfloor and kashreyy, and I use AI image and video tools alongside After Effects, Premiere Pro and Photoshop.
               </p>
               <p>
-                Right now I&apos;m open to commissions globally — brand campaigns, visual identities, video production, and creative direction.
+                Right now I&apos;m open to commissions globally — brand identities, social content, motion design and video editing.
               </p>
             </div>
           </div>
@@ -71,12 +71,12 @@ export default function About() {
 
               <div className="grid grid-cols-2 gap-x-8 gap-y-6 text-xs font-bold tracking-widest uppercase">
                 <div>
-                  <p className="text-black mb-2">{"// VISUAL"}</p>
+                  <p className="text-black mb-2">{"// MOTION & VIDEO"}</p>
                   <ul className="space-y-2 text-zinc-500 font-medium tracking-wide normal-case text-sm">
-                    <li>Photography</li>
-                    <li>Short Film & Video</li>
+                    <li>Video Editing</li>
                     <li>Motion Graphics</li>
-                    <li>Creative Direction</li>
+                    <li>Product Reels</li>
+                    <li>AI Video</li>
                   </ul>
                 </div>
 
@@ -84,9 +84,19 @@ export default function About() {
                   <p className="text-black mb-2">{"// DESIGN"}</p>
                   <ul className="space-y-2 text-zinc-500 font-medium tracking-wide normal-case text-sm">
                     <li>Brand Identity</li>
-                    <li>Graphic Design</li>
-                    <li>Event Creatives</li>
                     <li>Social Media Design</li>
+                    <li>Print & Merch Design</li>
+                    <li>Character Design</li>
+                  </ul>
+                </div>
+
+                <div className="col-span-2">
+                  <p className="text-black mb-2">{"// EXTRA SKILLS"}</p>
+                  <ul className="space-y-2 text-zinc-500 font-medium tracking-wide normal-case text-sm">
+                    <li>
+                      <a href="#extra-skills" className="underline underline-offset-4 decoration-zinc-300 hover:text-black">Photography</a>
+                      {" · Storyboarding · Creative Direction"}
+                    </li>
                   </ul>
                 </div>
               </div>

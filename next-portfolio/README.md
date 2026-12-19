@@ -37,6 +37,12 @@ Open `/studio`, create a **Project**, fill in the title, click **Generate** for 
 - **The Result / Result Numbers / Gallery:** extra case-study content shown on the project page when filled in.
 - **Testimonials:** create **Testimonial** documents in Studio. The "Kind Words" section appears on the home page once at least one exists.
 
+### Projects stored in code
+
+Newer work (Doerte, GoSwagger, Shopfloor, kashreyy, NuVista AI and the NYC Engraving Reel) is stored in `src/content/localProjects.js`, with its images and videos in `public/work/<slug>/`. These projects appear before the Sanity ones, in the order listed. To move one into Studio, create it there with the same slug, then delete its entry from the file; the Sanity version takes over automatically. `FEATURED_SANITY_SLUGS` in the same file features Sanity projects among them.
+
+**Photography** projects don't appear in the main work grid. They're shown in the **Extra Skills** section further down the home page.
+
 ## Site Settings
 
 **Site Settings** (top of Studio) holds site-wide content. Each home page section stays hidden until its fields are filled in:

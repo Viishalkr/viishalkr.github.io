@@ -61,7 +61,7 @@ export default function Hero({ tagline }) {
         <div className="lg:col-span-7">
           <div className="overflow-hidden mb-6">
             <p className="reveal-text text-xs font-bold tracking-[0.3em] uppercase text-zinc-400">
-              PHOTOGRAPHY · FILM · DESIGN
+              DESIGN · MOTION · VIDEO
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export default function Hero({ tagline }) {
             />
             <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
             <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <p className="text-xs font-bold tracking-widest uppercase text-zinc-300 mb-1">Visual Director</p>
+              <p className="text-xs font-bold tracking-widest uppercase text-zinc-300 mb-1">Designer & Video Editor</p>
               <p className="text-xl font-bold tracking-tight">Vishal Kumar</p>
             </div>
           </div>
@@ -117,11 +117,11 @@ export default function Hero({ tagline }) {
       {/* Bottom Bar */}
       <div className="relative z-10 max-w-7xl mx-auto w-full border-t border-zinc-200 pt-8 flex flex-wrap gap-y-4 justify-between items-center text-xs font-bold tracking-widest uppercase text-zinc-500 mt-20">
         <div className="flex gap-4 md:gap-8 flex-wrap">
-          <span>PHOTOGRAPHY</span>
+          <span>BRAND DESIGN</span>
           <span className="hidden md:inline">•</span>
-          <span>VIDEOGRAPHY</span>
+          <span>MOTION GRAPHICS</span>
           <span className="hidden md:inline">•</span>
-          <span>DIGITAL DESIGN</span>
+          <span>VIDEO EDITING</span>
         </div>
         <div className="text-zinc-400">
           AVAILABLE FOR COMMISSIONS // © 2026

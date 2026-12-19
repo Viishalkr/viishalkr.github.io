@@ -13,12 +13,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TABS = [
   { value: "ALL", label: "All" },
-  { value: "PHOTOGRAPHY", label: "Photo" },
   { value: "DESIGN", label: "Design" },
-  { value: "VIDEO", label: "Video" },
+  { value: "VIDEO", label: "Motion & Video" },
 ];
 
-export default function PortfolioGrid({ projects = [] }) {
+// Photography projects are shown in the Extra Skills section instead.
+export default function PortfolioGrid({ projects: allProjects = [] }) {
+  const projects = allProjects.filter((p) => p.category !== "PHOTOGRAPHY");
   const [activeTab, setActiveTab] = useState("ALL");
   const [showAll, setShowAll] = useState(false);
   const containerRef = useRef(null);
@@ -53,10 +54,10 @@ export default function PortfolioGrid({ projects = [] }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div>
             <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase">SELECTED WORK</h2>
-            <p className="text-zinc-500 mt-4 text-lg font-medium">Visual concepts, digital layouts, and motion.</p>
+            <p className="text-zinc-500 mt-4 text-lg font-medium">Brand design, social content, motion and video.</p>
           </div>
 
-          <div className="flex gap-6 text-sm font-bold tracking-wide text-zinc-400">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold tracking-wide text-zinc-400">
             {TABS.map((tab) => (
               <button
                 key={tab.value}
@@ -114,7 +115,7 @@ export default function PortfolioGrid({ projects = [] }) {
                       {item.title}
                     </h3>
                     <p className="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-zinc-400">
-                      {item.category} {item.tagline && `// ${item.tagline}`}
+                      {item.category === "VIDEO" ? "MOTION & VIDEO" : item.category} {item.tagline && `// ${item.tagline}`}
                     </p>
                   </div>
 

@@ -1,26 +1,15 @@
 import Link from "next/link";
 import SanityImage from "../../../components/SanityImage";
 import { notFound } from "next/navigation";
-import { sanityFetch } from "../../../sanity/lib/fetch";
-import { PROJECT_QUERY, PROJECT_SLUGS_QUERY } from "../../../sanity/lib/queries";
+import { getProject, getProjectSlugs } from "../../../lib/projects";
 
 export const revalidate = 60;
 
-async function getAllSlugs() {
-  try {
-    return (await sanityFetch(PROJECT_SLUGS_QUERY)) ?? [];
-  } catch {
-    return [];
-  }
-}
+const getAllSlugs = getProjectSlugs;
 
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
   return slugs.map(({ slug }) => ({ slug }));
-}
-
-async function getProject(slug) {
-  return sanityFetch(PROJECT_QUERY, { slug });
 }
 
 export async function generateMetadata({ params }) {
@@ -58,7 +47,7 @@ export default async function CaseStudy({ params }) {
   if (!project) notFound();
 
   const details = [
-    { label: "Category", value: project.category },
+    { label: "Category", value: project.category === "PHOTOGRAPHY" ? "Photography (extra skill)" : project.category },
     project.client && { label: "Client", value: project.client },
     project.role && { label: "Role", value: project.role },
     project.year && { label: "Year", value: project.year },
@@ -84,7 +73,7 @@ export default async function CaseStudy({ params }) {
       <div className="max-w-7xl mx-auto px-6 md:px-12 animate-fade-in-up">
 
         <div className="mb-16 md:mb-24">
-          <Link href="/#work" className="text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-black transition-colors flex items-center gap-2 w-fit">
+          <Link href={project.category === "PHOTOGRAPHY" ? "/#extra-skills" : "/#work"} className="text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-black transition-colors flex items-center gap-2 w-fit">
             <span>←</span> Back to Index
           </Link>
         </div>

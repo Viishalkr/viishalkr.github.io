@@ -2,6 +2,7 @@ import Hero from "../components/Hero";
 import Showreel from "../components/Showreel";
 import ClientLogos from "../components/ClientLogos";
 import PortfolioGrid from "../components/PortfolioGrid";
+import ExtraSkills from "../components/ExtraSkills";
 import Services from "../components/Services";
 import Process from "../components/Process";
 import About from "../components/About";
@@ -9,7 +10,8 @@ import Testimonials from "../components/Testimonials";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import { sanityFetch } from "../sanity/lib/fetch";
-import { PROJECTS_QUERY, TESTIMONIALS_QUERY, SETTINGS_QUERY } from "../sanity/lib/queries";
+import { TESTIMONIALS_QUERY, SETTINGS_QUERY } from "../sanity/lib/queries";
+import { getProjects, isPhotography } from "../lib/projects";
 import { resolveSettings } from "../lib/site";
 
 export const revalidate = 60;
@@ -25,7 +27,7 @@ async function safeFetch(query, fallback) {
 
 export default async function Home() {
   const [projects, testimonials, rawSettings] = await Promise.all([
-    safeFetch(PROJECTS_QUERY, []),
+    getProjects(),
     safeFetch(TESTIMONIALS_QUERY, []),
     safeFetch(SETTINGS_QUERY, null),
   ]);
@@ -42,6 +44,7 @@ export default async function Home() {
       <Services services={settings.services} />
       <Process steps={settings.processSteps} />
       <About />
+      <ExtraSkills photos={projects.filter(isPhotography)} />
       <Testimonials testimonials={testimonials} />
       <Contact
         email={settings.email}
