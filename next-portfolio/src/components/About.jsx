@@ -56,7 +56,7 @@ export default function About() {
                 I&apos;m a designer and video editor. I build brand identities and social launches for agencies, make motion graphics for brands, and edit long-form YouTube explainers — from the first frame to the final export.
               </p>
               <p>
-                I got into this through genuine obsession — running the photography club, coordinating short films, leading creative for a 10,000-person college festival. Today I work with clients like NuVista AI, GoSwagger, Shopfloor and kashreyy, and I use AI image and video tools alongside After Effects, Premiere Pro and Photoshop.
+                I got into this through genuine obsession — running the photography club, coordinating short films, leading creative for a 10,000-person college festival. Today I work with clients like NuVista AI, Verasana, GoSwagger, Lenzzz, Shopfloor and kashreyy, and I use AI image and video tools alongside After Effects, Premiere Pro and Photoshop.
               </p>
               <p>
                 Right now I&apos;m open to commissions globally — brand identities, social content, motion design and video editing.

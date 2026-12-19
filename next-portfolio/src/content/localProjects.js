@@ -41,6 +41,31 @@ const LOCAL_PROJECTS = [
     ],
   },
   {
+    slug: "verasana-training-videos",
+    title: "Verasana — Sales Training Videos",
+    tagline: "Training series for automotive service teams",
+    category: "VIDEO",
+    featured: true,
+    cover: ["cover.jpg", 1600, 899],
+    video: true,
+    client: "Verasana",
+    role: "Video Editor & Motion Design",
+    year: "2026",
+    objective:
+      "Verasana trains automotive service advisors. It needed a series of short lessons that teach a value-first way of talking to customers about tyres, brakes and repairs.",
+    engineering:
+      "Each lesson combines an AI presenter in a service-centre setting, product shots, animated title cards in Verasana's navy and gold, and burned-in captions. A logo sting and app walkthroughs keep the series consistent with the Verasana Go platform.",
+    result:
+      "A multi-part course covering value before price, why the conversation works and practical application, along with app tutorials and the AutoNation University onboarding series.",
+    software: ["Premiere Pro", "After Effects", "AI video generation"],
+    gallery: [
+      ["f8.jpg", 1600, 899, "Practical Application title card"],
+      ["f15.jpg", 1600, 899, "Two tyres compared side by side"],
+      ["logo.jpg", 1600, 899, "Verasana logo animation"],
+      ["app.jpg", 1280, 720, "Verasana Go app walkthrough"],
+    ],
+  },
+  {
     slug: "shopfloor-agency-brand",
     title: "Shopfloor — Brand & Launch Carousel",
     tagline: "Identity and social launch for a manufacturing marketing agency",
@@ -64,6 +89,30 @@ const LOCAL_PROJECTS = [
       ["slide-3.jpg", 1080, 1350, "Carousel slide 3"],
       ["slide-4.jpg", 1080, 1350, "Carousel slide 4"],
       ["slide-5.jpg", 1080, 1350, "Carousel slide 5"],
+    ],
+  },
+  {
+    slug: "lenzzz-brand-merch",
+    title: "Lenzzz — Merch & Vehicle Graphics",
+    tagline: "Branded apparel, gear and van wraps for a data company",
+    category: "DESIGN",
+    featured: true,
+    cover: ["cover.jpg", 1600, 1066],
+    client: "Lenzzz",
+    role: "Brand & Merch Design",
+    year: "2026",
+    objective:
+      "Lenzzz wanted its brand on everything its team wears and drives, from t-shirts to a Sprinter van, without losing the clean, premium look of the logo.",
+    engineering:
+      "Built a navy-and-gold system around the tagline “Right Data. Right Place. All the Time.”, with a dotted gradient and a single gold accent line. Each item has a presentation board with front, back and detail views, specs, colours and sizes.",
+    result:
+      "Presentation boards for a full merch range (t-shirt, hoodie, windbreaker, drinkware, bags and stationery) and magnetic vehicle graphics for a van and a bus boat.",
+    software: ["Photoshop", "AI image generation"],
+    gallery: [
+      ["g2.jpg", 1600, 1066, "Lenzzz merch range"],
+      ["g3.jpg", 1600, 1066, "Lenzzz premium t-shirt board"],
+      ["g4.jpg", 1600, 1066, "Lenzzz premium hoodie board"],
+      ["g5.jpg", 1600, 1066, "Lenzzz windbreaker board"],
     ],
   },
   {
@@ -177,6 +226,72 @@ const LOCAL_PROJECTS = [
       ["g3.jpg", 1600, 899, "Announcement frame"],
       ["g8.jpg", 1600, 899, "Announcement frame"],
       ["g16.jpg", 1600, 899, "Announcement frame"],
+    ],
+  },
+  {
+    slug: "turtle-time-farms-merch",
+    title: "Turtle Time Farms — Merch Collection",
+    tagline: "Outdoor apparel and vehicle graphics for a farm in Mentone, Alabama",
+    category: "DESIGN",
+    cover: ["cover.jpg", 1600, 1066],
+    client: "Turtle Time Farms",
+    role: "Brand & Merch Design",
+    year: "2026",
+    objective:
+      "Turn the Turtle Time Farms logo into a merch line that feels outdoorsy, calm and made to last: “Live slow. Stay curious.”",
+    engineering:
+      "Worked in a sage, forest-green and cream palette with mountain and pine illustrations. Designed polos, a windbreaker, hats, drinkware, bags and camping gear, plus magnetic panels for a van and a bus boat, each shown on a lifestyle board.",
+    result: "A full collection of product boards and a vehicle graphics package.",
+    software: ["Photoshop", "AI image generation"],
+    gallery: [
+      ["g1.jpg", 1600, 1280, "Turtle Time Farms windbreaker board"],
+      ["g4.jpg", 1600, 1280, "Turtle Time Farms polo shirt"],
+      ["g5.jpg", 1600, 1280, "Turtle Time Farms merch range"],
+      ["g3.jpg", 1600, 1066, "Turtle Time Farms vehicle graphics"],
+    ],
+  },
+  {
+    slug: "matrix-trade-explainers",
+    title: "Matrix Trade Institute — Explainer Titles",
+    tagline: "Animated openers for an automotive technician course",
+    category: "VIDEO",
+    cover: ["cover.jpg", 1280, 720],
+    video: true,
+    client: "Matrix Trade Institute",
+    role: "Motion Design & Edit",
+    year: "2026",
+    objective:
+      "Matrix Trade Institute teaches suspension, steering and wheel alignment. Every lesson needed a clear, consistent opener so students know exactly what comes next.",
+    engineering:
+      "Designed one blue-and-white title template and animated each lesson's title into it, from shock absorbers and camber to tyre wear, the subframe and the steering system. The lessons themselves are cut with colour correction and subtitles.",
+    result: "Title animations for three days of lessons, shown here as one reel.",
+    software: ["After Effects", "Premiere Pro"],
+    gallery: [
+      ["g8.jpg", 1280, 720, "Camber title card"],
+      ["g13.jpg", 1280, 720, "Tyre wear title card"],
+      ["g23.jpg", 1280, 720, "Subframe title card"],
+      ["g33.jpg", 1280, 720, "Steering system title card"],
+    ],
+  },
+  {
+    slug: "sherocks-diamonds",
+    title: "SheRocks Diamonds — Jewellery Reels",
+    tagline: "AI product video and social design for a jewellery brand",
+    category: "VIDEO",
+    cover: ["cover.jpg", 720, 1280],
+    video: true,
+    client: "SheRocks Diamonds",
+    role: "AI Video & Design",
+    year: "2026",
+    objective:
+      "SheRocks sells diamond jewellery by appointment. It wanted vertical reels that show the pieces being worn, plus posts that bring people to book a call.",
+    engineering:
+      "Generated soft, natural-light shots of the jewellery being worn, cut them into short vertical reels, and designed matching story graphics in the brand's black and pink.",
+    result: "A set of vertical reels and a “Book a Call” story design.",
+    software: ["AI video generation", "Premiere Pro", "Photoshop"],
+    gallery: [
+      ["promo.jpg", 788, 1400, "SheRocks Book a Call story design"],
+      ["g1.jpg", 720, 1280, "Diamond earring close-up"],
     ],
   },
   {
