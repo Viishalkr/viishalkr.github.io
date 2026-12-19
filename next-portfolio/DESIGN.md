@@ -1,44 +1,30 @@
-# Design system: work-first, cinematic
+# Design system: the spiral
 
-The work carries the colour and the personality. The interface stays quiet, precise and dark so video and design read at full strength.
+Reference: pacomepertant.com (Awwwards Site of the Day, Jun 2026). The work is the interface: the home page is a WebGL helix of project cards, everything else stays quiet, dark and rounded.
 
 ## Tokens (src/app/globals.css)
 
 | Token | Value | Use |
 |---|---|---|
-| bg | oklch(0.155 0.004 70) | Page |
-| bg-raised | oklch(0.2 0.004 70) | Media placeholders |
-| fg | oklch(0.955 0.004 85) | Text |
-| mute | oklch(0.66 0.005 80) | Secondary text, labels |
-| line | oklch(0.32 0.004 70) | Hairline rules |
+| bg | oklch(0.155 0.004 70) | Page, with a faint 64px grid that fades at the edges |
+| bg-raised | oklch(0.2 0.004 70) | Project panel |
+| fg | oklch(0.955 0.004 85) | Text, menu pill, labels |
+| mute | oklch(0.66 0.005 80) | Secondary text |
+| line | oklch(0.32 0.004 70) | Hairline rules, rings |
 
-No accent colour.
+No accent colour. White (fg) pills are the only solid UI elements.
 
 ## Type
 
-General Sans (Indian Type Foundry, via Fontshare; free for commercial use), weights 400 and 500 only.
+Schibsted Grotesk via next/font, weights 400 and 500. Lowercase UI labels ("works", "menu", "spiral • list"); the name is set in capitals.
 
-- Display: 500, tracking -0.055em, line-height 0.82 to 0.86, sized in vw (name, contact, case titles).
-- Statements: 500, about 4vw, tracking -0.035em.
-- UI and labels: 13 to 14px, 400/500, mute colour.
-- Body: 16 to 18px, max 68ch.
+## Pieces
 
-## Layout
+- **Home** (src/components/spiral): three.js helix of curved, rounded cards. Scroll, drag, swipe or arrow keys turn it; idle it drifts and settles. Back cards sample a blurrier mip and darken (fake depth of field). The front card plays its preview clip. "spiral • list" switch; list view is huge centred names.
+- **SiteHeader**: profile photo (links to about), centre slot, white "menu" pill opening a white rounded panel.
+- **Project page**: a rounded panel (2rem radius) on the grid, white round × closes back to the spiral focused on that project (/?p=slug).
+- Radii: 2rem panels, 1.5rem media, full pills. Motion: ease-out expo, no bounce.
 
-- 12-column grid, 20px / 40px page margins.
-- Every section opens with a hairline rule and a small label row (name left, meta right).
-- Generous vertical space between sections (96 to 160px).
+## Don't
 
-## Motion
-
-- Lenis smooth scroll, synced to GSAP ScrollTrigger.
-- Masked line reveals on display type; scrubbed word highlight on the intro statement.
-- Slow parallax inside media frames; 1.035 scale on hover.
-- Custom cursor (fine pointers only): dot, grows over links, labelled disc ("View", "Watch") over work.
-- Ease: expo out. All motion off under prefers-reduced-motion.
-
-## Components
-
-- Hero reel: crossfades project preview clips, with a "Now playing" link to the current project.
-- Featured work: four large pieces in an asymmetric layout.
-- Index: every project as a row; floating preview follows the cursor on desktop, thumbnails on phones.
+General Sans, Satoshi, Neue Montreal, custom cursors, magnetic buttons, preloader counters, "enter with sound" gates, paper/halftone/torn-edge poster styling.

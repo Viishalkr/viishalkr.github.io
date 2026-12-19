@@ -38,7 +38,7 @@ export default function About() {
   }, { scope: ref });
 
   return (
-    <section ref={ref} id="about" className="px-5 md:px-10 py-24 md:py-40 scroll-mt-16">
+    <section ref={ref} id="about" className="px-5 md:px-10 pt-32 pb-24 md:pt-44 md:pb-40">
       <div className="flex items-end justify-between border-t border-line pt-5 mb-12 md:mb-20 text-[13px] md:text-sm">
         <p className="font-medium">About</p>
         <a href="/vishal-kumar-cv.pdf" target="_blank" rel="noreferrer" className="text-mute hover:text-fg transition-colors">Download CV ↗</a>
@@ -46,7 +46,7 @@ export default function About() {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-6">
         <div className="md:col-span-4">
-          <div className="about-photo relative aspect-[4/5] overflow-hidden bg-bg-raised">
+          <div className="about-photo relative aspect-[4/5] overflow-hidden rounded-3xl bg-bg-raised">
             <Image src="/assets/profile.jpg" alt="Vishal Kumar" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
           </div>
         </div>

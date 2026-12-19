@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteHeader from "../../../components/SiteHeader";
 import SanityImage from "../../../components/SanityImage";
 import CaseVideo from "../../../components/CaseVideo";
 import { posterUrl } from "../../../lib/media";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }) {
 
 function Section({ kicker, children }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 border-t border-line pt-5">
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 border-t border-fg/10 pt-5">
       <h2 className="md:col-span-3 text-sm text-mute">{kicker}</h2>
       <p className="md:col-span-7 md:col-start-5 text-lg md:text-2xl leading-[1.35] tracking-[-0.015em] whitespace-pre-line max-w-[60ch]">{children}</p>
     </div>
@@ -70,25 +71,29 @@ export default async function CaseStudy({ params }) {
   const [name, sub] = project.title.split(" — ");
 
   return (
-    <article className="min-h-screen pt-32 md:pt-44">
-      <div className="px-5 md:px-10 animate-fade-in-up">
-        <Link
-          href={project.category === "PHOTOGRAPHY" ? "/#extra-skills" : "/#work"}
-          className="text-sm text-mute hover:text-fg transition-colors inline-block py-2 -my-2"
-        >
-          ← All work
-        </Link>
+    <>
+    <SiteHeader />
+    <article className="panel-in relative mx-2 mb-2 mt-[4.75rem] min-h-screen overflow-hidden rounded-[2rem] bg-bg-raised pt-6 md:mx-4 md:mb-4 md:mt-[5.75rem] md:pt-8">
+      <Link
+        href={project.category === "PHOTOGRAPHY" ? "/about#extra-skills" : `/?p=${slug}`}
+        aria-label="Close project"
+        className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-fg text-xl leading-none text-bg transition-transform duration-300 hover:scale-110 md:right-6 md:top-6"
+      >
+        ×
+      </Link>
+      <div className="px-5 md:px-10">
+        <p className="text-sm text-mute">{project.category === "VIDEO" ? "film & motion" : project.category === "PHOTOGRAPHY" ? "photography" : "brand & design"}</p>
 
-        <h1 className="mt-10 md:mt-14 text-[13vw] md:text-[8.5vw] font-medium tracking-[-0.055em] leading-[0.86] -ml-[0.04em] break-words">
+        <h1 className="mt-6 md:mt-10 text-[13vw] md:text-[8.5vw] font-medium tracking-[-0.055em] leading-[0.86] -ml-[0.04em] break-words">
           {name}
         </h1>
 
-        <div className="mt-10 md:mt-16 grid grid-cols-2 md:grid-cols-12 gap-6 border-t border-line pt-5 text-sm">
+        <div className="mt-10 md:mt-16 grid grid-cols-2 md:grid-cols-12 gap-6 border-t border-fg/10 pt-5 text-sm">
           <div className="col-span-2 md:col-span-4">
             <p className="text-mute mb-1">About</p>
             <p className="text-base md:text-lg leading-snug max-w-[40ch]">{sub ? `${sub}. ` : ""}{project.tagline}</p>
             {project.link && (
-              <a href={project.link} target="_blank" rel="noreferrer" data-cursor="Open" className="mt-5 inline-flex rounded-full bg-fg text-bg font-medium px-5 py-3 hover:bg-mute transition-colors">
+              <a href={project.link} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full bg-fg text-bg font-medium px-5 py-3 hover:scale-[1.03] transition-colors">
                 {project.linkText || "View project"} ↗
               </a>
             )}
@@ -110,12 +115,12 @@ export default async function CaseStudy({ params }) {
 
       {/* Main media */}
       <div className="mt-12 md:mt-20 px-5 md:px-10 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
-        <div className="flex items-center justify-center bg-bg-raised">
+        <div className="flex items-center justify-center overflow-hidden rounded-3xl bg-bg">
           {project.category === "VIDEO" && project.videoUrl ? (
             <CaseVideo
               src={project.videoUrl}
               poster={posterUrl(project.src, 1920)}
-              className="w-full h-auto max-h-[90svh] object-contain bg-bg-raised"
+              className="w-full h-auto max-h-[90svh] object-contain bg-bg"
             />
           ) : project.src ? (
             <SanityImage
@@ -139,7 +144,7 @@ export default async function CaseStudy({ params }) {
         ))}
 
         {stats.length > 0 && (
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-line pt-8">
+          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-fg/10 pt-8">
             {stats.map((s) => (
               <div key={s._key}>
                 <dt className="sr-only">{s.label}</dt>
@@ -167,7 +172,7 @@ export default async function CaseStudy({ params }) {
                   sizes="(min-width: 768px) 50vw, 100vw"
                   placeholder={img.lqip ? "blur" : "empty"}
                   blurDataURL={img.lqip || undefined}
-                  className="w-full h-auto bg-bg-raised"
+                  className="w-full h-auto rounded-2xl bg-bg"
                 />
                 {img.caption && <figcaption className="mt-2 text-sm text-mute">{img.caption}</figcaption>}
               </figure>
@@ -179,11 +184,11 @@ export default async function CaseStudy({ params }) {
       {/* Next project */}
       {hasNeighbours && (
         <nav aria-label="More projects" className="mt-24 md:mt-40 px-5 md:px-10">
-          <div className="flex justify-between border-t border-line pt-5 text-sm">
+          <div className="flex justify-between border-t border-fg/10 pt-5 text-sm">
             <Link href={`/work/${prev.slug}`} className="text-mute hover:text-fg transition-colors">← {prev.title.split(" — ")[0]}</Link>
             <span className="text-mute">Next project</span>
           </div>
-          <Link href={`/work/${next.slug}`} data-cursor="Next" className="group block py-10 md:py-16">
+          <Link href={`/work/${next.slug}`} className="group block py-10 md:py-16">
             <span className="block text-[13vw] md:text-[9vw] font-medium tracking-[-0.055em] leading-[0.86] -ml-[0.04em] transition-colors duration-500 group-hover:text-mute">
               {next.title.split(" — ")[0]} →
             </span>
@@ -192,11 +197,12 @@ export default async function CaseStudy({ params }) {
       )}
 
       <div className="px-5 md:px-10 pb-6">
-        <div className="border-t border-line pt-5 flex flex-col md:flex-row justify-between gap-4 text-sm">
+        <div className="border-t border-fg/10 pt-5 flex flex-col md:flex-row justify-between gap-4 text-sm">
           <p className="text-mute">Have a project in mind?</p>
-          <Link href="/#contact" className="hover:text-mute transition-colors">Start a conversation →</Link>
+          <Link href="/contact" className="hover:text-mute transition-colors">Start a conversation →</Link>
         </div>
       </div>
     </article>
+    </>
   );
 }

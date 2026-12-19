@@ -24,10 +24,10 @@ export default function ExtraSkills({ photos = [] }) {
           <Link
             key={item._id}
             href={`/work/${item.slug}`}
-            data-cursor="View"
+           
             className={`group shrink-0 snap-start w-[72vw] md:w-[26vw] ${i % 2 ? "md:mt-16" : ""}`}
           >
-            <div className="relative aspect-[4/5] overflow-hidden bg-bg-raised">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-bg-raised">
               {item.src && (
                 <SanityImage
                   src={item.src}

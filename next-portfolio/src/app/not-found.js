@@ -1,11 +1,15 @@
 import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[100svh] flex flex-col justify-end px-5 md:px-10 pb-10">
-      <p className="text-sm text-mute mb-6">Error 404. This page doesn&apos;t exist.</p>
-      <h1 className="text-[22vw] font-medium tracking-[-0.06em] leading-[0.8] -ml-[0.04em]">Lost?</h1>
-      <Link href="/" className="mt-10 w-fit rounded-full bg-fg text-bg font-medium px-7 py-4">Back to the work →</Link>
-    </div>
+    <>
+      <SiteHeader />
+      <main className="flex min-h-[100svh] flex-col items-center justify-center px-5 text-center">
+        <p className="text-sm text-mute">error 404</p>
+        <h1 className="mt-4 text-[clamp(3rem,12vw,9rem)] font-medium leading-[0.9] tracking-[-0.05em]">lost in the spiral</h1>
+        <Link href="/" className="mt-10 rounded-full bg-fg px-6 py-3.5 text-bg transition-transform hover:scale-[1.04]">back to the work</Link>
+      </main>
+    </>
   );
 }

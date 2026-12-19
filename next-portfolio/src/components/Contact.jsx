@@ -79,7 +79,7 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
   };
 
   return (
-    <section id="contact" className="px-5 md:px-10 pt-24 md:pt-40 pb-16 md:pb-24 scroll-mt-16">
+    <section id="contact" className="px-5 md:px-10 pt-32 md:pt-44 pb-16 md:pb-24">
       <div className="flex items-end justify-between border-t border-line pt-5 mb-12 md:mb-20 text-[13px] md:text-sm">
         <p className="font-medium">Contact</p>
         <p className="text-mute">Usually replies within a day</p>
@@ -93,7 +93,7 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
         <div className="md:col-span-4 space-y-8 text-sm">
           <div>
             <p className="text-mute mb-2">Email</p>
-            <a href={`mailto:${email}`} data-cursor="Write" className="text-xl md:text-2xl font-medium tracking-[-0.02em] break-all hover:text-mute transition-colors">
+            <a href={`mailto:${email}`} className="text-xl md:text-2xl font-medium tracking-[-0.02em] break-all hover:text-mute transition-colors">
               {email}
             </a>
           </div>
