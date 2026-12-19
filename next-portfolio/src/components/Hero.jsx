@@ -46,7 +46,7 @@ export default function Hero({ tagline }) {
   }, { scope: containerRef });
 
   return (
-    <main ref={containerRef} className="min-h-screen text-black pt-32 px-6 md:px-12 relative overflow-hidden flex flex-col justify-between pb-12 selection:bg-black selection:text-white">
+    <main ref={containerRef} className="min-h-screen text-black pt-24 md:pt-32 px-6 md:px-12 relative overflow-hidden flex flex-col justify-between pb-12 selection:bg-black selection:text-white">
 
       {/* Parallax Lines */}
       <div className="absolute inset-0 pointer-events-none flex justify-between px-6 md:px-12">
@@ -55,7 +55,7 @@ export default function Hero({ tagline }) {
         <div className="bg-line w-[1px] h-full bg-zinc-200/60" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full mt-12 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full mt-6 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
         {/* Typography */}
         <div className="lg:col-span-7">
@@ -77,16 +77,16 @@ export default function Hero({ tagline }) {
             </p>
           </div>
 
-          <div className="reveal-text mt-8 flex gap-4">
+          <div className="reveal-text mt-8 flex flex-wrap gap-3 md:gap-4">
             <a
               href="#work"
-              className="inline-flex items-center gap-2 bg-black text-white text-xs font-bold tracking-widest uppercase px-6 py-3 rounded-sm hover:bg-zinc-800 transition-colors duration-300"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-black text-white text-xs font-bold tracking-widest uppercase px-6 py-3.5 rounded-sm hover:bg-zinc-800 transition-colors duration-300"
             >
               View Work ↓
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 border border-zinc-300 text-black text-xs font-bold tracking-widest uppercase px-6 py-3 rounded-sm hover:border-black transition-colors duration-300"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-zinc-300 text-black text-xs font-bold tracking-widest uppercase px-6 py-3.5 rounded-sm hover:border-black transition-colors duration-300"
             >
               Start a Project
             </a>
@@ -94,7 +94,7 @@ export default function Hero({ tagline }) {
         </div>
 
         {/* Hero Image */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end mt-12 lg:mt-0">
+        <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
           <div ref={mediaRef} className="w-full max-w-[400px] aspect-[4/5] bg-zinc-100 rounded-2xl overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.15)] relative group will-change-transform">
             <Image
               src="/assets/work/photography/hero.jpg"
@@ -115,7 +115,7 @@ export default function Hero({ tagline }) {
       </div>
 
       {/* Bottom Bar */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full border-t border-zinc-200 pt-8 flex flex-wrap gap-y-4 justify-between items-center text-xs font-bold tracking-widest uppercase text-zinc-500 mt-20">
+      <div className="relative z-10 max-w-7xl mx-auto w-full border-t border-zinc-200 pt-8 flex flex-wrap gap-y-4 justify-between items-center text-xs font-bold tracking-widest uppercase text-zinc-500 mt-12 md:mt-20">
         <div className="flex gap-4 md:gap-8 flex-wrap">
           <span>BRAND DESIGN</span>
           <span className="hidden md:inline">•</span>

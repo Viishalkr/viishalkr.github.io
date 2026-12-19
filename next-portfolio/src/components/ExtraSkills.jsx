@@ -8,7 +8,7 @@ export default function ExtraSkills({ photos = [] }) {
   return (
     <section
       id="extra-skills"
-      className="bg-[#F9F9F9] text-black py-24 md:py-32 px-6 md:px-12 relative z-20 border-t border-zinc-200 scroll-mt-16"
+      className="bg-[#F9F9F9] text-black py-20 md:py-32 px-6 md:px-12 relative z-20 border-t border-zinc-200 scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-8 xl:gap-x-16 mb-12 md:mb-16 items-end">

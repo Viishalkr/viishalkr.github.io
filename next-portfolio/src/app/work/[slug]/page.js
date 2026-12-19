@@ -1,5 +1,7 @@
 import Link from "next/link";
 import SanityImage from "../../../components/SanityImage";
+import CaseVideo from "../../../components/CaseVideo";
+import { posterUrl } from "../../../lib/media";
 import { notFound } from "next/navigation";
 import { getProject, getProjectSlugs } from "../../../lib/projects";
 
@@ -69,16 +71,16 @@ export default async function CaseStudy({ params }) {
   const next = hasNeighbours ? allProjects[(index + 1) % allProjects.length] : null;
 
   return (
-    <article className="bg-[#F9F9F9] text-black min-h-screen pt-32 selection:bg-black selection:text-white overflow-hidden">
+    <article className="bg-[#F9F9F9] text-black min-h-screen pt-24 md:pt-32 selection:bg-black selection:text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12 animate-fade-in-up">
 
-        <div className="mb-16 md:mb-24">
-          <Link href={project.category === "PHOTOGRAPHY" ? "/#extra-skills" : "/#work"} className="text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-black transition-colors flex items-center gap-2 w-fit">
+        <div className="mb-10 md:mb-24">
+          <Link href={project.category === "PHOTOGRAPHY" ? "/#extra-skills" : "/#work"} className="text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-black transition-colors flex items-center gap-2 w-fit py-3 -my-3">
             <span>←</span> Back to Index
           </Link>
         </div>
 
-        <header className="mb-16 md:mb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <header className="mb-12 md:mb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8">
             <h1 className="text-5xl md:text-[6vw] font-black tracking-tighter uppercase leading-[0.85] mb-6 break-words">
               {project.title}
@@ -126,16 +128,11 @@ export default async function CaseStudy({ params }) {
       </div>
 
       {/* Main media */}
-      <div className="w-full bg-zinc-100 relative mb-24 md:mb-32 animate-fade-in-up flex items-center justify-center py-8 md:py-16 px-4 md:px-12" style={{ animationDelay: "0.2s" }}>
+      <div className="w-full bg-zinc-100 relative mb-16 md:mb-32 animate-fade-in-up flex items-center justify-center py-6 md:py-16 px-4 md:px-12" style={{ animationDelay: "0.2s" }}>
         {project.category === "VIDEO" && project.videoUrl ? (
-          <video
+          <CaseVideo
             src={project.videoUrl}
-            poster={project.src || undefined}
-            controls
-            autoPlay
-            loop
-            muted
-            playsInline
+            poster={posterUrl(project.src, 1200)}
             className="w-full h-auto max-h-[85vh] object-contain rounded-md shadow-2xl bg-black"
           />
         ) : project.src ? (
@@ -157,7 +154,7 @@ export default async function CaseStudy({ params }) {
 
         {/* Brief / Process / Result */}
         {story.length > 0 && (
-          <div className={`grid grid-cols-1 gap-12 md:gap-16 mb-24 md:mb-32 ${story.length === 3 ? "md:grid-cols-3" : story.length === 2 ? "md:grid-cols-2" : ""}`}>
+          <div className={`grid grid-cols-1 gap-12 md:gap-16 mb-16 md:mb-32 ${story.length === 3 ? "md:grid-cols-3" : story.length === 2 ? "md:grid-cols-2" : ""}`}>
             {story.map((s, i) => (
               <Section key={s.kicker} number={i + 1} kicker={s.kicker} heading={s.heading}>
                 {s.text}
@@ -184,7 +181,7 @@ export default async function CaseStudy({ params }) {
 
       {/* Gallery */}
       {gallery.length > 0 && (
-        <section aria-label="Project gallery" className="max-w-7xl mx-auto px-4 md:px-12 mb-24 md:mb-32">
+        <section aria-label="Project gallery" className="max-w-7xl mx-auto px-4 md:px-12 mb-16 md:mb-32">
           <div className="columns-1 sm:columns-2 gap-4 md:gap-6 space-y-4 md:space-y-6">
             {gallery.map((img) => (
               <figure key={img._key} className="break-inside-avoid">
@@ -228,17 +225,17 @@ export default async function CaseStudy({ params }) {
         <nav aria-label="More projects" className="grid grid-cols-2 border-t border-zinc-200 bg-white">
           <Link
             href={`/work/${prev.slug}`}
-            className="group px-6 md:px-12 py-10 md:py-14 border-r border-zinc-200 hover:bg-black hover:text-white transition-colors"
+            className="group px-5 md:px-12 py-8 md:py-14 border-r border-zinc-200 hover:bg-black hover:text-white transition-colors"
           >
             <span className="block text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">← Previous</span>
-            <span className="block text-lg md:text-3xl font-black tracking-tighter uppercase leading-tight break-words">{prev.title}</span>
+            <span className="block text-base md:text-3xl font-black tracking-tighter uppercase leading-tight break-words">{prev.title}</span>
           </Link>
           <Link
             href={`/work/${next.slug}`}
-            className="group px-6 md:px-12 py-10 md:py-14 text-right hover:bg-black hover:text-white transition-colors"
+            className="group px-5 md:px-12 py-8 md:py-14 text-right hover:bg-black hover:text-white transition-colors"
           >
             <span className="block text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">Next →</span>
-            <span className="block text-lg md:text-3xl font-black tracking-tighter uppercase leading-tight break-words">{next.title}</span>
+            <span className="block text-base md:text-3xl font-black tracking-tighter uppercase leading-tight break-words">{next.title}</span>
           </Link>
         </nav>
       )}

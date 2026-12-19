@@ -81,7 +81,7 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
   return (
     <section
       id="contact"
-      className="bg-zinc-950 text-white py-24 md:py-32 px-6 md:px-12 relative z-20 scroll-mt-16 selection:bg-white selection:text-black"
+      className="bg-zinc-950 text-white py-20 md:py-32 px-6 md:px-12 relative z-20 scroll-mt-16 selection:bg-white selection:text-black"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-x-8 xl:gap-x-16">
         <div className="lg:col-span-5">
@@ -93,19 +93,19 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
             Share a few details and send them on WhatsApp or by email, whichever you prefer. I usually reply within a day.
           </p>
 
-          <div className="space-y-4 text-sm">
+          <div className="space-y-1 md:space-y-2 text-sm">
             <a
               href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 text-zinc-300 hover:text-white transition-colors w-fit"
+              className="flex items-center gap-3 py-2 text-zinc-300 hover:text-white transition-colors w-fit"
             >
               <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-500 w-20">WhatsApp</span>
               +{whatsappNumber}
             </a>
             <a
               href={`mailto:${email}`}
-              className="flex items-center gap-3 text-zinc-300 hover:text-white transition-colors w-fit break-all"
+              className="flex items-center gap-3 py-2 text-zinc-300 hover:text-white transition-colors w-fit break-all"
             >
               <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-500 w-20 shrink-0">Email</span>
               {email}

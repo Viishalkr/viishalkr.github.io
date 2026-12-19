@@ -27,7 +27,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="text-xs sm:text-sm font-black tracking-wider sm:tracking-widest uppercase text-black hover:text-zinc-500 transition-colors whitespace-nowrap"
+          className="py-3 -my-3 text-xs sm:text-sm font-black tracking-wider sm:tracking-widest uppercase text-black hover:text-zinc-500 transition-colors whitespace-nowrap"
         >
           VISHAL KUMAR
         </Link>
@@ -36,13 +36,13 @@ export default function Navbar() {
         <div className="flex items-center gap-3.5 sm:gap-6 md:gap-8">
           <Link
             href="/#work"
-            className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
+            className="py-3 -my-3 text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
           >
             WORK
           </Link>
           <Link
             href="/#about"
-            className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
+            className="py-3 -my-3 text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
           >
             ABOUT
           </Link>
@@ -50,13 +50,13 @@ export default function Navbar() {
             href="/vishal-kumar-cv.pdf"
             target="_blank"
             rel="noreferrer"
-            className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
+            className="py-3 -my-3 text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
           >
             CV
           </a>
           <Link
             href="/#contact"
-            className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase bg-black text-white px-3 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap hover:bg-zinc-800 transition-colors"
+            className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase bg-black text-white px-3 sm:px-5 py-3 sm:py-2.5 whitespace-nowrap hover:bg-zinc-800 transition-colors"
           >
             CONTACT
           </Link>

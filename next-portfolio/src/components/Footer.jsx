@@ -13,9 +13,9 @@ export default function Footer({ whatsappNumber }) {
   return (
     <footer className="bg-black text-white px-6 md:px-12 py-10 relative z-20 border-t border-zinc-900 selection:bg-white selection:text-black">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 text-xs font-bold tracking-widest uppercase text-zinc-400">
-        <nav aria-label="Social links" className="flex flex-wrap gap-x-8 gap-y-4">
+        <nav aria-label="Social links" className="flex flex-wrap gap-x-6 md:gap-x-8 gap-y-1 -my-3 md:my-0">
           {links.map((l) => (
-            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="py-3 md:py-0 hover:text-white transition-colors">
               {l.label}
             </a>
           ))}

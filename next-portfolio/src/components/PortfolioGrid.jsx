@@ -5,6 +5,7 @@ import Link from "next/link";
 import SanityImage from "./SanityImage";
 import LazyVideo from "./LazyVideo";
 import { prefersReducedMotion } from "../lib/motion";
+import { posterUrl } from "../lib/media";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -48,23 +49,23 @@ export default function PortfolioGrid({ projects: allProjects = [] }) {
   }, { dependencies: [activeTab, showAll], scope: containerRef });
 
   return (
-    <section ref={containerRef} id="work" className="bg-white text-black py-32 px-6 md:px-12 relative z-20 border-t border-zinc-200 scroll-mt-16">
+    <section ref={containerRef} id="work" className="bg-white text-black py-20 md:py-32 px-6 md:px-12 relative z-20 border-t border-zinc-200 scroll-mt-16">
       <div className="max-w-7xl mx-auto">
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-6 md:gap-8">
           <div>
             <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase">SELECTED WORK</h2>
             <p className="text-zinc-500 mt-4 text-lg font-medium">Brand design, social content, motion and video.</p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold tracking-wide text-zinc-400">
+          <div className="flex flex-wrap gap-x-6 gap-y-0 -my-2.5 md:my-0 text-sm font-bold tracking-wide text-zinc-400">
             {TABS.map((tab) => (
               <button
                 key={tab.value}
                 type="button"
                 onClick={() => setActiveTab(tab.value)}
                 aria-pressed={activeTab === tab.value}
-                className={`transition-colors pb-1 ${activeTab === tab.value ? "text-black border-b border-black" : "hover:text-black"}`}
+                className={`transition-colors py-2.5 md:py-1 ${activeTab === tab.value ? "text-black border-b border-black" : "hover:text-black"}`}
               >
                 {tab.label}
               </button>
@@ -77,7 +78,7 @@ export default function PortfolioGrid({ projects: allProjects = [] }) {
             No projects here yet.
           </div>
         ) : (
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 space-y-4 md:space-y-6">
             {filteredProjects.map((item) => (
               <Link
                 href={`/work/${item.slug}`}
@@ -89,7 +90,7 @@ export default function PortfolioGrid({ projects: allProjects = [] }) {
                   {item.category === "VIDEO" && (item.previewUrl || item.videoUrl) ? (
                     <LazyVideo
                       src={item.previewUrl || item.videoUrl}
-                      poster={item.src}
+                      poster={posterUrl(item.src)}
                       className="w-full h-auto object-cover transform group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     />
                   ) : item.src ? (
@@ -126,12 +127,12 @@ export default function PortfolioGrid({ projects: allProjects = [] }) {
         )}
 
         {activeTab === "ALL" && featuredCount > 0 && featuredCount < projects.length && (
-          <div className="mt-16 flex justify-center">
+          <div className="mt-10 md:mt-16 flex justify-center">
             <button
               type="button"
               onClick={() => setShowAll((v) => !v)}
               aria-expanded={showAll}
-              className="border border-black text-black text-xs font-bold tracking-widest uppercase px-8 py-4 hover:bg-black hover:text-white transition-colors"
+              className="w-full sm:w-auto border border-black text-black text-xs font-bold tracking-widest uppercase px-8 py-4 hover:bg-black hover:text-white transition-colors"
             >
               {showAll ? "Show featured only" : `View all ${projects.length} projects`}
             </button>

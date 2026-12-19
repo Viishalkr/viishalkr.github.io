@@ -31,7 +31,7 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="bg-white text-black py-32 px-6 md:px-12 relative z-20 border-t border-zinc-200 scroll-mt-16 selection:bg-black selection:text-white"
+      className="bg-white text-black py-20 md:py-32 px-6 md:px-12 relative z-20 border-t border-zinc-200 scroll-mt-16 selection:bg-black selection:text-white"
     >
       <div className="absolute inset-0 pointer-events-none flex justify-between px-6 md:px-12">
         <div className="w-[1px] h-full bg-zinc-200/60" />
@@ -47,7 +47,7 @@ export default function About() {
               {"// ABOUT"}
             </p>
 
-            <h2 className="about-reveal text-4xl md:text-6xl font-black tracking-tighter uppercase leading-[0.9] mb-12 text-black">
+            <h2 className="about-reveal text-4xl md:text-6xl font-black tracking-tighter uppercase leading-[0.9] mb-8 md:mb-12 text-black">
               I design, animate<br />and edit.
             </h2>
 
@@ -94,7 +94,7 @@ export default function About() {
                   <p className="text-black mb-2">{"// EXTRA SKILLS"}</p>
                   <ul className="space-y-2 text-zinc-500 font-medium tracking-wide normal-case text-sm">
                     <li>
-                      <a href="#extra-skills" className="underline underline-offset-4 decoration-zinc-300 hover:text-black">Photography</a>
+                      <a href="#extra-skills" className="inline-block py-2 -my-2 underline underline-offset-4 decoration-zinc-300 hover:text-black">Photography</a>
                       {" · Storyboarding · Creative Direction"}
                     </li>
                   </ul>

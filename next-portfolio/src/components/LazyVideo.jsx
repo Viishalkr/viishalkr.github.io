@@ -19,6 +19,8 @@ export default function LazyVideo({ src, poster, className }) {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    // With Data Saver on, show the poster only.
+    if (navigator.connection?.saveData) return;
 
     const loadObserver = new IntersectionObserver(
       ([entry]) => {
