@@ -159,31 +159,6 @@ const LOCAL_PROJECTS = [
     gallery: [],
   },
   {
-    slug: "nuvista-holiday-campaign",
-    title: "NuVista AI — Holiday Campaign",
-    tagline: "Thanksgiving greeting and Christmas film storyboard",
-    category: "DESIGN",
-    featured: true,
-    cover: ["shot10.jpg", 1456, 818],
-    client: "NuVista AI",
-    role: "Design & Storyboard",
-    year: "2026",
-    objective:
-      "Seasonal content for NuVista AI: a Thanksgiving greeting, and a one-minute Christmas film that carries the brand's message of bringing scattered data together.",
-    engineering:
-      "The Christmas film, “Nuvi and the Tangled Night”, is told in 13 shots in a needle-felted, stop-motion look: a girl and a little knitted helper untangle her dad's yarn into one glowing tree. Every frame was storyboarded with NuVista navy and gold woven into the props, and the end card switches to the brand's house style.",
-    result: "A Thanksgiving greeting and a 13-frame storyboard with script, ready for production.",
-    gallery: [
-      ["thanksgiving.jpg", 1254, 1254, "NuVista AI Thanksgiving greeting"],
-      ["shot01.jpg", 1456, 818, "Storyboard shot 1", "Shot 1 — Christmas Eve"],
-      ["shot02.jpg", 1456, 818, "Storyboard shot 2", "Shot 2"],
-      ["shot06.jpg", 1456, 818, "Storyboard shot 6", "Shot 6 — Nuvi appears"],
-      ["shot07.jpg", 1456, 818, "Storyboard shot 7", "Shot 7"],
-      ["shot09.jpg", 1456, 818, "Storyboard shot 9", "Shot 9"],
-      ["shot12.jpg", 1456, 818, "Storyboard shot 12", "Shot 12"],
-    ],
-  },
-  {
     slug: "nuvista-aws-rising-star",
     title: "NuVista AI — AWS Rising Star Finalist",
     tagline: "Announcement motion graphic",
