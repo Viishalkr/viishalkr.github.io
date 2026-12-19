@@ -61,7 +61,7 @@ export default function Hero({ tagline }) {
         <div className="lg:col-span-7">
           <div className="overflow-hidden mb-6">
             <p className="reveal-text text-xs font-bold tracking-[0.3em] uppercase text-zinc-400">
-              DESIGN · MOTION · VIDEO
+              DESIGN + VIDEO, ONE PERSON
             </p>
           </div>
 

@@ -7,12 +7,12 @@ export const SITE_URL = (
 export const SITE_NAME = "Vishal Kumar";
 export const SITE_TITLE = "Vishal Kumar — Designer & Video Editor";
 export const SITE_DESCRIPTION =
-  "Brand identities, social content, motion graphics and video editing for brands, agencies and creators. Open for global commissions.";
+  "Brand design and video editing from one person: launch carousels, merch and motion for agencies, YouTube explainers, and a reel that passed 3.6M views. Open for global commissions.";
 
 // Fallbacks used until the matching fields are filled in Site Settings.
 export const DEFAULTS = {
   heroTagline:
-    "Brand identities, social content, motion graphics and video editing for brands, agencies and creators — from concept to final frame.",
+    "I design the brand and edit the video, so you don't need two freelancers. Launch carousels and merch for agencies like Shopfloor and kashreyy, explainers for Doerte, and a reel that passed 3.6M views.",
   email: "kumarvishal1627@gmail.com",
   // The WhatsApp number from the previous version of the site.
   whatsappNumber: "916203899720",

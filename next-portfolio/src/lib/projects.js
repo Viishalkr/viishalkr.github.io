@@ -1,6 +1,11 @@
 import { sanityFetch } from "../sanity/lib/fetch";
 import { PROJECTS_QUERY, PROJECT_QUERY, PROJECT_SLUGS_QUERY } from "../sanity/lib/queries";
-import { localProjects, FEATURED_SANITY_SLUGS } from "../content/localProjects";
+import {
+  localProjects,
+  FEATURED_SANITY_SLUGS,
+  HIDDEN_SANITY_SLUGS,
+  applyOverride,
+} from "../content/localProjects";
 
 // The site lists the projects stored in code (newest work) first, then the
 // Sanity projects. A Sanity project with the same slug replaces the local one.
@@ -17,9 +22,9 @@ async function safeFetch(query, params, fallback) {
 function merge(sanityItems) {
   const sanitySlugs = new Set(sanityItems.map((p) => p.slug));
   const local = localProjects.filter((p) => !sanitySlugs.has(p.slug));
-  const sanity = sanityItems.map((p) =>
-    FEATURED_SANITY_SLUGS.includes(p.slug) ? { ...p, featured: true } : p
-  );
+  const sanity = sanityItems
+    .filter((p) => !HIDDEN_SANITY_SLUGS.includes(p.slug))
+    .map((p) => applyOverride(FEATURED_SANITY_SLUGS.includes(p.slug) ? { ...p, featured: true } : p));
   return [...local, ...sanity];
 }
 
@@ -34,7 +39,7 @@ export async function getProjectSlugs() {
 
 export async function getProject(slug) {
   const fromSanity = await safeFetch(PROJECT_QUERY, { slug }, null);
-  return fromSanity ?? localProjects.find((p) => p.slug === slug) ?? null;
+  return (fromSanity && applyOverride({ ...fromSanity, slug })) ?? localProjects.find((p) => p.slug === slug) ?? null;
 }
 
 export const isPhotography = (p) => p.category === "PHOTOGRAPHY";

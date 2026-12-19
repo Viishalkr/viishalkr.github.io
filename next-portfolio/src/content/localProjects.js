@@ -72,8 +72,8 @@ const LOCAL_PROJECTS = [
   },
   {
     slug: "verasana-training-videos",
-    title: "Verasana — Sales Training Videos",
-    tagline: "Training series for automotive service teams",
+    title: "Verasana — Training Videos & App Launch",
+    tagline: "Training series and app launch film for automotive service teams",
     category: "VIDEO",
     featured: true,
     cover: ["cover.jpg", 1600, 899],
@@ -86,13 +86,17 @@ const LOCAL_PROJECTS = [
     engineering:
       "Each lesson combines an AI presenter in a service-centre setting, product shots, animated title cards in Verasana's navy and gold, and burned-in captions. A logo sting and app walkthroughs keep the series consistent with the Verasana Go platform.",
     result:
-      "A multi-part course covering value before price, why the conversation works and practical application, along with app tutorials and the AutoNation University onboarding series.",
+      "A multi-part course covering value before price, why the conversation works and practical application, along with app tutorials, the AutoNation University onboarding series and a launch film for the Verasana Go app.",
     software: ["Premiere Pro", "After Effects", "AI video generation"],
+    link: "/work/verasana-training-videos/app-launch.mp4",
+    linkText: "Watch the app launch film",
     gallery: [
       ["f8.jpg", 1600, 899, "Practical Application title card"],
       ["f15.jpg", 1600, 899, "Two tyres compared side by side"],
       ["logo.jpg", 1600, 899, "Verasana logo animation"],
       ["app.jpg", 1280, 720, "Verasana Go app walkthrough"],
+      ["launch20.jpg", 1280, 720, "Verasana Go app launch film", "App launch film"],
+      ["launch38.jpg", 1280, 720, "Verasana Driving Performance end card", "App launch film"],
     ],
   },
   {
@@ -308,6 +312,68 @@ const LOCAL_PROJECTS = [
 // Sanity projects to show among the featured work on the home page.
 export const FEATURED_SANITY_SLUGS = ["kashish"];
 
+// Sanity projects left out of the work list, the sitemap and next/previous
+// links (older college work, and the first Verasana video, which now sits in
+// the Verasana project above). Their pages still open from a direct link.
+// Remove a slug here to bring it back.
+export const HIDDEN_SANITY_SLUGS = [
+  "verasana",
+  "growth-stack-advisory",
+  "scyberx",
+  "utkrisht",
+  "ehsaas",
+  "ehsaas-auditions",
+  "eid-e-milad",
+  "fables-in-focus",
+  "dramanite-25",
+  "dramanite-25-coming-soon",
+  "dramanite-26",
+  "dramanite-26-coming-soon",
+  "dramanite-auditions",
+  "bitotsav-25-hype-roll",
+];
+
+// Fields written here replace the same fields of a Sanity project, for
+// copy and stills that are easier to keep in code. Gallery files live in
+// public/work/<slug>/.
+const SANITY_OVERRIDES = {
+  kashish: {
+    title: "KASHISH — Viral Instagram Reel",
+    tagline: "A 16-second reel that passed 3.6M views",
+    role: "Editing & Colour",
+    objective:
+      "A 16-second Instagram reel built around one caption: “That one extrovert बिहारन”. It had to land in the first second, feel relatable enough to share, and loop cleanly so people watch it more than once.",
+    engineering:
+      "The edit opens on an extreme close-up and cuts between tight details (lips, an eye, hands on a phone) and wider shots on campus, with every cut timed to the music. A warm, soft grade keeps skin tones natural, and the caption stays on screen for the whole reel so the joke works with the sound off.",
+    result:
+      "The reel reached more than 3.6 million views on Instagram, with no paid promotion. It's the clearest proof of what pacing and a strong first frame do for retention.",
+    software: ["Premiere Pro", "Colour grading"],
+    stats: [
+      { _key: "views", value: "3.6M+", label: "Instagram views" },
+      { _key: "length", value: "16s", label: "Runtime" },
+      { _key: "paid", value: "Organic", label: "No paid promotion" },
+    ],
+    gallery: [
+      ["s1.jpg", 1080, 1080, "Extreme close-up opening shot with caption"],
+      ["s2.jpg", 1080, 1080, "Close-up of an eye"],
+      ["s3.jpg", 1080, 1080, "Profile close-up"],
+      ["s4.jpg", 1080, 1080, "Hands holding a phone on campus"],
+    ],
+  },
+};
+
+export function applyOverride(project) {
+  const o = project && SANITY_OVERRIDES[project.slug];
+  if (!o) return project;
+  return {
+    ...project,
+    ...o,
+    gallery: o.gallery
+      ? o.gallery.map(([f, w, h, alt, caption]) => img(project.slug, f, w, h, alt, caption))
+      : project.gallery,
+  };
+}
+
 export const localProjects = LOCAL_PROJECTS.map((p, i) => {
   const [file, width, height] = p.cover;
   return {
@@ -332,7 +398,7 @@ export const localProjects = LOCAL_PROJECTS.map((p, i) => {
     objective: p.objective ?? null,
     engineering: p.engineering ?? null,
     result: p.result ?? null,
-    stats: [],
+    stats: p.stats ?? [],
     software: p.software ?? [],
     gallery: (p.gallery ?? []).map(([f, w, h, alt, caption]) => img(p.slug, f, w, h, alt, caption)),
     _updatedAt: "2026-12-19T00:00:00Z",

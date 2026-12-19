@@ -11,7 +11,7 @@ const DEFAULT_PROJECT_TYPES = [
   "Something else",
 ];
 
-const BUDGETS = ["Not sure yet", "Under ₹10,000", "₹10,000–25,000", "₹25,000–50,000", "₹50,000+"];
+const BUDGETS = ["Not sure yet", "Under $500", "$500–1,500", "$1,500–5,000", "$5,000+"];
 
 const fieldClass =
   "w-full bg-transparent border-b border-zinc-700 focus:border-white outline-none py-3 text-white placeholder:text-zinc-600 transition-colors";
