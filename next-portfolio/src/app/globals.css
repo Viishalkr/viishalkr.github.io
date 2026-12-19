@@ -1,116 +1,73 @@
 @import "tailwindcss";
 
-/* Poster wall design tokens. See DESIGN.md. */
+/* Work-first, cinematic. One typeface, near-black stage, the work brings
+   the colour. See DESIGN.md. */
 @theme {
-  --color-paper: oklch(0.95 0.014 82);
-  --color-paper-deep: oklch(0.905 0.02 80);
-  --color-print: oklch(0.985 0.006 85);
-  --color-ink: oklch(0.2 0.012 55);
-  --color-ink-soft: oklch(0.42 0.014 55);
-  --color-red: oklch(0.56 0.2 27);
-  --color-red-deep: oklch(0.46 0.17 27);
+  --color-bg: oklch(0.155 0.004 70);
+  --color-bg-raised: oklch(0.2 0.004 70);
+  --color-fg: oklch(0.955 0.004 85);
+  --color-mute: oklch(0.66 0.005 80);
+  --color-line: oklch(0.32 0.004 70);
 
-  --font-display: var(--font-anton), "Impact", sans-serif;
-  --font-mono: var(--font-courier), "Courier New", monospace;
-  --font-body: var(--font-archivo), system-ui, sans-serif;
-  --font-deva: var(--font-tiro), serif;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  font-family: var(--font-body);
-  color: var(--color-ink);
-  background: var(--color-paper);
+  font-family: var(--font-sans);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-red);
-  color: var(--color-print);
+  background: var(--color-fg);
+  color: var(--color-bg);
 }
 
-/* Film grain over the whole page. A static texture: cheap to draw. */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.12;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.17  0 0 0 0 0.13  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-/* Halftone dots. Colour comes from currentColor. */
-.halftone {
-  background-image: radial-gradient(circle at center, currentColor 1.4px, transparent 1.6px);
-  background-size: 7px 7px;
+/* Hide the system cursor only where the custom one is active. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
 }
 
-/* Translucent tape strip for pinned prints. */
-.tape {
-  position: absolute;
-  width: 92px;
-  height: 26px;
-  background: oklch(0.9 0.03 85 / 0.72);
-  box-shadow: 0 1px 2px oklch(0.2 0.012 55 / 0.12);
-  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
-  z-index: 2;
-}
-
-/* Hard offset shadow, like a misregistered print. Red behind ink buttons,
-   ink behind light ones (.print-shadow-ink). */
-.print-shadow {
-  box-shadow: 5px 5px 0 var(--color-red);
-}
-.print-shadow-ink {
-  box-shadow: 5px 5px 0 var(--color-ink);
-}
-
-/* Poster title boxes: each word sits in its own block. */
-.title-box {
-  display: inline-block;
-  padding: 0.06em 0.16em 0.02em;
-  line-height: 0.92;
-}
-
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.ticker-track {
-  animation: ticker 38s linear infinite;
-}
-
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-
-.spin-slow {
-  animation: spin-slow 24s linear infinite;
+/* Text that slides up out of a mask. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.8s var(--ease-expo) forwards;
+  animation: fadeInUp 1s var(--ease-expo) forwards;
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
   .animate-fade-in-up {
     animation: none;
     opacity: 1;
-  }
-  .ticker-track,
-  .spin-slow {
-    animation: none;
   }
 }

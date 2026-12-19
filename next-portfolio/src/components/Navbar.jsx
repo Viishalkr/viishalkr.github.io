@@ -1,50 +1,46 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
-const LINK = "py-3 -my-3 font-mono text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-ink-soft hover:text-red transition-colors";
+const LINK = "relative py-2 after:absolute after:left-0 after:bottom-1 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-expo)] hover:after:origin-left hover:after:scale-x-100";
 
+// Sits over everything in difference mode, so it reads on video and on dark.
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const [time, setTime] = useState("");
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const fmt = () =>
+      new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date());
+    const first = setTimeout(() => setTime(fmt()), 0);
+    const id = setInterval(() => setTime(fmt()), 30_000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
   }, []);
 
-  // Sanity Studio has its own chrome.
   if (pathname?.startsWith("/studio")) return null;
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${
-      scrolled ? "bg-paper border-b-2 border-ink" : "bg-transparent border-b-2 border-transparent"
-    }`}>
-      <div className="max-w-7xl mx-auto px-5 md:px-12 py-3.5 md:py-4 flex justify-between items-center gap-4">
-
-        <Link
-          href="/"
-          className="py-2 -my-2 font-display uppercase text-lg sm:text-xl tracking-wide text-ink hover:text-red transition-colors whitespace-nowrap"
-        >
-          Vishal Kumar
-        </Link>
-
-        <div className="flex items-center gap-3.5 sm:gap-6 md:gap-8">
+    <nav className="fixed inset-x-0 top-0 z-50 mix-blend-difference text-fg">
+      <div className="px-5 md:px-10 py-5 grid grid-cols-2 md:grid-cols-4 items-center text-[13px] md:text-sm font-medium">
+        <Link href="/" className="py-2 w-fit">Vishal Kumar</Link>
+        <p className="hidden md:block">Designer &amp; video editor</p>
+        <p className="hidden md:flex items-center gap-2">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-fg opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-fg" />
+          </span>
+          Available · India {time && `${time} IST`}
+        </p>
+        <div className="flex justify-end gap-5 md:gap-7">
           <Link href="/#work" className={LINK}>Work</Link>
           <Link href="/#about" className={LINK}>About</Link>
-          <a href="/vishal-kumar-cv.pdf" target="_blank" rel="noreferrer" className={LINK}>CV</a>
-          <Link
-            href="/#contact"
-            className="font-mono text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase bg-red text-print px-3 sm:px-5 py-3 sm:py-2.5 whitespace-nowrap hover:bg-red-deep transition-colors"
-          >
-            Contact
-          </Link>
+          <Link href="/#contact" className={LINK}>Contact</Link>
         </div>
-
       </div>
     </nav>
   );

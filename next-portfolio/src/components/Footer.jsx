@@ -1,4 +1,5 @@
-import TornEdge from "./TornEdge";
+"use client";
+
 const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/viishal.kr" },
   { label: "Behance", href: "https://www.behance.net/vishalkumar240" },
@@ -12,19 +13,19 @@ export default function Footer({ whatsappNumber }) {
     : SOCIALS;
 
   return (
-    <footer className="bg-ink text-paper px-6 md:px-12 pt-10 pb-10 relative z-20">
-      <TornEdge className="text-ink" />
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 font-mono text-xs font-bold tracking-widest uppercase text-paper/60">
-        <nav aria-label="Social links" className="flex flex-wrap gap-x-6 md:gap-x-8 gap-y-1 -my-3 md:my-0">
+    <footer className="px-5 md:px-10 pb-6 pt-6 text-[13px] md:text-sm">
+      <div className="border-t border-line pt-5 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <p className="text-mute">© 2026 Vishal Kumar</p>
+        <nav aria-label="Social links" className="md:col-span-2 flex flex-wrap gap-x-6 gap-y-1">
           {links.map((l) => (
-            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="py-3 md:py-0 hover:text-red transition-colors">
+            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="py-1 hover:text-mute transition-colors">
               {l.label}
             </a>
           ))}
         </nav>
-        <div className="text-paper/40">
-          © 2026 Vishal Kumar · Printed in India
-        </div>
+        <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="col-span-2 md:col-span-1 md:text-right text-mute hover:text-fg transition-colors">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

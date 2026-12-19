@@ -1,134 +1,110 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { prefersReducedMotion } from "../lib/motion";
-import Stamp from "./Stamp";
+import { posterUrl } from "../lib/media";
 
-const TICKER = ["Brand design", "Motion graphics", "Video editing", "Posters", "Short films", "YouTube explainers", "Merch"];
+const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeMotion = (cb) => {
+  const mq = window.matchMedia(MOTION_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const wantsStill = () => window.matchMedia(MOTION_QUERY).matches || Boolean(navigator.connection?.saveData);
 
-export default function Hero({ tagline }) {
-  const containerRef = useRef(null);
-  const mediaRef = useRef(null);
+// Full-screen reel: plays each project's preview clip in turn, crossfading
+// between two video elements so the next clip is already loaded.
+export default function Hero({ tagline, reel = [] }) {
+  const rootRef = useRef(null);
+  const videos = useRef([]);
+  const [index, setIndex] = useState(0);
+  const [front, setFront] = useState(0);
+  const still = useSyncExternalStore(subscribeMotion, wantsStill, () => false);
+  const count = reel.length;
+
+  // Load the clip after the current one into the hidden video.
+  useEffect(() => {
+    if (still || count < 2) return;
+    const back = videos.current[1 - front];
+    const next = reel[(index + 1) % count];
+    if (back && back.getAttribute("src") !== next.previewUrl) {
+      back.setAttribute("src", next.previewUrl);
+      back.load();
+    }
+  }, [index, front, still, count]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const advance = () => {
+    if (count < 2) return;
+    const back = videos.current[1 - front];
+    back?.play().catch(() => {});
+    setFront(1 - front);
+    setIndex((i) => (i + 1) % count);
+  };
 
   useGSAP(() => {
     if (prefersReducedMotion()) return;
+    gsap.from(".hero-line", { yPercent: 110, duration: 1.4, ease: "expo.out", stagger: 0.08, delay: 0.1 });
+    gsap.from(".hero-fade", { opacity: 0, y: 16, duration: 1.2, ease: "expo.out", delay: 0.5, stagger: 0.08 });
+  }, { scope: rootRef });
 
-    gsap.from(".reveal-text", {
-      y: 60,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.08,
-      ease: "expo.out",
-    });
-
-    gsap.from(mediaRef.current, {
-      rotate: 9,
-      y: 40,
-      opacity: 0,
-      duration: 1.1,
-      ease: "expo.out",
-      delay: 0.15,
-    });
-
-    const imageX = gsap.quickTo(mediaRef.current, "x", { duration: 0.8, ease: "power3" });
-    const imageY = gsap.quickTo(mediaRef.current, "y", { duration: 0.8, ease: "power3" });
-
-    const handleMouseMove = (e) => {
-      imageX((e.clientX / window.innerWidth - 0.5) * 24);
-      imageY((e.clientY / window.innerHeight - 0.5) * 24);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, { scope: containerRef });
+  const current = reel[index];
 
   return (
-    <main ref={containerRef} className="relative min-h-screen overflow-hidden bg-paper pt-24 md:pt-32 flex flex-col justify-between">
-
-      {/* Halftone corner, like a printed poster background */}
-      <div aria-hidden="true" className="halftone absolute -top-10 -right-10 w-[55vw] h-[70vh] text-red/20 [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_70%)]" />
-
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-12 mt-4 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-
-        {/* Type */}
-        <div className="lg:col-span-7">
-          <p className="reveal-text font-mono text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-red mb-6 flex items-center gap-3">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-red" aria-hidden="true" />
-            Design + video, one person
-          </p>
-
-          <h1 className="font-display uppercase text-[19vw] sm:text-[15vw] lg:text-[8.6vw] xl:text-[8.2rem] leading-[0.9] tracking-tight select-none">
-            <span className="reveal-text block">
-              <span className="title-box bg-ink text-paper">Vishal</span>
-            </span>
-            <span className="reveal-text block mt-[0.06em] ml-[0.5em]">
-              <span className="title-box bg-red text-print -rotate-2 inline-block">Kumar</span>
-            </span>
-          </h1>
-
-          <p className="reveal-text mt-8 md:mt-10 max-w-xl text-base md:text-lg leading-relaxed text-ink-soft">
-            {tagline}
-          </p>
-
-          <div className="reveal-text mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 sm:items-center">
-            <a
-              href="#work"
-              className="print-shadow inline-flex justify-center items-center gap-2 bg-ink text-paper font-mono text-sm font-bold tracking-widest uppercase px-7 py-4 transition-transform duration-300 ease-[var(--ease-expo)] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none"
-            >
-              See the work ↓
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex justify-center items-center font-mono text-sm font-bold tracking-widest uppercase px-2 py-4 underline decoration-red decoration-2 underline-offset-[6px] hover:text-red transition-colors"
-            >
-              Start a project →
-            </a>
-          </div>
-        </div>
-
-        {/* Pinned photo */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end pb-6">
-          <div ref={mediaRef} className="relative w-[78%] sm:w-[60%] lg:w-full max-w-[400px] rotate-[2.5deg] will-change-transform">
-            <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-3" aria-hidden="true" />
-            <figure className="relative bg-print p-3 pb-12 md:p-4 md:pb-14 shadow-[0_18px_40px_-12px_oklch(0.2_0.012_55/0.45)]">
-              <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
-                <Image
-                  src="/assets/profile.jpg"
-                  alt="Portrait of Vishal Kumar"
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 400px, 80vw"
-                  className="object-cover"
-                />
-                <div aria-hidden="true" className="halftone absolute inset-0 text-ink/25 mix-blend-multiply [mask-image:linear-gradient(to_top_left,black_0%,transparent_45%)]" />
-              </div>
-              <figcaption className="absolute bottom-3 md:bottom-4 left-4 right-4 font-mono text-[11px] md:text-xs tracking-wider uppercase text-ink-soft flex justify-between">
-                <span>Fig. 01: Vishal Kumar</span>
-                <span>Designer / Editor</span>
-              </figcaption>
-            </figure>
-            <Stamp className="absolute z-10 -top-12 -left-10 md:-top-14 md:-left-16 w-24 h-24 md:w-32 md:h-32 text-red -rotate-12" />
-          </div>
-        </div>
+    <main ref={rootRef} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-bg">
+      {/* Reel */}
+      <div className="absolute inset-0" aria-hidden="true">
+        {still || count === 0 ? (
+          current && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={posterUrl(current.src, 1920)} alt="" className="h-full w-full object-cover" />
+          )
+        ) : (
+          [0, 1].map((slot) => (
+            <video
+              key={slot}
+              ref={(el) => { videos.current[slot] = el; }}
+              src={slot === 0 ? reel[0].previewUrl : undefined}
+              poster={slot === 0 ? posterUrl(reel[0].src, 1920) : undefined}
+              muted
+              playsInline
+              autoPlay={slot === 0}
+              preload={slot === 0 ? "auto" : "metadata"}
+              onEnded={slot === front ? advance : undefined}
+              loop={count < 2}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out ${slot === front ? "opacity-100" : "opacity-0"}`}
+            />
+          ))
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-bg/40" />
       </div>
 
-      {/* Ticker band */}
-      <div className="relative z-10 mt-20 md:mt-24 mb-10 -mx-4 -rotate-[1.5deg] bg-red text-print py-3 md:py-4 overflow-hidden" aria-label="Services">
-        <div className="ticker-track flex w-max">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
-              {TICKER.map((t) => (
-                <li key={t} className="flex items-center font-display uppercase text-2xl md:text-4xl tracking-wide whitespace-nowrap">
-                  <span className="px-5 md:px-8">{t}</span>
-                  <span aria-hidden="true" className="text-ink">✶</span>
-                </li>
-              ))}
-            </ul>
-          ))}
+      {/* Copy */}
+      <div className="relative z-10 flex h-full flex-col justify-end px-5 md:px-10 pb-6 md:pb-10">
+        <div className="mb-6 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <p className="hero-fade max-w-[36ch] text-base md:text-xl leading-snug text-fg/85">{tagline}</p>
+
+          {current && (
+            <Link
+              href={`/work/${current.slug}`}
+              data-cursor="Watch"
+              className="hero-fade group flex items-center gap-4 text-[13px] md:text-sm"
+            >
+              <span className="tabular-nums text-fg/50">
+                {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+              </span>
+              <span className="text-fg/50">Now playing</span>
+              <span className="font-medium">{current.title.split(" — ")[0]}</span>
+              <span className="transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-1">→</span>
+            </Link>
+          )}
         </div>
+
+        <h1 className="font-medium tracking-[-0.055em] leading-[0.82] text-[15.6vw] md:text-[16vw] -ml-[0.04em] whitespace-nowrap">
+          <span className="line-mask"><span className="hero-line block">Vishal Kumar</span></span>
+        </h1>
       </div>
     </main>
   );
