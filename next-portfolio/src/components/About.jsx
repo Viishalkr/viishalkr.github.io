@@ -53,7 +53,7 @@ export default function About() {
 
             <div className="about-reveal space-y-6 text-base md:text-lg text-zinc-600 font-medium leading-relaxed max-w-2xl">
               <p>
-                I&apos;m a designer and video editor. I build brand identities and social launches for agencies, make product reels and motion graphics for brands, and edit long-form YouTube explainers — from the first frame to the final export.
+                I&apos;m a designer and video editor. I build brand identities and social launches for agencies, make motion graphics for brands, and edit long-form YouTube explainers — from the first frame to the final export.
               </p>
               <p>
                 I got into this through genuine obsession — running the photography club, coordinating short films, leading creative for a 10,000-person college festival. Today I work with clients like NuVista AI, GoSwagger, Shopfloor and kashreyy, and I use AI image and video tools alongside After Effects, Premiere Pro and Photoshop.
@@ -75,7 +75,7 @@ export default function About() {
                   <ul className="space-y-2 text-zinc-500 font-medium tracking-wide normal-case text-sm">
                     <li>Video Editing</li>
                     <li>Motion Graphics</li>
-                    <li>Product Reels</li>
+                    <li>YouTube Editing</li>
                     <li>AI Video</li>
                   </ul>
                 </div>
