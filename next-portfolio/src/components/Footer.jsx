@@ -1,3 +1,4 @@
+import TornEdge from "./TornEdge";
 const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/viishal.kr" },
   { label: "Behance", href: "https://www.behance.net/vishalkumar240" },
@@ -11,17 +12,18 @@ export default function Footer({ whatsappNumber }) {
     : SOCIALS;
 
   return (
-    <footer className="bg-black text-white px-6 md:px-12 py-10 relative z-20 border-t border-zinc-900 selection:bg-white selection:text-black">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 text-xs font-bold tracking-widest uppercase text-zinc-400">
+    <footer className="bg-ink text-paper px-6 md:px-12 pt-10 pb-10 relative z-20">
+      <TornEdge className="text-ink" />
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 font-mono text-xs font-bold tracking-widest uppercase text-paper/60">
         <nav aria-label="Social links" className="flex flex-wrap gap-x-6 md:gap-x-8 gap-y-1 -my-3 md:my-0">
           {links.map((l) => (
-            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="py-3 md:py-0 hover:text-white transition-colors">
+            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="py-3 md:py-0 hover:text-red transition-colors">
               {l.label}
             </a>
           ))}
         </nav>
-        <div className="text-zinc-600">
-          © 2026 VISHAL KUMAR · OPEN FOR COMMISSIONS
+        <div className="text-paper/40">
+          © 2026 Vishal Kumar · Printed in India
         </div>
       </div>
     </footer>

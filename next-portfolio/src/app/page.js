@@ -34,7 +34,7 @@ export default async function Home() {
   const settings = resolveSettings(rawSettings);
 
   return (
-    <div className="bg-[#F9F9F9]">
+    <div className="bg-paper">
       <Hero tagline={settings.heroTagline} />
       {settings.showreelUrl && (
         <Showreel src={settings.showreelUrl} poster={settings.showreelPoster} />

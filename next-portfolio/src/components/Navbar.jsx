@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const LINK = "py-3 -my-3 font-mono text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-ink-soft hover:text-red transition-colors";
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -19,46 +21,27 @@ export default function Navbar() {
   if (pathname?.startsWith("/studio")) return null;
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      scrolled ? "bg-white/90 backdrop-blur-md border-b border-zinc-200" : "bg-transparent"
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${
+      scrolled ? "bg-paper border-b-2 border-ink" : "bg-transparent border-b-2 border-transparent"
     }`}>
-      <div className="max-w-7xl mx-auto px-5 md:px-12 py-4 md:py-5 flex justify-between items-center gap-4">
+      <div className="max-w-7xl mx-auto px-5 md:px-12 py-3.5 md:py-4 flex justify-between items-center gap-4">
 
-        {/* Logo */}
         <Link
           href="/"
-          className="py-3 -my-3 text-xs sm:text-sm font-black tracking-wider sm:tracking-widest uppercase text-black hover:text-zinc-500 transition-colors whitespace-nowrap"
+          className="py-2 -my-2 font-display uppercase text-lg sm:text-xl tracking-wide text-ink hover:text-red transition-colors whitespace-nowrap"
         >
-          VISHAL KUMAR
+          Vishal Kumar
         </Link>
 
-        {/* Nav Links */}
         <div className="flex items-center gap-3.5 sm:gap-6 md:gap-8">
-          <Link
-            href="/#work"
-            className="py-3 -my-3 text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
-          >
-            WORK
-          </Link>
-          <Link
-            href="/#about"
-            className="py-3 -my-3 text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
-          >
-            ABOUT
-          </Link>
-          <a
-            href="/vishal-kumar-cv.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="py-3 -my-3 text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase text-zinc-500 hover:text-black transition-colors"
-          >
-            CV
-          </a>
+          <Link href="/#work" className={LINK}>Work</Link>
+          <Link href="/#about" className={LINK}>About</Link>
+          <a href="/vishal-kumar-cv.pdf" target="_blank" rel="noreferrer" className={LINK}>CV</a>
           <Link
             href="/#contact"
-            className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase bg-black text-white px-3 sm:px-5 py-3 sm:py-2.5 whitespace-nowrap hover:bg-zinc-800 transition-colors"
+            className="font-mono text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase bg-red text-print px-3 sm:px-5 py-3 sm:py-2.5 whitespace-nowrap hover:bg-red-deep transition-colors"
           >
-            CONTACT
+            Contact
           </Link>
         </div>
 

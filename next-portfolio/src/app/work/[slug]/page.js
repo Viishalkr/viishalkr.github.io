@@ -34,11 +34,11 @@ export async function generateMetadata({ params }) {
 function Section({ number, kicker, heading, children }) {
   return (
     <div>
-      <h2 className="text-xs font-bold tracking-[0.3em] uppercase text-zinc-400 mb-6">
+      <h2 className="font-mono text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-red mb-5">
         {`${String(number).padStart(2, "0")} // ${kicker}`}
       </h2>
-      <h3 className="text-3xl font-black tracking-tighter uppercase mb-6">{heading}</h3>
-      <p className="text-zinc-600 leading-relaxed font-medium whitespace-pre-line">{children}</p>
+      <h3 className="font-display uppercase text-3xl md:text-4xl leading-none mb-5">{heading}</h3>
+      <p className="text-ink-soft leading-relaxed whitespace-pre-line max-w-[62ch]">{children}</p>
     </div>
   );
 }
@@ -71,22 +71,22 @@ export default async function CaseStudy({ params }) {
   const next = hasNeighbours ? allProjects[(index + 1) % allProjects.length] : null;
 
   return (
-    <article className="bg-[#F9F9F9] text-black min-h-screen pt-24 md:pt-32 selection:bg-black selection:text-white overflow-hidden">
+    <article className="bg-paper text-ink min-h-screen pt-24 md:pt-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12 animate-fade-in-up">
 
         <div className="mb-10 md:mb-24">
-          <Link href={project.category === "PHOTOGRAPHY" ? "/#extra-skills" : "/#work"} className="text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-black transition-colors flex items-center gap-2 w-fit py-3 -my-3">
+          <Link href={project.category === "PHOTOGRAPHY" ? "/#extra-skills" : "/#work"} className="font-mono text-xs md:text-sm font-bold tracking-widest uppercase text-ink-soft hover:text-red transition-colors flex items-center gap-2 w-fit py-3 -my-3">
             <span>←</span> Back to Index
           </Link>
         </div>
 
         <header className="mb-12 md:mb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8">
-            <h1 className="text-5xl md:text-[6vw] font-black tracking-tighter uppercase leading-[0.85] mb-6 break-words">
+            <h1 className="font-display uppercase text-5xl md:text-[6vw] xl:text-[5.5rem] leading-[0.92] mb-6 break-words">
               {project.title}
             </h1>
             {project.tagline && (
-              <p className="text-xl md:text-2xl text-zinc-500 font-medium tracking-tight">
+              <p className="inline-block font-mono text-base md:text-xl font-bold bg-red text-print px-3 py-1.5 -rotate-1">
                 {project.tagline}
               </p>
             )}
@@ -95,27 +95,27 @@ export default async function CaseStudy({ params }) {
                 href={project.link}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex mt-8 border border-black text-black px-6 py-3 text-xs font-bold tracking-widest uppercase hover:bg-black hover:text-white transition-colors"
+                className="print-shadow inline-flex mt-8 bg-ink text-paper px-6 py-3.5 font-mono text-sm font-bold tracking-widest uppercase transition-transform duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5"
               >
                 {project.linkText || "View Project"} ↗
               </a>
             )}
           </div>
 
-          <div className="lg:col-span-4 flex flex-wrap lg:flex-col gap-6 lg:gap-8 border-t border-zinc-200 lg:border-t-0 lg:border-l pt-8 lg:pt-0 lg:pl-8">
+          <div className="lg:col-span-4 flex flex-wrap lg:flex-col gap-6 lg:gap-7 bg-print border-2 border-ink p-6 rotate-[0.8deg] shadow-[6px_6px_0_var(--color-ink)]">
             {details.map((d) => (
               <div key={d.label}>
-                <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-1">{d.label}</p>
-                <p className="font-bold uppercase tracking-wide">{d.value}</p>
+                <p className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-red mb-1">{d.label}</p>
+                <p className="font-display uppercase text-lg leading-tight">{d.value}</p>
               </div>
             ))}
 
             {project.software?.length > 0 && (
               <div>
-                <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-2">Toolkit</p>
+                <p className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-red mb-2">Toolkit</p>
                 <div className="flex flex-wrap gap-2">
                   {project.software.map((tool) => (
-                    <span key={tool} className="text-[10px] font-bold tracking-widest uppercase border border-zinc-300 px-3 py-1 rounded-full text-zinc-600">
+                    <span key={tool} className="font-mono text-[11px] font-bold tracking-wider uppercase border-2 border-ink px-2.5 py-1">
                       {tool}
                     </span>
                   ))}
@@ -128,12 +128,12 @@ export default async function CaseStudy({ params }) {
       </div>
 
       {/* Main media */}
-      <div className="w-full bg-zinc-100 relative mb-16 md:mb-32 animate-fade-in-up flex items-center justify-center py-6 md:py-16 px-4 md:px-12" style={{ animationDelay: "0.2s" }}>
+      <div className="w-full bg-ink relative mb-16 md:mb-32 animate-fade-in-up flex items-center justify-center py-8 md:py-16 px-4 md:px-12" style={{ animationDelay: "0.2s" }}>
         {project.category === "VIDEO" && project.videoUrl ? (
           <CaseVideo
             src={project.videoUrl}
             poster={posterUrl(project.src, 1200)}
-            className="w-full h-auto max-h-[85vh] object-contain rounded-md shadow-2xl bg-black"
+            className="w-full h-auto max-h-[85vh] object-contain bg-ink"
           />
         ) : project.src ? (
           <SanityImage
@@ -145,7 +145,7 @@ export default async function CaseStudy({ params }) {
             preload
             placeholder={project.lqip ? "blur" : "empty"}
             blurDataURL={project.lqip || undefined}
-            className="w-auto h-auto max-w-full max-h-[85vh] object-contain rounded-md shadow-2xl"
+            className="w-auto h-auto max-w-full max-h-[85vh] object-contain bg-print p-2 md:p-3"
           />
         ) : null}
       </div>
@@ -165,13 +165,13 @@ export default async function CaseStudy({ params }) {
 
         {/* Headline numbers */}
         {stats.length > 0 && (
-          <dl className={`grid grid-cols-2 ${stats.length >= 3 ? "md:grid-cols-4" : ""} gap-8 border-y border-zinc-200 py-12 mb-24 md:mb-32`}>
+          <dl className={`grid grid-cols-2 ${stats.length >= 3 ? "md:grid-cols-4" : ""} gap-8 border-y-2 border-ink py-12 mb-24 md:mb-32`}>
             {stats.map((s) => (
               <div key={s._key}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="block text-5xl md:text-6xl font-black tracking-tighter">{s.value}</span>
-                  <span className="block mt-2 text-xs font-bold tracking-[0.2em] uppercase text-zinc-500">{s.label}</span>
+                  <span className="block font-display text-6xl md:text-7xl leading-none text-red">{s.value}</span>
+                  <span className="block mt-2 font-mono text-xs font-bold tracking-[0.15em] uppercase text-ink-soft">{s.label}</span>
                 </dd>
               </div>
             ))}
@@ -182,9 +182,9 @@ export default async function CaseStudy({ params }) {
       {/* Gallery */}
       {gallery.length > 0 && (
         <section aria-label="Project gallery" className="max-w-7xl mx-auto px-4 md:px-12 mb-16 md:mb-32">
-          <div className="columns-1 sm:columns-2 gap-4 md:gap-6 space-y-4 md:space-y-6">
+          <div className="columns-1 sm:columns-2 gap-6 md:gap-10">
             {gallery.map((img) => (
-              <figure key={img._key} className="break-inside-avoid">
+              <figure key={img._key} className="break-inside-avoid mb-6 md:mb-10 bg-print p-2 md:p-3 shadow-[0_14px_30px_-16px_oklch(0.2_0.012_55/0.5)]">
                 <SanityImage
                   src={img.src}
                   alt={img.alt || img.caption || `${project.title} — gallery image`}
@@ -193,10 +193,10 @@ export default async function CaseStudy({ params }) {
                   sizes="(min-width: 640px) 50vw, 100vw"
                   placeholder={img.lqip ? "blur" : "empty"}
                   blurDataURL={img.lqip || undefined}
-                  className="w-full h-auto rounded-xl bg-zinc-100"
+                  className="w-full h-auto bg-paper-deep"
                 />
                 {img.caption && (
-                  <figcaption className="mt-2 text-xs font-medium text-zinc-500">{img.caption}</figcaption>
+                  <figcaption className="pt-2 px-1 font-mono text-[11px] tracking-wider uppercase text-ink-soft">{img.caption}</figcaption>
                 )}
               </figure>
             ))}
@@ -206,14 +206,14 @@ export default async function CaseStudy({ params }) {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Call to action */}
-        <div className="border-t border-black pt-16 pb-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+        <div className="border-t-2 border-ink pt-16 pb-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase">Have a project in mind?</h2>
-            <p className="text-zinc-500 mt-2 font-medium">Let&apos;s make something together.</p>
+            <h2 className="font-display uppercase text-4xl md:text-6xl leading-none">Have a project <span className="title-box bg-red text-print -rotate-1 inline-block">in mind?</span></h2>
+            <p className="text-ink-soft mt-3">Let&apos;s make something together.</p>
           </div>
           <Link
             href="/#contact"
-            className="bg-black text-white px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-zinc-800 transition-colors"
+            className="print-shadow bg-ink text-paper px-8 py-4 font-mono text-sm font-bold tracking-widest uppercase transition-transform duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
             Start a Project →
           </Link>
@@ -222,20 +222,20 @@ export default async function CaseStudy({ params }) {
 
       {/* Previous / next */}
       {hasNeighbours && (
-        <nav aria-label="More projects" className="grid grid-cols-2 border-t border-zinc-200 bg-white">
+        <nav aria-label="More projects" className="grid grid-cols-2 bg-ink text-paper">
           <Link
             href={`/work/${prev.slug}`}
-            className="group px-5 md:px-12 py-8 md:py-14 border-r border-zinc-200 hover:bg-black hover:text-white transition-colors"
+            className="group px-5 md:px-12 py-8 md:py-14 border-r-2 border-paper/15 hover:bg-red transition-colors"
           >
-            <span className="block text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">← Previous</span>
-            <span className="block text-base md:text-3xl font-black tracking-tighter uppercase leading-tight break-words">{prev.title}</span>
+            <span className="block font-mono text-[11px] md:text-xs font-bold tracking-[0.2em] uppercase text-paper/60 group-hover:text-print mb-3">← Previous</span>
+            <span className="block font-display text-lg md:text-4xl uppercase leading-tight break-words">{prev.title}</span>
           </Link>
           <Link
             href={`/work/${next.slug}`}
-            className="group px-5 md:px-12 py-8 md:py-14 text-right hover:bg-black hover:text-white transition-colors"
+            className="group px-5 md:px-12 py-8 md:py-14 text-right hover:bg-red transition-colors"
           >
-            <span className="block text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase text-zinc-400 mb-3">Next →</span>
-            <span className="block text-base md:text-3xl font-black tracking-tighter uppercase leading-tight break-words">{next.title}</span>
+            <span className="block font-mono text-[11px] md:text-xs font-bold tracking-[0.2em] uppercase text-paper/60 group-hover:text-print mb-3">Next →</span>
+            <span className="block font-display text-lg md:text-4xl uppercase leading-tight break-words">{next.title}</span>
           </Link>
         </nav>
       )}
