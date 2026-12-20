@@ -20,9 +20,9 @@ const listName = (p, all) => {
     name
   );
 };
-const kind = (p) => (p.category === "VIDEO" ? "film & motion" : "brand & design");
+const kind = (p) => p.kind ?? (p.category === "VIDEO" ? "film & motion" : "brand & design");
 
-export default function Spiral({ projects }) {
+export default function Spiral({ projects, list = projects }) {
   const router = useRouter();
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
@@ -98,7 +98,7 @@ export default function Spiral({ projects }) {
       {/* active / hovered project */}
       {view === "spiral" && shown && (
         <button
-          key={shown.slug}
+          key={shown.id ?? shown.slug}
           type="button"
           onClick={() => router.push(`/work/${shown.slug}`)}
           className="label-in absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-fg py-1.5 pl-1.5 pr-4 text-left text-bg md:bottom-8"
@@ -130,7 +130,7 @@ export default function Spiral({ projects }) {
           />
         )}
         <ul className="relative flex min-h-full flex-col items-center justify-center gap-1 px-5 py-32 text-center">
-          {projects.map((p) => (
+          {list.map((p) => (
             <li key={p.slug}>
               <Link
                 href={`/work/${p.slug}`}
@@ -140,7 +140,7 @@ export default function Spiral({ projects }) {
                   listHover && listHover.slug !== p.slug ? "opacity-25" : "opacity-100"
                 }`}
               >
-                {listName(p, projects)}
+                {listName(p, list)}
               </Link>
             </li>
           ))}

@@ -73,28 +73,24 @@ const LOCAL_PROJECTS = [
   {
     slug: "pantheon-26-branding",
     title: "Pantheon '26 — Festival Branding & Teaser",
-    tagline: "Logo, identity, posters, merch and the theme-reveal film for BIT Mesra's tech fest",
+    tagline: "Logo, identity, posters, merch and the coming-soon teaser for BIT Mesra's tech fest",
     category: "VIDEO",
     featured: true,
     cover: ["cover.jpg", 1600, 1066],
     video: true,
-    link: "/work/pantheon-26-branding/stay-tuned.mp4",
-    linkText: "Watch the Stay Tuned teaser",
     client: "Pantheon, BIT Mesra",
     role: "Logo, Brand Identity, Posters, Merch & Motion",
     year: "2026",
     objective:
-      "Pantheon is BIT Mesra's technology fest, \"celebrating next-gen technology\". It needed a whole identity for 2026: a logo, a system that works from Instagram to letterheads, posters for every event, merch, and a film to reveal the theme.",
+      "Pantheon is BIT Mesra's technology fest, \"celebrating next-gen technology\". It needed a whole identity for 2026: a logo, a system that works from Instagram to letterheads, posters for every event, merch, and a teaser to announce the fest was coming.",
     engineering:
-      "I drew a custom geometric wordmark and a column-and-laurel emblem, then built the system around deep purple and black with a cosmic thread running through it. Each event got its own poster: Heritage Night and Raag Band in red, the Quiz in violet. I designed the official merch drop and the letterhead, and animated the theme-reveal film and the Stay Tuned teaser in After Effects.",
+      "I drew a custom geometric wordmark and a column-and-laurel emblem, then built the system around deep purple and black with a cosmic thread running through it. Each event got its own poster: Heritage Night and Raag Band in red, the Quiz in violet. I designed the official merch drop and the letterhead, and animated the coming-soon teaser in After Effects: a fast cyberpunk collage that snaps to white and lands on the wordmark and 2026.",
     result:
-      "One identity carried across the whole fest: logo and emblem, Instagram launch, event posters, merch, stationery, a 45-second theme-reveal film and a teaser.",
+      "One identity carried across the whole fest: logo and emblem, Instagram launch, event posters, merch, stationery and the coming-soon teaser.",
     software: ["Illustrator", "Photoshop", "After Effects", "Premiere Pro"],
     gallery: [
       ["logo-purple.jpg", 1600, 1600, "Pantheon wordmark and emblems on the purple launch background", "Identity"],
       ["logo-black.jpg", 1600, 363, "Pantheon wordmark in black", "Wordmark"],
-      ["reveal-a.jpg", 1600, 899, "Still from the theme-reveal film", "Theme reveal film"],
-      ["reveal-b.jpg", 1600, 899, "Still from the theme-reveal film", "Theme reveal film"],
       ["heritage-night.jpg", 1281, 1600, "Heritage Night event poster", "Heritage Night"],
       ["quiz.jpg", 1280, 1600, "Pantheon Quiz event poster", "Pantheon Quiz"],
       ["raag-band.jpg", 1600, 1066, "Raag Band performance poster", "Raag Band"],
@@ -215,7 +211,16 @@ const LOCAL_PROJECTS = [
     tagline: "Posters, teasers and merch for college theatre and photography events",
     category: "DESIGN",
     featured: true,
-    cover: ["cover.jpg", 1280, 1600],
+    cover: ["fables.jpg", 1600, 1600],
+    // Each of these gets its own card on the home spiral and opens this project.
+    spiral: [
+      ["fables.jpg", 1600, 1600, "Fables in Focus"],
+      ["ehsaas-auditions.jpg", 1280, 1600, "Ehsaas Auditions"],
+      ["dramanite-teaser.jpg", 1280, 1600, "Dramanite '25 Teaser"],
+      ["dramanite-coming-soon.jpg", 1280, 1600, "Dramanite '25 Coming Soon"],
+      ["ehsaas-merch.jpg", 1267, 1600, "Ehsaas Tee"],
+      ["dramanite-flex.jpg", 1600, 1200, "Dramanite '25"],
+    ],
     client: "Ehsaas Dramatics Society & the college photography club",
     role: "Poster Design",
     year: "2024–2025",
@@ -227,7 +232,6 @@ const LOCAL_PROJECTS = [
       "A full year of event graphics, from audition calls to the main festival poster, plus a T-shirt design for Ehsaas.",
     software: ["Photoshop"],
     gallery: [
-      ["fables.jpg", 1600, 1600, "Fables in Focus photography event poster"],
       ["dramanite-flex.jpg", 1600, 1200, "Dramanite '25 main event poster", "Dramanite '25 — main poster"],
       ["dramanite-teaser.jpg", 1280, 1600, "Dramanite coming soon teaser", "Dramanite '25 — teaser"],
       ["dramanite-coming-soon.jpg", 1280, 1600, "Dramanite illustrated coming soon poster", "Dramanite '25 — teaser"],
@@ -235,6 +239,7 @@ const LOCAL_PROJECTS = [
       ["utkrisht.jpg", 1600, 1066, "Utkrisht photography event cover"],
       ["eid.jpg", 1280, 1600, "Eid-e-Milad greeting"],
       ["ehsaas-merch.jpg", 1267, 1600, "Ehsaas T-shirt design"],
+      ["cover.jpg", 1280, 1600, "Dramanite auditions poster"],
     ],
   },
   {
@@ -463,6 +468,7 @@ export const localProjects = LOCAL_PROJECTS.map((p, i) => {
     stats: p.stats ?? [],
     software: p.software ?? [],
     gallery: (p.gallery ?? []).map(([f, w, h, alt, caption]) => img(p.slug, f, w, h, alt, caption)),
+    spiral: (p.spiral ?? []).map(([f, width, height, title]) => ({ src: `/work/${p.slug}/${f}`, width, height, title })),
     _updatedAt: "2026-12-19T00:00:00Z",
   };
 });
