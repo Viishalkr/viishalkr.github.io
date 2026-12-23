@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta name="twitter:card" content="summary_large_image">
+{{meta}}
+<meta name="theme-color" content="{{page}}">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v={{v}}">
+</head>
+<body>
+<a class="skip" href="#posters">Skip to the work</a>
+<header>
+  <a class="name" href="./">{{name}}</a>
+  <nav aria-label="Work">
+{{menu}}
+  </nav>
+  <a class="hire" href="#contact">Contact</a>
+</header>
+<main>
+  <h1 id="say">Graphic designer making <span><button type="button" data-set="posters">posters</button>,</span> <span><button type="button" data-set="brand">brands</button>,</span> <button type="button" data-set="tees">T-shirts</button> and <span><button type="button" data-set="merch">merch</button>.</span></h1>
+  <div class="lead" id="lead">
+{{lead}}
+  </div>
+{{sections}}
+</main>
+<footer id="contact" tabindex="-1">
+  <h2>Have something that needs designing?</h2>
+  <p class="ways">
+    <a href="{{mail}}">{{email}}</a>
+    <a href="{{whatsapp}}" target="_blank" rel="noreferrer">WhatsApp</a>
+  </p>
+  <p class="social">
+{{socials}}
+<a href="{{film}}">Film and motion work</a>
+  </p>
+</footer>
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v-art"><img id="v-img" alt=""></div>
+  <div class="v-side">
+    <div class="v-nav">
+      <button type="button" id="v-prev">Previous</button>
+      <button type="button" id="v-next">Next</button>
+      <button type="button" id="v-close">Close</button>
+    </div>
+    <div class="v-text">
+      <h2 id="v-title"></h2>
+      <p id="v-note"></p>
+      <p class="v-meta"><span id="v-client"></span><br><span id="v-tools"></span></p>
+      <p class="v-links"><a id="v-full" target="_blank">Open full size</a> <a id="v-link" target="_blank" rel="noreferrer"></a></p>
+    </div>
+    <div class="v-more" id="v-more"></div>
+  </div>
+</dialog>
+<script type="application/json" id="tones">{{tones}}</script>
+<script type="application/json" id="sets">{{sets}}</script>
+<script type="application/json" id="data">{{data}}</script>
+<script src="site.js?v={{v}}" defer></script>
+</body>
+</html>
