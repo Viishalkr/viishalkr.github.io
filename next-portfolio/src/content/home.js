@@ -8,21 +8,21 @@ const w = (path) => `/work/${path}.jpg`;
 // so nothing gets cropped. `at` moves the crop of a cover.
 export const TILES = [
   { slug: "ehsaas-tee-design", at: "50% 60%", tags: ["T-shirt"] },
-  { slug: "pantheon-26-branding", tags: ["Identity", "Teaser"] },
   { slug: "doerte-space-explainers", tags: ["YouTube", "Editing"] },
-  {
-    slug: "my-seven-evil-exes",
-    tags: ["Short films", "Posters"],
-    ground: "#2a0508",
-    set: ["my-seven-evil-exes/p1", "my-seven-evil-exes/p4", "my-seven-evil-exes/cover"].map(w),
-  },
   {
     slug: "shopfloor-agency-brand",
     tags: ["Brand", "Launch"],
     ground: "#0b2a55",
     set: ["shopfloor-agency-brand/slide-1", "shopfloor-agency-brand/slide-2", "shopfloor-agency-brand/slide-4"].map(w),
   },
+  { slug: "pantheon-26-branding", tags: ["Identity", "Teaser"] },
   { slug: "goswagger-tee-designs", tags: ["T-shirts", "Illustration"] },
+  {
+    slug: "my-seven-evil-exes",
+    tags: ["Short films", "Posters"],
+    ground: "#2a0508",
+    set: ["my-seven-evil-exes/p1", "my-seven-evil-exes/p4", "my-seven-evil-exes/cover"].map(w),
+  },
   { slug: "lenzzz-brand-merch", tags: ["Merch", "Vehicles"] },
   {
     slug: "kashreyy-brand-launch",

@@ -49,13 +49,13 @@ export default function Intro({ whatsapp, email }) {
     <section id="about" className="scroll-mt-24 px-6 pb-28 pt-20 md:pb-44 md:pt-32">
       <div className="mx-auto max-w-[41rem] space-y-6 text-[clamp(1.3rem,2.05vw,1.85rem)] leading-[1.42] tracking-[-0.025em]">
         <p>
-          I started behind a camera, running my college photography club, making short films and leading creative for a <Pen kind="mark" color="#ffe45c">10,000-person festival</Pen>.
+          I started behind a camera, running my college photography club, making short films and leading publicity for a <Pen kind="mark" color="#ffe45c">10,000-person festival</Pen>.
         </p>
         <p>
           Now I make <Pen kind="circle" color="#5cc3f5" wait={0.35}>brands and posters</Pen> for agencies, explainers for YouTube channels, and merch for teams. One reel I edited passed <Pen kind="circle" color="#f28bb1" wait={0.5}>3.6M views</Pen> with no paid promotion.
         </p>
         <p>
-          I design the brand and edit the video, so you don&rsquo;t need two freelancers.{" "}
+          You don&rsquo;t need two freelancers, and your poster will always match your film.{" "}
           <a href="#brief" className="text-[oklch(0.5_0.1_170)]"><Pen kind="line" color="#7fd6c2" wait={0.7}>Let&rsquo;s talk.</Pen></a>
         </p>
       </div>

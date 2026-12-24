@@ -31,9 +31,9 @@ export default async function Image() {
         <div style={{ position: "absolute", left: 190, right: 190, top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <img src={photo} width={130} height={130} style={{ borderRadius: 65, objectFit: "cover" }} />
-          <div style={{ fontSize: 30, color: "#777788", marginTop: 26 }}>Vishal Kumar</div>
-          <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08, marginTop: 14 }}>Graphic designer</div>
-          <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08 }}>& video editor</div>
+          <div style={{ fontSize: 30, color: "#777788", marginTop: 26 }}>Vishal Kumar, designer & video editor</div>
+          <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08, marginTop: 14 }}>I design the brand</div>
+          <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08 }}>and edit the film</div>
         </div>
       </div>
     ),

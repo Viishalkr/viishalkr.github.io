@@ -33,6 +33,13 @@ const LOCAL_PROJECTS = [
     result:
       "Finished videos include “Every Extreme Speed Explained in 9 Minutes” and “All 8 Terrifying Facts About Time Explained in 8 Minutes”, with Neptune and Saturn episodes in production.",
     software: ["Premiere Pro", "After Effects", "AI image generation"],
+    ai: "The scene illustrations are made with AI image generation. The grade, animation, edit and sound design are mine.",
+    process: [
+      ["process-1.jpg", 1600, 900, "Gears around a clock-shaped gap, in warm gold", "First, a style test: rich colour and deep shadows"],
+      ["process-2.jpg", 1600, 900, "The astronaut standing between two glowing screens", "Then the astronaut inside that style"],
+      ["process-3.jpg", 1600, 900, "The astronaut floating past a blue planet", "The approved look for the character"],
+      ["g1.jpg", 1600, 899, "A fighter jet over a coastal city, with a hand-drawn border", "A finished scene, with the hand-drawn border"],
+    ],
     gallery: [
       ["g1.jpg", 1600, 899, "A fighter jet streaks over a coastal city", "Every Extreme Speed"],
       ["g4.jpg", 1600, 899, "Illustrated scene from Every Extreme Speed", "Every Extreme Speed"],
@@ -87,6 +94,12 @@ const LOCAL_PROJECTS = [
     result:
       "One identity carried across the whole fest: logo and emblem, Instagram launch, event posters, merch, stationery and the coming-soon teaser.",
     software: ["Illustrator", "Photoshop", "After Effects", "Premiere Pro"],
+    process: [
+      ["process-letters.jpg", 1600, 1100, "The eight letters of Pantheon as separate shapes", "Each letter is its own geometric shape"],
+      ["process-wordmark.jpg", 1600, 1100, "The Pantheon wordmark in black", "Set together, they become the wordmark"],
+      ["process-emblem.jpg", 1600, 1100, "A column with a laurel wreath, in white on purple", "The emblem: a column held by a laurel"],
+      ["process-launch.jpg", 1600, 1100, "The wordmark and emblems on the purple launch background", "Both together on the Instagram launch"],
+    ],
     gallery: [
       ["logo-purple.jpg", 1600, 1600, "Pantheon wordmark and emblems on the purple launch background", "Identity"],
       ["logo-black.jpg", 1600, 363, "Pantheon wordmark in black", "Wordmark"],
@@ -118,6 +131,11 @@ const LOCAL_PROJECTS = [
     software: ["Premiere Pro", "After Effects", "AI video generation"],
     link: "/work/verasana-training-videos/app-launch.mp4",
     linkText: "Watch the app launch film",
+    stats: [
+      { _key: "videos", value: "20", label: "Onboarding videos delivered" },
+      { _key: "minutes", value: "25 min", label: "Of finished content" },
+    ],
+    ai: "The presenter is AI-generated. The edit, title cards, logo animation and captions are mine.",
     gallery: [
       ["f8.jpg", 1600, 899, "Practical Application title card"],
       ["f15.jpg", 1600, 899, "Two tyres compared side by side"],
@@ -145,6 +163,13 @@ const LOCAL_PROJECTS = [
       "Designed a three-face cube logo in navy and blues, then a five-slide intro carousel around it: bold headline type, 3D machinery renders and one clear message per slide. Everything is built from a Photoshop script, so new posts stay on brand.",
     result: "Logo, Instagram profile picture and a five-slide launch carousel.",
     software: ["Photoshop"],
+    process: [
+      ["process-1.jpg", 1080, 1080, "Shopfloor Agency written in white on navy", "The profile picture started as plain type. The cube replaced it"],
+      ["process-2.jpg", 1080, 1350, "A dense first version of the launch post", "First launch post: every message on one image"],
+      ["process-3.jpg", 1080, 1350, "A simpler post over a photo of a factory floor", "Second try: one sentence over a factory floor"],
+      ["process-4.jpg", 1080, 1350, "The first slide of the first carousel version", "Then a carousel, with one message per slide"],
+      ["slide-1.jpg", 1080, 1350, "The final first slide with a 3D machine", "Final: a 3D machine render replaces the dark photo"],
+    ],
     gallery: [
       ["logo.jpg", 1200, 1200, "Shopfloor cube logo"],
       ["slide-2.jpg", 1080, 1350, "Carousel slide 2"],
@@ -170,6 +195,7 @@ const LOCAL_PROJECTS = [
     result:
       "Presentation boards for a full merch range (t-shirt, hoodie, windbreaker, drinkware, bags and stationery) and magnetic vehicle graphics for a van and a bus boat.",
     software: ["Photoshop", "AI image generation"],
+    ai: "AI image generation helped make the product scenes. The brand system, layouts and boards are mine.",
     gallery: [
       ["g2.jpg", 1600, 1066, "Lenzzz merch range"],
       ["g3.jpg", 1600, 1066, "Lenzzz premium t-shirt board"],
@@ -357,6 +383,7 @@ const LOCAL_PROJECTS = [
       "Worked in a sage, forest-green and cream palette with mountain and pine illustrations. Designed polos, a windbreaker, hats, drinkware, bags and camping gear, plus magnetic panels for a van and a bus boat, each shown on a lifestyle board.",
     result: "A full collection of product boards and a vehicle graphics package.",
     software: ["Photoshop", "AI image generation"],
+    ai: "AI image generation helped make the product scenes. The brand system, layouts and boards are mine.",
     gallery: [
       ["g1.jpg", 1600, 1280, "Turtle Time Farms windbreaker board"],
       ["g4.jpg", 1600, 1280, "Turtle Time Farms polo shirt"],
@@ -480,6 +507,8 @@ export const localProjects = LOCAL_PROJECTS.map((p, i) => {
     result: p.result ?? null,
     stats: p.stats ?? [],
     software: p.software ?? [],
+    ai: p.ai ?? null,
+    process: (p.process ?? []).map(([f, w, h, alt, caption]) => img(p.slug, f, w, h, alt, caption)),
     gallery: (p.gallery ?? []).map(([f, w, h, alt, caption]) => img(p.slug, f, w, h, alt, caption)),
     spiral: (p.spiral ?? []).map(([f, width, height, title]) => ({ src: `/work/${p.slug}/${f}`, width, height, title })),
     _updatedAt: "2026-12-19T00:00:00Z",

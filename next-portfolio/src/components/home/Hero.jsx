@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Reels from "./Reels";
+import Showreel from "./Showreel";
 import { REELS } from "../../content/home";
 
 export default function Hero({ whatsapp }) {
@@ -18,9 +19,9 @@ export default function Hero({ whatsapp }) {
             </span>
           </p>
           <h1 className="rise mt-5 text-[clamp(1.75rem,4.7vw,4.6rem)] font-light leading-[1.06] tracking-[-0.045em]" style={{ "--i": 2 }}>
-            Graphic designer
+            I design the brand
             <br />
-            &amp; video editor
+            and edit the film
           </h1>
           <div className="rise mt-8 flex flex-col items-center gap-3 md:flex-row" style={{ "--i": 3 }}>
             <a href={whatsapp} target="_blank" rel="noreferrer" className="whitespace-nowrap rounded-full bg-ink px-6 py-3.5 text-[15px] text-bg transition-transform duration-300 hover:scale-[1.04]">
@@ -30,7 +31,8 @@ export default function Hero({ whatsapp }) {
               Start a project <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </a>
           </div>
-          <p className="rise mt-6 font-mono text-xs text-mute" style={{ "--i": 4 }}>Based in India, working worldwide</p>
+          <div className="rise mt-4" style={{ "--i": 4 }}><Showreel /></div>
+          <p className="rise mt-4 text-balance font-mono text-xs leading-relaxed text-mute" style={{ "--i": 5 }}>Graphic designer &amp; video editor in India, working worldwide</p>
         </div>
       </div>
     </section>

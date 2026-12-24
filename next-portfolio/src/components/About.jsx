@@ -58,7 +58,7 @@ export default function About() {
             </p>
             <div className="about-reveal mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 text-mute leading-relaxed max-w-[68ch]">
               <p>
-                I started behind a camera, running my college photography club, making short films and leading creative for a 10,000-person festival.
+                I started behind a camera, running my college photography club, making short films and leading publicity for Bitotsav ’26. That campaign reached 5.3M+ on Instagram, and about 10,000 people came on the final day.
               </p>
               <p>
                 Now I make launch carousels and merch for agencies, explainers for YouTube channels, and reels that travel. I take commissions worldwide.

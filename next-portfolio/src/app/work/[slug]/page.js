@@ -57,10 +57,12 @@ export default async function CaseStudy({ params }) {
     project.objective && { kicker: "Brief", text: project.objective },
     project.engineering && { kicker: "Process", text: project.engineering },
     project.result && { kicker: "Result", text: project.result },
+    project.ai && { kicker: "Use of AI", text: project.ai },
   ].filter(Boolean);
 
   const gallery = project.gallery ?? [];
   const stats = project.stats ?? [];
+  const process = project.process ?? [];
 
   // Next/previous follow the home page order and wrap around.
   const index = allProjects.findIndex((p) => p.slug === slug);
@@ -157,6 +159,21 @@ export default async function CaseStudy({ params }) {
           </dl>
         )}
       </div>
+
+      {/* How the design got there */}
+      {process.length > 0 && (
+        <section aria-labelledby="process" className="mt-20 px-5 md:mt-32 md:px-10">
+          <h2 id="process" className="border-t border-fg/10 pt-5 text-sm text-mute">How it got there</h2>
+          <ol className={`mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 ${process.length > 4 ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
+            {process.map((img) => (
+              <li key={img._key}>
+                <SanityImage src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 768px) 24vw, 46vw" className="h-auto w-full rounded-xl bg-bg" />
+                <p className="mt-3 text-sm leading-snug text-mute">{img.caption}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {/* Gallery */}
       {gallery.length > 0 && (
