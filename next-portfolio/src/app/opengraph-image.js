@@ -10,30 +10,30 @@ const load = async (path) =>
   `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public", path))).toString("base64")}`;
 
 export default async function Image() {
-  const [a, b, c] = await Promise.all([
-    load("work/my-seven-evil-exes/cover.jpg"),
-    load("work/doerte-space-explainers/cover.jpg"),
-    load("work/pantheon-26-branding/cover.jpg"),
-  ]);
-  const card = (src, w, h, x, y, r, o) => (
+  const [a, b, c, d, e, f] = await Promise.all(
+    ["ehsaas-tee-design/tee", "doerte-space-explainers/cover", "goswagger-tee-designs/03_Couple_Sol_Sun", "shopfloor-agency-brand/slide-1", "my-seven-evil-exes/p4", "pantheon-26-branding/heritage-night"].map((p) => load(`work/${p}.jpg`))
+  );
+  const photo = await load("assets/profile.jpg");
+  const card = (src, left, top) => (
     // eslint-disable-next-line jsx-a11y/alt-text
-    <img
-      src={src}
-      width={w}
-      height={h}
-      style={{ position: "absolute", left: x, top: y, borderRadius: 22, objectFit: "cover", transform: `rotate(${r}deg)`, opacity: o }}
-    />
+    <img src={src} width={210} height={262} style={{ position: "absolute", left, top, borderRadius: 6, objectFit: "cover" }} />
   );
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#141312", color: "#f3f2ef", fontFamily: "sans-serif" }}>
-        {card(a, 250, 330, 600, 40, -8, 0.55)}
-        {card(c, 420, 280, 740, 300, 6, 0.8)}
-        {card(b, 460, 258, 640, 170, -3, 1)}
-        <div style={{ position: "absolute", left: 72, bottom: 72, display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, fontWeight: 600, letterSpacing: -3, lineHeight: 1 }}>VISHAL KUMAR</div>
-          <div style={{ fontSize: 34, color: "#a3a19c", marginTop: 18 }}>designer & video editor, india</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#ffffff", color: "#2b2b38", fontFamily: "sans-serif" }}>
+        {card(a, -20, -60)}
+        {card(b, -20, 206)}
+        {card(c, -20, 472)}
+        {card(d, 1010, -120)}
+        {card(e, 1010, 146)}
+        {card(f, 1010, 412)}
+        <div style={{ position: "absolute", left: 190, right: 190, top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+          {/* eslint-disable-next-line jsx-a11y/alt-text */}
+          <img src={photo} width={130} height={130} style={{ borderRadius: 65, objectFit: "cover" }} />
+          <div style={{ fontSize: 30, color: "#777788", marginTop: 26 }}>Vishal Kumar</div>
+          <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08, marginTop: 14 }}>Graphic designer</div>
+          <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08 }}>& video editor</div>
         </div>
       </div>
     ),

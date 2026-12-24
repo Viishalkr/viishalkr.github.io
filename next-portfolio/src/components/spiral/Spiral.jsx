@@ -73,6 +73,8 @@ export default function Spiral({ projects, list = projects }) {
         } ${ready ? "" : "opacity-0"}`}
       />
 
+      <div aria-hidden className={`spiral-fade pointer-events-none absolute inset-0 transition-opacity duration-500 ${view === "spiral" ? "opacity-100" : "opacity-0"}`} />
+
       <SiteHeader
         fixed={false}
         center={

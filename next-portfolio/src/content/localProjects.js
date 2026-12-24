@@ -54,12 +54,11 @@ const LOCAL_PROJECTS = [
     objective:
       "A Hindi short film series where each episode tells one relationship story, based on true events. I wanted every episode to feel like its own small film, with its own look and its own poster.",
     engineering:
-      "I wrote, shot, directed and edited each episode, graded every one to its own mood, from neon pink and purple to warm café light, and wrote the handwritten-style subtitles. The series poster uses halftone eyes, torn paper and a stacked red-and-black title, and each episode gets a minimal poster of its own.",
+      "I wrote, shot, directed and edited each episode, graded every one to its own mood, from neon pink and purple to warm café light, and wrote the handwritten-style subtitles. The series poster uses close-up eyes, torn paper and a stacked red-and-black title, and each episode gets a minimal poster of its own.",
     result:
-      "Episode 1, “Koi Iktara”, and Episode 2, “Chand”, are finished, with a series poster in four variations and episode posters for Chand and Payal.",
+      "Episode 1, “Koi Iktara”, and Episode 2, “Chand”, are finished, with a series poster in three variations and episode posters for Chand and Payal.",
     software: ["Premiere Pro", "Photoshop"],
     gallery: [
-      ["p3.jpg", 1080, 1350, "My Seven Evil Exes poster, halftone version"],
       ["p1.jpg", 1080, 1350, "My Seven Evil Exes poster, red version"],
       ["p4.jpg", 1080, 1350, "My Seven Evil Exes poster, dark version"],
       ["chand.jpg", 900, 1600, "Chand episode poster"],
@@ -84,7 +83,7 @@ const LOCAL_PROJECTS = [
     objective:
       "Pantheon is BIT Mesra's technology fest, \"celebrating next-gen technology\". It needed a whole identity for 2026: a logo, a system that works from Instagram to letterheads, posters for every event, merch, and a teaser to announce the fest was coming.",
     engineering:
-      "I drew a custom geometric wordmark and a column-and-laurel emblem, then built the system around deep purple and black with a cosmic thread running through it. Each event got its own poster: Heritage Night and Raag Band in red, the Quiz in violet. I designed the official merch drop and the letterhead, and animated the coming-soon teaser in After Effects: a fast cyberpunk collage that snaps to white and lands on the wordmark and 2026.",
+      "I drew a custom geometric wordmark and a column-and-laurel emblem, then built the system around deep purple and black with a cosmic thread running through it. Each event got its own poster: Heritage Night in red, the Quiz in violet. I designed the official merch drop and the letterhead, and animated the coming-soon teaser in After Effects: a fast cyberpunk collage that snaps to white and lands on the wordmark and 2026.",
     result:
       "One identity carried across the whole fest: logo and emblem, Instagram launch, event posters, merch, stationery and the coming-soon teaser.",
     software: ["Illustrator", "Photoshop", "After Effects", "Premiere Pro"],
@@ -93,7 +92,6 @@ const LOCAL_PROJECTS = [
       ["logo-black.jpg", 1600, 363, "Pantheon wordmark in black", "Wordmark"],
       ["heritage-night.jpg", 1281, 1600, "Heritage Night event poster", "Heritage Night"],
       ["quiz.jpg", 1280, 1600, "Pantheon Quiz event poster", "Pantheon Quiz"],
-      ["raag-band.jpg", 1600, 1066, "Raag Band performance poster", "Raag Band"],
       ["merch.jpg", 900, 1600, "Official merch coming soon post", "Merch drop"],
       ["insta-notice.jpg", 900, 1600, "Instagram notice template", "Instagram system"],
       ["core-team.jpg", 1280, 1600, "CORE team announcement poster", "Core team"],
@@ -208,7 +206,7 @@ const LOCAL_PROJECTS = [
   {
     slug: "event-poster-design",
     title: "Event & Poster Design",
-    tagline: "Posters, teasers and merch for college theatre and photography events",
+    tagline: "Posters and teasers for college theatre and photography events",
     category: "DESIGN",
     featured: true,
     cover: ["fables.jpg", 1600, 1600],
@@ -218,18 +216,17 @@ const LOCAL_PROJECTS = [
       ["ehsaas-auditions.jpg", 1280, 1600, "Ehsaas Auditions"],
       ["dramanite-teaser.jpg", 1280, 1600, "Dramanite '25 Teaser"],
       ["dramanite-coming-soon.jpg", 1280, 1600, "Dramanite '25 Coming Soon"],
-      ["ehsaas-merch.jpg", 1267, 1600, "Ehsaas Tee"],
       ["dramanite-flex.jpg", 1600, 1200, "Dramanite '25"],
     ],
     client: "Ehsaas Dramatics Society & the college photography club",
     role: "Poster Design",
     year: "2024–2025",
     objective:
-      "The college dramatics society and photography club needed posters that would get students to show up: audition calls, teasers, main event posters, festive greetings and merch.",
+      "The college dramatics society and photography club needed posters that would get students to show up: audition calls, teasers, main event posters and festive greetings.",
     engineering:
       "Every piece starts from one idea and a matching style. Dramanite '25 runs from black-and-white Hindi cinema teasers with a heavy Devanagari logotype to a cartoon-collage main poster. The Ehsaas auditions poster is styled as a Mumbai boarding pass, Dramanite Auditions borrows mid-century film posters, and Fables in Focus uses a split-tile portrait in teal and red.",
     result:
-      "A full year of event graphics, from audition calls to the main festival poster, plus a T-shirt design for Ehsaas.",
+      "A full year of event graphics, from audition calls to the main festival poster.",
     software: ["Photoshop"],
     gallery: [
       ["dramanite-flex.jpg", 1600, 1200, "Dramanite '25 main event poster", "Dramanite '25 — main poster"],
@@ -238,9 +235,25 @@ const LOCAL_PROJECTS = [
       ["ehsaas-auditions.jpg", 1280, 1600, "Ehsaas auditions poster styled as a boarding pass"],
       ["utkrisht.jpg", 1600, 1066, "Utkrisht photography event cover"],
       ["eid.jpg", 1280, 1600, "Eid-e-Milad greeting"],
-      ["ehsaas-merch.jpg", 1267, 1600, "Ehsaas T-shirt design"],
       ["cover.jpg", 1280, 1600, "Dramanite auditions poster"],
     ],
+  },
+  {
+    slug: "ehsaas-tee-design",
+    title: "Ehsaas — T-shirt Design",
+    tagline: "Streetwear merch for the college dramatics society",
+    category: "DESIGN",
+    featured: true,
+    cover: ["tee.jpg", 1267, 1600],
+    client: "Ehsaas Dramatics Society",
+    role: "Merchandise Design",
+    objective:
+      "A bold merch graphic for the college dramatics society: something members would wear off stage, that still says theatre at first glance.",
+    engineering:
+      "Monochrome artwork, gothic lettering and the twin comedy and tragedy masks, built as a high-contrast print that holds up on an oversized tee.",
+    result: "A print-ready T-shirt design for the society's merch run.",
+    software: ["Photoshop", "Illustrator"],
+    gallery: [],
   },
   {
     slug: "goswagger-tee-designs",

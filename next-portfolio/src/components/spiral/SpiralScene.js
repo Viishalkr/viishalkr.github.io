@@ -44,8 +44,8 @@ const FRAG = /* glsl */ `
     tuv = (tuv - 0.5) * (1.0 - uHover * 0.06) + 0.5;
 
     // Far cards sample a blurrier mip: cheap depth of field.
-    vec3 col = uHasMap > 0.5 ? texture2D(uMap, tuv, uDim * 4.5).rgb : vec3(0.06);
-    col *= mix(1.0, 0.28, uDim);
+    vec3 col = uHasMap > 0.5 ? texture2D(uMap, tuv, uDim * 1.6).rgb : vec3(0.06);
+    col *= mix(1.0, 0.16, uDim);
     col += uHover * 0.04;
 
     vec2 p = (vUv - 0.5) * uPlane;
@@ -58,8 +58,8 @@ const FRAG = /* glsl */ `
 `;
 
 const CARD_H = 1.28;
-const STEP = 0.6; // radians between cards
-const PITCH = 0.5; // vertical distance between cards
+const GAP = 0.36; // space between the edges of neighbouring cards, along the helix
+const PITCH = 1.0; // how far the helix drops per radian it turns
 
 function bentPlane(w, h, radius) {
   const g = new THREE.PlaneGeometry(w, h, 40, 1);
@@ -90,6 +90,7 @@ export function createSpiral(canvas, projects, { onActive, onHover, onOpen, redu
   scene.add(helix);
 
   let radius = 3.2;
+  let cardScale = 1;
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin("anonymous");
 
@@ -135,6 +136,18 @@ export function createSpiral(canvas, projects, { onActive, onHover, onOpen, redu
     });
     return card;
   });
+
+  // Card centres along the helix, spaced by each card's real width so the
+  // gap between neighbours is the same for posters and wide videos.
+  const centres = [0];
+  for (let i = 0; i < N; i++) centres.push(centres[i] + cards[i].w / 2 + GAP + cards[(i + 1) % N].w / 2);
+  const LOOP = centres[N];
+  const SLOT = LOOP / N; // average spacing, to turn a distance back into "cards away"
+  const along = (x) => {
+    const n = Math.floor(x);
+    const k = ((n % N) + N) % N;
+    return Math.floor(n / N) * LOOP + centres[k] + (x - n) * (centres[k + 1] - centres[k]);
+  };
 
   // Scroll state, in card units.
   const state = {
@@ -198,7 +211,8 @@ export function createSpiral(canvas, projects, { onActive, onHover, onOpen, redu
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const narrow = w < 700;
-    const next = narrow ? 2.1 : 3.2;
+    const next = narrow ? 2.3 : 3.2;
+    cardScale = narrow ? 0.72 : 1;
     camera.position.set(0, 0, narrow ? 10.5 : 10);
     camera.fov = narrow ? 40 : 34;
     camera.updateProjectionMatrix();
@@ -209,6 +223,7 @@ export function createSpiral(canvas, projects, { onActive, onHover, onOpen, redu
         c.mesh.geometry = bentPlane(c.w, CARD_H, radius);
       });
     }
+    cards.forEach((c) => c.mesh.scale.setScalar(cardScale));
   };
   resize();
   window.addEventListener("resize", resize);
@@ -278,17 +293,59 @@ export function createSpiral(canvas, projects, { onActive, onHover, onOpen, redu
 
     let best = -1;
     let bestDist = 1e9;
+    // Distance of every card from the scroll point, along the helix.
+    const here = along(state.current);
+    const dist = cards.map((_, i) => {
+      const d = centres[i] - here;
+      return ((((d + LOOP / 2) % LOOP) + LOOP) % LOOP) - LOOP / 2;
+    });
+    // Cards turned away from the camera look squeezed, and so do the gaps
+    // between them. Widen each gap by how far it has turned, so it reads the
+    // same on screen at the front and at the sides. The extra is zero at the
+    // front, so nothing jumps as you scroll.
+    const toAngle = cardScale / radius;
+    const extra = (mid) => GAP * toAngle * (1 / Math.max(Math.cos(mid), 0.3) - 1);
+    const order = dist.map((d, i) => i).sort((x, y) => dist[x] - dist[y]);
+    // A gap's extra goes to whichever side of the scroll point the gap is on
+    // (split if the scroll point is inside it), so cards never jump.
+    const gap = (l, r) => {
+      const g0 = dist[l] + cards[l].w / 2;
+      const g1 = dist[r] - cards[r].w / 2;
+      const right = g1 <= g0 ? (g0 >= 0 ? 1 : 0) : Math.min(1, Math.max(0, (g1 - Math.max(g0, 0)) / (g1 - g0)));
+      return { mid: ((g0 + g1) / 2) * toAngle, right };
+    };
+    const angle = new Array(N);
+    const first = Math.max(0, order.findIndex((i) => dist[i] >= 0));
+    let push = 0;
+    for (let k = first; k < N; k++) {
+      const i = order[k];
+      if (k > 0) {
+        const g = gap(order[k - 1], i);
+        push += extra(g.mid + push) * g.right;
+      }
+      angle[i] = dist[i] * toAngle + push;
+    }
+    push = 0;
+    for (let k = first - 1; k >= 0; k--) {
+      const i = order[k];
+      const g = gap(i, order[k + 1]);
+      push -= extra(g.mid + push) * (1 - g.right);
+      angle[i] = dist[i] * toAngle + push;
+    }
+
     cards.forEach((c, i) => {
-      let t = i - state.current;
-      t = ((((t + N / 2) % N) + N) % N) - N / 2;
-      const a = t * STEP;
-      c.mesh.position.set(Math.sin(a) * radius, -t * PITCH, Math.cos(a) * radius - radius * 0.35);
+      const d = dist[i];
+      const t = d / SLOT;
+      const a = angle[i];
+      c.mesh.position.set(Math.sin(a) * radius, -a * PITCH * cardScale, Math.cos(a) * radius - radius * 0.35);
       c.mesh.rotation.y = a;
       const front = Math.cos(a); // 1 = facing camera
       const edge = 1 - Math.min(1, Math.max(0, (Math.abs(t) - N / 2 + 3) / 3));
       const u = c.material.uniforms;
       u.uDim.value = Math.min(1, Math.max(0, (1 - front) * 0.55 + Math.abs(t) * 0.035));
-      u.uAlpha.value += (edge - u.uAlpha.value) * 0.08;
+      // Fade cards out as they turn edge-on, so the sides never pile up.
+      const back = 0.16 + 0.84 * Math.min(1, Math.max(0, (front - 0.15) / 0.45));
+      u.uAlpha.value += (edge * back - u.uAlpha.value) * 0.08;
       u.uVel.value = flex;
       c.hover += ((state.hovered === i ? 1 : 0) - c.hover) * 0.12;
       u.uHover.value = c.hover;

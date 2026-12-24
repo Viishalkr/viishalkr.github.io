@@ -75,7 +75,7 @@ export default async function CaseStudy({ params }) {
     <SiteHeader />
     <article className="panel-in relative mx-2 mb-2 mt-[4.75rem] min-h-screen overflow-hidden rounded-[2rem] bg-bg-raised pt-6 md:mx-4 md:mb-4 md:mt-[5.75rem] md:pt-8">
       <Link
-        href={project.category === "PHOTOGRAPHY" ? "/about#extra-skills" : `/?p=${slug}`}
+        href={project.category === "PHOTOGRAPHY" ? "/about#extra-skills" : `/#w-${slug}`}
         aria-label="Close project"
         className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-fg text-xl leading-none text-bg transition-transform duration-300 hover:scale-110 md:right-6 md:top-6"
       >

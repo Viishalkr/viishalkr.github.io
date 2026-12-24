@@ -11,10 +11,16 @@ Vishal Kumar's portfolio. It has to prove taste and range fast (posters, brand l
 ## Brand and tone
 Direct, confident, a little playful. Sounds like a person, not an agency. Short sentences, no buzzwords, no em dashes.
 
-## Direction (approved 2026-12-20): Poster wall
-The site should feel like his own print work: warm newsprint paper, film grain, halftone dots, torn-paper section edges, tape, and one loud poster red (from the My Seven Evil Exes and Dramanite posters). Big condensed display type in boxed, stacked words; typewriter labels like a boarding pass or film slate. Projects sit like printed posters pinned at slight angles that straighten on hover. Photos stay in full colour.
+## Direction (reference video chosen by Vishal, 2026-12-24): White sheet
+One calm white page. The work bends away in columns at both sides of the opening, lies edge to edge further down, and hangs in a dark round room at the end. Everything else is quiet: soft ink on white, pale blue panels, his own photo.
+
+## Always
+- Every design stays visible. No "show more", nothing hidden inside another project.
+- The Ehsaas tee comes first.
+- Even gaps, no accidental overlaps.
+- Rejected designs (My Seven Evil Exes halftone, Raag Band) stay out.
 
 ## Anti-references
-- Clean white SaaS template with rounded cards and grey text (the previous site).
-- Dark mode with neon accents.
-- Glassmorphism, gradient text, identical card grids.
+- Loud colour and chunky type (rejected as cheap).
+- A plain page with no idea in it.
+- Glassmorphism, gradient text, invented numbers or testimonials.

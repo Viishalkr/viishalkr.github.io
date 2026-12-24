@@ -1,79 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-const PAGES = [
-  ["works", "/"],
-  ["about", "/about"],
-  ["contact", "/contact"],
+const LINKS = [
+  ["Work", "/#work"],
+  ["About", "/about"],
+  ["Contact", "/contact"],
 ];
 
-// Top bar shared by every page: photo on the left, a centre slot (page links
-// by default, the spiral/list switch on the home page) and the menu pill.
-export default function SiteHeader({ center, fixed = true }) {
-  const [open, setOpen] = useState(false);
+// A small floating bar. On the home page it waits until you leave the opening.
+export default function SiteHeader({ late = false }) {
   const pathname = usePathname();
-
-  const links = (
-    <nav aria-label="Pages" className="flex items-center gap-3 text-[15px]">
-      {PAGES.map(([label, href], i) => (
-        <span key={href} className="flex items-center gap-3">
-          {i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-fg/60" />}
-          <Link
-            href={href}
-            aria-current={pathname === href ? "page" : undefined}
-            className={pathname === href ? "text-fg" : "text-mute transition-colors hover:text-fg"}
-          >
-            {label}
-          </Link>
-        </span>
-      ))}
-    </nav>
-  );
+  const [shown, setShown] = useState(!late);
+  useEffect(() => {
+    if (!late) return;
+    const check = () => {
+      const left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      setShown(window.scrollY > window.innerHeight * 0.7 && left > window.innerHeight * 0.5);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [late]);
 
   return (
-    <>
-      <header className={`${fixed ? "fixed" : "absolute"} inset-x-0 top-0 z-50 flex items-center justify-between p-5 md:p-7`}>
-        <Link href="/about" aria-label="About Vishal" className="relative block h-11 w-11 overflow-hidden rounded-full ring-1 ring-line md:h-12 md:w-12">
-          <Image src="/assets/profile.jpg" alt="Vishal Kumar" fill sizes="48px" className="object-cover object-[50%_30%]" priority />
+    <header className={`fixed left-1/2 top-4 z-50 -translate-x-1/2 transition-[translate,opacity,visibility] duration-700 ease-[var(--ease-expo)] ${shown ? "" : "invisible -translate-y-20 opacity-0"}`}>
+      <nav aria-label="Pages" className="flex items-center gap-1 rounded-full bg-bg p-1.5 text-[15px] shadow-[0_10px_40px_oklch(0.3_0.03_280/0.16)]">
+        <Link href="/" aria-label="Vishal Kumar, home" className="relative mr-1 h-10 w-10 overflow-hidden rounded-full">
+          <Image src="/assets/profile.jpg" alt="" fill sizes="40px" className="object-cover object-[50%_30%]" />
         </Link>
-
-        <div className={`absolute left-1/2 -translate-x-1/2 ${center ? "" : "hidden md:block"}`}>{center ?? links}</div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          className="flex items-center gap-2 rounded-full bg-fg px-4 py-2.5 text-[15px] text-bg transition-transform duration-300 hover:scale-[1.04]"
-        >
-          {open ? "close" : "menu"} <span className="h-1.5 w-1.5 rounded-full bg-bg" />
-        </button>
-      </header>
-
-      <div
-        className={`${fixed ? "fixed" : "absolute"} right-5 top-[4.6rem] z-50 w-[min(20rem,calc(100vw-2.5rem))] origin-top-right rounded-3xl bg-fg p-6 text-bg transition-all duration-500 ease-[var(--ease-expo)] md:right-7 md:top-[5.4rem] ${
-          open ? "scale-100 opacity-100" : "pointer-events-none invisible scale-90 opacity-0"
-        }`}
-      >
-        <ul className="space-y-1 text-3xl font-medium tracking-tight">
-          {PAGES.map(([label, href]) => (
-            <li key={href}>
-              <Link href={href} onClick={() => setOpen(false)} className={pathname === href ? "" : "opacity-50 transition-opacity hover:opacity-100"}>
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <a href="https://www.instagram.com/viishal.kr" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">Instagram</a>
-          <a href="https://www.behance.net/vishalkumar240" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">Behance</a>
-          <a href="https://www.linkedin.com/in/vishal-kumar-3a81271a1" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">LinkedIn</a>
-        </div>
-        <p className="mt-4 text-sm opacity-60">Designer & video editor based in India. Open for freelance work worldwide.</p>
-      </div>
-    </>
+        {LINKS.map(([label, href]) => (
+          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className={`rounded-full px-3.5 py-2.5 transition-colors hover:bg-bg-raised md:px-4 ${pathname === href ? "bg-bg-raised" : ""}`}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </header>
   );
 }
