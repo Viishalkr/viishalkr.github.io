@@ -5,10 +5,10 @@
 //   2. add it to PIECES
 //   3. add its id to its section in SECTIONS, where you want it to appear.
 //      Rows are worked out for you: always full, never cropped, equal gaps.
+//   4. to put it in the 3D ribbon too, add its id to RIBBON
 
 export const SITE = {
   name: "Vishal Kumar",
-  theme: "black", // "black" or "light"
   email: "kumarvishal1627@gmail.com",
   whatsapp: "916203899720",
   film: "https://vishalkr.vercel.app",
@@ -135,8 +135,17 @@ export const SECTIONS = [
   },
 ];
 
-// The opening row: the best work, large. Any shape works.
-export const LEAD = [
-  "ehsaas-tee", "seven-exes", "heritage-night", "dramanite-25", "sol", "fables-in-focus",
-  "ehsaas-auditions", "born-wild", "dramanite-auditions", "pantheon-dates",
+// The 3D ribbon, in order. Everything else is in the gallery below it.
+export const RIBBON = [
+  "ehsaas-tee", "seven-exes", "heritage-night", "turtle-vehicles", "sol", "dramanite-auditions", "pantheon-dates",
+  "kashreyy-1", "born-wild", "lenzzz-hoodie", "fables-in-focus", "luna", "ehsaas-auditions", "shopfloor-1", "dramanite-25",
+  "leo", "seven-exes-eyes", "pantheon-identity", "turtle-range", "chand", "sol-luna-tees", "pantheon-quiz",
+  "shopfloor-logo", "seven-exes-smoke", "turtle-polo", "pantheon-merch", "leo-tee", "eid-e-milad", "lenzzz-vehicles",
+  "payal", "kashreyy-mark", "dramanite-teaser", "born-wild-tee", "doerte-astronaut",
 ];
+
+// The first design in the gallery.
+export const FIRST = "ehsaas-tee";
+
+// Real 9:16 designs, shown in the phone.
+export const STORIES = ["pantheon-merch", "chand", "payal", "pantheon-story"];

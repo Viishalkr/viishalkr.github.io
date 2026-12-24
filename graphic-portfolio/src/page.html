@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="{{theme}}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,32 +11,94 @@
 <meta name="twitter:card" content="summary_large_image">
 {{meta}}
 <meta name="theme-color" content="{{page}}">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+{{early}}
 <link rel="stylesheet" href="site.css?v={{v}}">
 </head>
-<body>
-<a class="skip" href="#posters">Skip to the work</a>
+<body data-email="{{email}}" data-phone="{{phone}}">
+<a class="skip" href="#work">Skip to the work</a>
+<div class="sky" aria-hidden="true"><i class="paper"></i><i class="deep"></i><i class="blue"></i></div>
+<svg class="defs" aria-hidden="true"><filter id="rush" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="rush-blur" stdDeviation="0 0"/></filter></svg>
 <header>
-  <a class="name" href="./">{{name}}</a>
+  <a class="name" href="./"><img src="me.webp" width="72" height="72" alt="">{{name}}</a>
   <nav aria-label="Work">
 {{menu}}
   </nav>
-  <a class="hire" href="#contact">Contact</a>
+  <a class="cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
 </header>
 <main>
-  <h1 id="say">Graphic designer making <span><button type="button" data-set="posters">posters</button>,</span> <span><button type="button" data-set="brand">brands</button>,</span> <button type="button" data-set="tees">T-shirts</button> and <span><button type="button" data-set="merch">merch</button>.</span></h1>
-  <div class="lead" id="lead">
-{{lead}}
+<div class="film" id="film">
+  <div class="pin">
+    <div class="scene hero" data-scene="hero">
+      <h1><span class="l1">I make <em>posters</em></span> <span class="l2">people keep.</span></h1>
+      <p class="sub">Posters, brands, T-shirts and merch.<br>Designed by {{name}}.</p>
+      <p class="hint">Scroll to explore<svg viewBox="0 0 14 22" aria-hidden="true"><rect x="1" y="1" width="12" height="20" rx="6"/><path d="M7 6v4"/></svg></p>
+    </div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="scene piles" data-scene="piles">
+      <p class="mono tl"><span id="clock"></span><br>Designs {{count}}</p>
+      <h2>Every design starts in a pile. Go on, <em>pull one out.</em></h2>
+      <ul class="pulls mono">
+{{pulls}}
+      </ul>
+    </div>
+    <div class="scene ring" data-scene="ring">
+      <h2>Made to be read fast.<br><em>Kept</em> for a long time.</h2>
+      <div>
+        <p>You bring the event, the brand or the drop. I bring one clear idea, and the design that carries it.</p>
+        <form class="ask" id="ask">
+          <label class="off" for="ask-in">What do you need designed?</label>
+          <input id="ask-in" name="need" autocomplete="off" placeholder="A poster for my college fest">
+          <button aria-label="Send this on WhatsApp"><span aria-hidden="true">→</span></button>
+        </form>
+        <p class="mono tiny">Opens WhatsApp with your message</p>
+      </div>
+    </div>
+    <div class="scene tunnel" data-scene="tunnel">
+      <h2 id="words"><b>One idea</b> per design. Big enough to read from across the road, strong enough to <b>wear on your back.</b></h2>
+      <dl>
+        <div><dt>designs</dt><dd>{{count}}</dd></div>
+        <div><dt>clients and projects</dt><dd>{{clients}}</dd></div>
+        <div><dt>kinds of work</dt><dd>{{kinds}}</dd></div>
+      </dl>
+    </div>
   </div>
-{{sections}}
+</div>
+
+<section id="work" aria-labelledby="h-work">
+  <div class="top"><h2 id="h-work">All the work</h2>
+  <div class="chips" role="group" aria-label="Show">
+{{chips}}
+  </div></div>
+  <div class="wall" id="wall">
+{{wall}}
+  </div>
+</section>
+
+<section class="pocket" aria-labelledby="h-pocket">
+  <h2 id="h-pocket">Made for the wall, <em>and your phone.</em></h2>
+  <div class="belt" aria-hidden="true">
+{{rows}}
+    <div class="phone" id="phone">
+{{stories}}
+    </div>
+  </div>
+  <p>Teasers, stories and launch posts, sized for the screen people actually hold.</p>
+</section>
 </main>
+
 <footer id="contact" tabindex="-1">
-  <h2>Have something that needs designing?</h2>
-  <p class="ways">
-    <a href="{{mail}}">{{email}}</a>
-    <a href="{{whatsapp}}" target="_blank" rel="noreferrer">WhatsApp</a>
-  </p>
+  <h2>Let’s make <em>yours.</em></h2>
+  <form class="brief" id="brief">
+    <label>Your name<input name="who" autocomplete="name"></label>
+    <label>What do you need?<textarea name="need" rows="4" required></textarea></label>
+    <div><button data-via="whatsapp">Send on WhatsApp</button><button data-via="email" class="quiet">Send by email</button></div>
+    <p>This opens your own WhatsApp or email with the message ready. Nothing is stored here.</p>
+  </form>
+  <p class="mail"><a href="{{mail}}">{{email}}</a></p>
   <p class="social">
 {{socials}}
 <a href="{{film}}">Film and motion work</a>
@@ -59,9 +121,8 @@
     <div class="v-more" id="v-more"></div>
   </div>
 </dialog>
-<script type="application/json" id="tones">{{tones}}</script>
-<script type="application/json" id="sets">{{sets}}</script>
+<script type="application/json" id="ribbon">{{ribbon}}</script>
 <script type="application/json" id="data">{{data}}</script>
-<script src="site.js?v={{v}}" defer></script>
+<script type="module" src="site.js?v={{v}}"></script>
 </body>
 </html>

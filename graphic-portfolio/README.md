@@ -1,13 +1,14 @@
 # Graphic design portfolio
 
-One page: a row of the best work (the words in the headline change it), then four sections. Each opens in its own way as you scroll (posters flip and tint the page, tees get screen printed, brands fill the letters, merch runs on belts), then shows every piece. Separate from `next-portfolio`.
+One page. It opens with a 3D film moved by scrolling: a ribbon of designs flies through the headline, stacks into two piles (point at a name to pull its designs out), forms a ring, then a tunnel, and comes out in the blue gallery with every design. Separate from `next-portfolio`.
 
 - `npm install`, then `npm run dev` builds it and serves http://localhost:3100 (restart after edits)
 - `npm run build` writes the finished site to `dist/`
 - Add or change work in `src/work.mjs`; the steps are at the top of that file.
-  SECTIONS sets what is in each section, LEAD sets the opening row
-- Switch between black and light with `theme` at the top of `src/work.mjs`
-- `src/page.html`, `src/site.css`, `src/site.js` are the page itself
+  SECTIONS sets the gallery, FIRST its first design, RIBBON the 3D film, STORIES the phone
+- `src/film.js` is the 3D film (three.js). `T` near the top sets when each part happens, in screens of scroll
+- `src/page.html`, `src/site.css`, `src/site.js` are the rest of the page
+- `src/me.png` is the profile photo beside the name and in the browser tab
 
 Live at https://vishalkr-design.vercel.app (Vercel project `vishalkr-design`). It is not
 connected to this repo: run `vercel deploy --prod` in this folder to update it.
