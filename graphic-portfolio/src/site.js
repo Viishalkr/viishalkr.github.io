@@ -31,8 +31,10 @@ const layout = () => {
         if (cost < best[end].cost) best[end] = { cost, start, sum };
       }
     }
+    // a short list (two T-shirts) stays a sensible height instead of filling the row
+    const least = phone.matches ? 0 : width / (target * 1.9);
     for (let end = list.length; end > 0; end = best[end].start) {
-      const { start, sum } = best[end];
+      const { start } = best[end], sum = Math.max(best[end].sum, least);
       for (let i = start; i < end; i++) {
         items[i].style.setProperty("--n", end - start - 1);
         items[i].style.setProperty("--share", list[i].w / list[i].h / sum);

@@ -64,7 +64,7 @@ const by = Object.fromEntries(PIECES.map((p) => [p.id, p]));
 
 // Share picture: three designs on the page colour.
 const share = await Promise.all(
-  ["seven-exes", "ehsaas-tee", "heritage-night"].map(async (id, i) => ({
+  ["seven-exes-eyes", "ehsaas-tee", "dramanite-auditions"].map(async (id, i) => ({
     input: await sharp(path.join(root, "images", `${id}.jpg`)).resize(360, 450, { fit: "cover" }).toBuffer(),
     left: 30 + i * 390,
     top: 90,
@@ -110,7 +110,8 @@ const pulls = pullable
   .join("\n");
 const plain = (id, sizes) => { const p = by[id]; return `<img src="img/${id}-480.webp" sizes="${sizes}" srcset="${srcset(p)}" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async" style="--ar:${ratio(p)}">`; };
 const half = RIBBON.filter((id) => !STORIES.includes(id));
-const rows = [half.slice(0, 14), half.slice(14, 28)].map((ids) => `<div class="row">${[...ids, ...ids].map((id) => plain(id, "15vw")).join("")}</div>`).join("\n");
+const mid = Math.ceil(half.length / 2);
+const rows = [half.slice(0, mid), half.slice(mid)].map((ids) => `<div class="row">${[...ids, ...ids].map((id) => plain(id, "15vw")).join("")}</div>`).join("\n");
 const stories = STORIES.map((id) => plain(id, "300px")).join("\n");
 
 const quotes = QUOTES.map((q) => `<figure><blockquote>“${esc(q.quote)}”</blockquote><figcaption>${esc(q.name)}<span>${esc(q.about)}</span></figcaption></figure>`).join("\n");
@@ -134,7 +135,7 @@ await face().resize(96).composite([{ input: circle, blend: "dest-in" }]).png().t
 
 // Vercel sets the production address during its build. Set SITE_URL elsewhere.
 const host = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || "";
-const description = `Graphic design by ${SITE.name}: posters, brand identities, T-shirts and merch. ${PIECES.length} designs, all on one page.`;
+const description = `Graphic design by ${SITE.name}: posters, brand identities and T-shirts. ${PIECES.length} designs, all on one page.`;
 const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Design project")}`;
 const tmpl = await readFile(path.join(root, "src/page.html"), "utf8");
 const fill = {
@@ -151,6 +152,7 @@ const fill = {
   email: SITE.email,
   whatsapp: `https://wa.me/${SITE.whatsapp}`,
   film: SITE.film,
+  uiux: SITE.uiux,
   socials: SITE.socials.map(([l, u]) => `<a href="${u}" target="_blank" rel="noreferrer">${l}</a>`).join("\n"),
   ribbon: JSON.stringify(RIBBON),
   css: css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*/g, "\n"),
