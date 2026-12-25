@@ -23,9 +23,11 @@ const film = $(".film");
 if (film) {
   const cards = $$(".card", film), scenes = $$(".scene", film), tags = $$(".tag", film), folder = $(".folder", film), stage = $(".stage", film);
   const N = cards.length, MID = (N - 1) / 2;
-  let W, H, cw, ch, small, plan, range, pos = null, start = 0, active = -1;
+  let W, H, cw, ch, small, short, plan, range, pos = null, start = 0, active = -1;
   const measure = () => {
-    W = stage.clientWidth; H = stage.clientHeight; cw = cards[0].offsetWidth; ch = cw * 1.25; small = W <= 760;
+    W = stage.clientWidth; H = stage.clientHeight; cw = cards[0].offsetWidth; ch = cw * 1.25;
+    short = H <= 500 && W > H;                 // a phone held sideways
+    small = W <= 760 && !short;
     range = film.offsetHeight - H;
     tags.forEach((t) => { t._w = t.offsetWidth; });
     const side = small ? 16 : clamp(W * 0.028, 16, 40), nav = 84;
@@ -34,13 +36,17 @@ if (film) {
     if (!small) area.x = W / 2 - side - area.w / 2;
     const pad = small ? 12 : 22, gap = small ? 8 : 14, gs = (area.w - pad * 2 - gap * 3) / 4 / cw;
     area.h = pad * 2 + gap + ch * gs * 2;
-    area.y = small ? H / 2 - area.h / 2 - 40 : 14;
+    // On phones the text above decides how high the cards may go.
+    const under = (n, q) => { const el = $(q, scenes[n]); return el.offsetTop + el.offsetHeight - H / 2; };
+    area.y = small ? Math.max(H / 2 - area.h / 2 - 40, 0) : short ? 26 : 14;
+    const y0 = small ? Math.min(Math.max(H * 0.02, under(0, "h1") + 44 + ch / 2), $(".under", scenes[0]).offsetTop - H / 2 - ch / 2 - cw * 0.27 - 8) : H * (short ? 0.02 : 0.055);
+    const y2 = small ? Math.min(Math.max(H * 0.13, under(2, "h2") + 46 + ch / 2), H / 2 - ch * 0.95) : H * (short ? 0.17 : 0.2);
     Object.assign(folder.style, { width: `${area.w}px`, height: `${area.h}px`, marginLeft: `${area.x - area.w / 2}px`, marginTop: `${area.y - area.h / 2}px` });
-    const top = small ? H * 0.02 : -H / 2 + nav + ch / 2, bottom = H / 2 - ch / 2 - (small ? 20 : 28);
+    const top = small ? Math.max(H * 0.02, under(1, "p") + 44 + ch / 2) : -H / 2 + (short ? 94 : nav) + ch / 2, bottom = H / 2 - ch / 2 - (small ? 20 : 28);
     plan = [
-      (i) => { const d = i - MID; return { x: d * fan, y: H * (small ? 0.02 : 0.055) + d * d * cw * 0.022, r: d * (small ? 2.4 : 2.8), s: 1 }; },
-      (i) => { const t = i / (N - 1); return { x: small ? mix(-W / 2 + cw * 0.56, W / 2 - cw * 0.56, t) : mix(-W * 0.1, W / 2 - side - cw / 2, t), y: mix(top, bottom, t), r: 0, s: 1 }; },
-      (i) => { const a = (i - MID) * (small ? 10 : 11.5) * Math.PI / 180, R = ch * (small ? 1.25 : 1.35); return { x: Math.sin(a) * R, y: H * (small ? 0.13 : 0.2) + (1 - Math.cos(a)) * R, r: a * 180 / Math.PI, s: small ? 1 : 1.12 }; },
+      (i) => { const d = i - MID; return { x: d * fan, y: y0 + d * d * cw * 0.022, r: d * (small ? 2.4 : 2.8), s: 1 }; },
+      (i) => { const t = i / (N - 1); return { x: small ? mix(-W / 2 + cw * 0.56, W / 2 - cw * 0.56, t) : mix(-W * (short ? 0.055 : 0.1), W / 2 - side - cw / 2, t), y: mix(top, bottom, t), r: 0, s: 1 }; },
+      (i) => { const a = (i - MID) * (small ? 10 : 11.5) * Math.PI / 180, R = ch * (small ? 1.25 : 1.35); return { x: Math.sin(a) * R, y: y2 + (1 - Math.cos(a)) * R, r: a * 180 / Math.PI, s: small || short ? 1 : 1.12 }; },
       (i) => { const c = i % 4, r = i >> 2; return { x: area.x - area.w / 2 + pad + cw * gs / 2 + c * (cw * gs + gap), y: area.y - area.h / 2 + pad + ch * gs / 2 + r * (ch * gs + gap), r: 0, s: gs }; },
     ];
   };
@@ -101,7 +107,10 @@ if (waves) {
   const rows = $$(".wave", waves).map((el, k) => {
     const c = el.appendChild(document.createElement("canvas")), g = c.getContext("2d");
     const size = () => { const d = Math.min(2, devicePixelRatio); c.width = el.clientWidth * d; c.height = el.clientHeight * d; g.setTransform(d, 0, 0, d, 0, 0); };
-    size(); addEventListener("resize", () => { size(); paint(performance.now()); });
+    size();
+    // only a new width: a phone's address bar hiding is a resize too
+    let was = innerWidth;
+    addEventListener("resize", () => { if (innerWidth === was) return; was = innerWidth; size(); paint(performance.now()); });
     return { el, g, k };
   });
   const paint = (now) => {
