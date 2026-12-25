@@ -78,9 +78,9 @@ export default async function Home() {
         <Brief email={settings.email} whatsappNumber={settings.whatsappNumber} />
         <footer className="mx-5 flex flex-col justify-between gap-3 border-t border-line pb-8 pt-5 text-sm text-mute md:mx-14 md:flex-row">
           <p>Designed and built by Vishal Kumar, © 2026</p>
-          <nav aria-label="More work and social links" className="flex flex-wrap gap-x-5 gap-y-1">
-            {SOCIALS.map(([n, href]) => <a key={n} href={href} target="_blank" rel="noreferrer" className="hover:text-fg">{n}</a>)}
-            <a href={`mailto:${settings.email}`} className="hover:text-fg">Email</a>
+          <nav aria-label="More work and social links" className="-my-2.5 flex flex-wrap gap-x-5">
+            {SOCIALS.map(([n, href]) => <a key={n} href={href} target="_blank" rel="noreferrer" className="py-2.5 hover:text-fg">{n}</a>)}
+            <a href={`mailto:${settings.email}`} className="py-2.5 hover:text-fg">Email</a>
           </nav>
         </footer>
       </main>

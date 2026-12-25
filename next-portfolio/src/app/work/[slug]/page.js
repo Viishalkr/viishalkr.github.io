@@ -121,7 +121,7 @@ export default async function CaseStudy({ params }) {
           {project.category === "VIDEO" && project.videoUrl ? (
             <CaseVideo
               src={project.videoUrl}
-              poster={posterUrl(project.src, 1920)}
+              poster={posterUrl(project.src, 1200)}
               className="w-full h-auto max-h-[90svh] object-contain bg-bg"
             />
           ) : project.src ? (
@@ -186,10 +186,10 @@ export default async function CaseStudy({ params }) {
                   alt={img.alt || img.caption || `${project.title}, gallery image`}
                   width={img.width || 1600}
                   height={img.height || 1200}
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 768px) 50vw, calc(100vw - 56px)"
                   placeholder={img.lqip ? "blur" : "empty"}
                   blurDataURL={img.lqip || undefined}
-                  className="w-full h-auto rounded-2xl bg-bg"
+                  className="w-full h-auto rounded-2xl bg-line"
                 />
                 {img.caption && <figcaption className="mt-2 text-sm text-mute">{img.caption}</figcaption>}
               </figure>

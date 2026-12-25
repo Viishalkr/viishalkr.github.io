@@ -44,7 +44,7 @@ export default function Practice({ photos, clients }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {TOOLS.map((t) => <li key={t} className="rounded-full bg-bg px-4 py-2 text-sm">{t}</li>)}
         </ul>
-        <a href="/vishal-kumar-cv.pdf" target="_blank" rel="noreferrer" className="mt-8 inline-block text-[15px] underline decoration-line underline-offset-4 hover:decoration-fg">Download my CV ↗</a>
+        <a href="/vishal-kumar-cv.pdf" target="_blank" rel="noreferrer" className="mt-5 inline-block py-3 text-[15px] underline decoration-line underline-offset-4 hover:decoration-fg">Download my CV ↗</a>
       </div>
     </section>
   );
