@@ -4,7 +4,11 @@
 // Every shape is a function that says where a point `s` along a card sits. Two
 // shapes are mixed by turning each card from one pose to the other, so cards
 // keep their proportions while they fly.
-import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, Texture, Vector2, Vector3, Quaternion, Matrix4, DoubleSide, LinearFilter, LinearMipmapLinearFilter } from "three";
+import { Vector2 } from "three/src/math/Vector2.js";
+import { Vector3 } from "three/src/math/Vector3.js";
+import { Quaternion } from "three/src/math/Quaternion.js";
+import { Matrix4 } from "three/src/math/Matrix4.js";
+import { Camera, Cards } from "./gl.js";
 
 const COLS = 14;          // columns per card, so it can bend
 const EDGE = 0.14;        // room around a card for its shadow, in card heights
@@ -61,19 +65,10 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
   const tone = (t) => { if (root.dataset.tone !== t) root.dataset.tone = t; };
 
   // --- renderer -------------------------------------------------------------
-  let renderer;
-  try {
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
-  } catch { root.classList.add("flat"); }
-  const still = () => calm.matches || !renderer;
-  const camera = new PerspectiveCamera(35, 1, 0.1, 120);
-  const scene = new Scene();
-  const place = [];       // every drawn card: 0..N-1 are the ribbon, the rest are tunnel copies
-
-  const vertexShader = `varying vec2 vP; varying vec2 vX; attribute vec2 local;
+  const vertex = `uniform mat4 projectionMatrix, viewMatrix; in vec3 position; in vec2 local; out vec2 vP; out vec2 vX;
     void main(){ vP = local; gl_Position = projectionMatrix * viewMatrix * vec4(position,1.); vX = gl_Position.xy / max(gl_Position.w,.001); }`;
-  const fragmentShader = `precision highp float;
-    varying vec2 vP; varying vec2 vX;
+  const fragment = `precision highp float;
+    in vec2 vP; in vec2 vX; out vec4 color;
     uniform sampler2D map, tiny; uniform float ar, ready, alpha, shadow, fog, dim, tall; uniform vec3 fogColor;
     float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q,0.)) + min(max(q.x,q.y),0.) - r; }
     void main(){
@@ -82,16 +77,24 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
       float a = 1. - smoothstep(-aa, aa*.4, d);
       vec2 uv = vec2(vP.x/ar + .5, .5 - vP.y);
       if (!gl_FrontFacing) uv.x = 1. - uv.x;
-      vec3 c = mix(texture2D(tiny, uv).rgb, texture2D(map, uv).rgb, ready);
+      vec3 c = mix(texture(tiny, uv).rgb, texture(map, uv).rgb, ready);
       c = mix(c, fogColor, fog);
       c *= mix(1., mix(.08, 1., mix(smoothstep(-.6, .12, vX.x), smoothstep(.8, .3, vX.y), tall)), dim);
       float s = shadow * pow(1. - smoothstep(-.06, ${EDGE.toFixed(2)}, box(vP + vec2(0.,.035), b, .06)), 2.);
       float o = a + s*(1.-a);
       if (o < .004) discard;
-      gl_FragColor = vec4(c * a / o, o * alpha);
+      color = vec4(c * a / o, o * alpha);
     }`;
+  let renderer;
+  try {
+    renderer = new Cards(canvas, { vertex, fragment, uniforms: ["ar", "ready", "alpha", "shadow", "fog", "dim", "tall"] });
+    renderer.fog([0.3, 0.43, 0.87]);
+  } catch { root.classList.add("flat"); }
+  const still = () => calm.matches || !renderer;
+  const camera = new Camera(), CENTRE = new Vector3();
+  const place = [];       // every drawn card: 0..N-1 are the ribbon, the rest are tunnel copies
+
   const make = (i) => {
-    const g = new BufferGeometry();
     const local = new Float32Array((COLS + 1) * 4), index = [];
     const w = ar[i] + 2 * EDGE, h = 0.5 + EDGE;
     const s = [];
@@ -100,50 +103,33 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
       local.set([s[c], h, s[c], -h], c * 4);
       if (c < COLS) { const k = c * 2; index.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); }
     }
-    const position = new BufferAttribute(new Float32Array((COLS + 1) * 6), 3);
-    position.setUsage(35048);
-    g.setAttribute("position", position);
-    g.setAttribute("local", new BufferAttribute(local, 2));
-    g.setIndex(index);
-    const m = new ShaderMaterial({
-      vertexShader, fragmentShader, side: DoubleSide, transparent: true, depthTest: false, depthWrite: false,
-      uniforms: { map: { value: null }, tiny: { value: null }, ar: { value: ar[i] }, ready: { value: 0 }, alpha: { value: 1 }, shadow: { value: 0 }, fog: { value: 0 }, dim: { value: 0 }, tall: { value: 0 }, fogColor: { value: new Vector3(0.3, 0.43, 0.87) } },
-    });
-    const mesh = new Mesh(g, m);
-    mesh.frustumCulled = false;
-    scene.add(mesh);
-    return { i, s, h, mesh, position, u: m.uniforms, pull: 0, box: null };
+    const u = Object.fromEntries(["ready", "shadow", "fog", "dim", "tall"].map((k) => [k, { value: 0 }]));
+    const mesh = renderer.card(local, index, { ...u, ar: { value: ar[i] }, alpha: { value: 1 } });
+    return { i, s, h, mesh, u: mesh.u, pull: 0, box: null };
   };
 
-  // --- pictures: small files, a few at a time ----------------------------------
-  const picture = async (response) => {
-    const t = new Texture(await createImageBitmap(await response.blob()));
-    t.flipY = false;
-    t.needsUpdate = true;
-    return t;
-  };
+  // --- pictures: the ones on screen first, then the rest ------------------------
+  const picture = async (response, full) => renderer.picture(await createImageBitmap(await response.blob()), full);
   const load = async () => {
     // the blurred copies are already in the page: show those at once
     await Promise.all(ids.map(async (id, i) => {
-      const t = await picture(await fetch(`data:image/webp;base64,${byId.get(id).tiny}`));
-      t.minFilter = LinearFilter;
-      t.generateMipmaps = false;
-      for (const p of place) if (p.i === i) p.u.tiny.value = t;
+      const t = await picture(await fetch(`data:image/webp;base64,${byId.get(id).tiny}`), false);
+      for (const p of place) if (p.i === i) p.mesh.tiny = t;
     }));
     begin();
     const small = phone.matches ? "s" : "m";
+    const get = async (i, type) => {
+      const response = await fetch(`tex/${ids[i]}-${small}.${type}`, { priority: i < 8 ? "high" : "low" });
+      if (!response.ok) throw new Error(response.status);
+      return picture(response, true);
+    };
     const queue = ids.map((_, i) => i);
     const worker = async () => {
       while (queue.length) {
         const i = queue.shift();
         try {
-          const response = await fetch(`tex/${ids[i]}-${small}.webp`);
-          if (!response.ok) continue;
-          const t = await picture(response);
-          t.minFilter = LinearMipmapLinearFilter;
-          t.anisotropy = 8;
-          renderer.initTexture(t);
-          for (const p of place) if (p.i === i) { p.u.map.value = t; p.loaded = true; }
+          const t = await get(i, "avif").catch(() => get(i, "webp"));   // older browsers
+          for (const p of place) if (p.i === i) { p.mesh.map = t; p.loaded = true; }
           if (still()) draw(performance.now());
         } catch { /* the card keeps its blurred copy */ }
       }
@@ -253,7 +239,7 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
   const B = { p: new Vector3(), u: new Vector3(), q: new Quaternion(), inv: new Quaternion(), k: 1 };
   const pa = new Vector3(), ua = new Vector3(), pb = new Vector3(), ub = new Vector3(), mid = new Vector3(), q = new Quaternion();
   const lay = (c, from, to, t, lift) => {
-    const arr = c.position.array;
+    const arr = c.mesh.points;
     const both = t > 0 && t < 1;
     if (both) {
       poseOf(from, c, A); poseOf(to, c, B);
@@ -277,7 +263,6 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
       arr[j] = pa.x + ua.x * c.h; arr[j + 1] = pa.y + ua.y * c.h; arr[j + 2] = pa.z + ua.z * c.h;
       arr[j + 3] = pa.x - ua.x * c.h; arr[j + 4] = pa.y - ua.y * c.h; arr[j + 5] = pa.z - ua.z * c.h;
     }
-    c.position.needsUpdate = true;
   };
 
   // --- pulling designs out of the piles -----------------------------------------
@@ -325,10 +310,8 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     if (picked) { const b = picked; picked = null; choose(b); }
     for (const c of place) c.u.tall.value = half < 0.9 ? 1 : 0;
     if (!renderer) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.setSize(width, height, false);
-    camera.aspect = half;
-    camera.updateProjectionMatrix();
+    renderer.size(width, height, Math.min(devicePixelRatio, 2));
+    camera.lens(TAN, half, 0.1, 120);
   };
 
   const text = (now) => {
@@ -376,7 +359,7 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     tilt.lerp(pointer, 1 - Math.exp(-dt * 4));
     const lean = still() ? 0 : 1 - toTunnel * 0.4;
     camera.position.set(tilt.x * 0.35 * lean, -tilt.y * 0.22 * lean, EYE);
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(CENTRE);
 
     for (const c of place) {
       const { u, mesh, i } = c;
@@ -391,7 +374,7 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
       } else if (toRing > 0) lay(c, shapes.piles, shapes.ring, lag(toRing, 0.5), 2.2);
       else lay(c, shapes.ribbon, shapes.piles, lag(toPiles, 1.1), 1.6);
 
-      const arr = c.position.array, m = (COLS / 2) * 6;
+      const arr = c.mesh.points, m = (COLS / 2) * 6;
       const goal = picked && spot.has(i) && !c.copy && toRing < 0.5 ? 1 : 0;
       c.pull = Math.abs(goal - c.pull) < 0.002 ? goal : c.pull + (goal - c.pull) * (1 - Math.exp(-dt * 7));
       if (goal) c.spot = spot.get(i);
@@ -415,9 +398,9 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
       u.ready.value = still() && c.loaded ? 1 : c.fade;
       u.alpha.value = alpha; u.shadow.value = shadow; u.fog.value = fog; u.dim.value = smooth(clamp(toTunnel * 1.4 - 0.4));
       mesh.visible = alpha > 0.003;
-      mesh.renderOrder = c.pull > 0.02 ? 100 + c.pull : z;
+      mesh.order = c.pull > 0.02 ? 100 + c.pull : z;
     }
-    renderer.render(scene, camera);
+    renderer.draw(camera);
   };
   const lagged = (t) => smooth(clamp(t * 1.6 - 0.6));
 
@@ -451,8 +434,8 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     const mx = ((e.clientX - r.left) / r.width) * 2 - 1, my = 1 - ((e.clientY - r.top) / r.height) * 2;
     let best = null;
     for (const c of place) {
-      if (!c.mesh.visible || c.u.alpha.value < 0.4 || (best && c.mesh.renderOrder < best.mesh.renderOrder)) continue;
-      const arr = c.position.array, poly = [];
+      if (!c.mesh.visible || c.u.alpha.value < 0.4 || (best && c.mesh.order < best.mesh.order)) continue;
+      const arr = c.mesh.points, poly = [];
       const add = (j) => { pv.fromArray(arr, j).project(camera); poly.push([pv.x, pv.y, pv.z]); };
       for (let i = 1; i < COLS; i++) add(i * 6);
       for (let i = COLS - 1; i > 0; i--) add(i * 6 + 3);

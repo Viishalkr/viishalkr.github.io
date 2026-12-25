@@ -53,8 +53,10 @@ await Promise.all(
     p.tiny = (await sharp(src).resize({ height: 32 }).blur(0.6).webp({ quality: 45 }).toBuffer()).toString("base64");
     // Pictures for the 3D ribbon: same height, so every card is equally sharp.
     if (RIBBON.includes(p.id)) for (const [name, height] of [["m", 720], ["s", 480]]) {
-      const dst = path.join(out, "tex", `${p.id}-${name}.webp`);
-      if (!(await fresh(src, dst))) await sharp(src).resize({ height }).webp({ quality: 78 }).toFile(dst);
+      for (const [type, how] of [["avif", { quality: 55, effort: 6 }], ["webp", { quality: 78 }]]) {
+        const dst = path.join(out, "tex", `${p.id}-${name}.${type}`);
+        if (!(await fresh(src, dst))) await sharp(src).resize({ height })[type](how).toFile(dst);
+      }
     }
   })
 );
@@ -121,8 +123,7 @@ const data = placed.map((id) => {
 
 const css = await readFile(path.join(root, "src/site.css"), "utf8");
 const js = (await build({ entryPoints: [path.join(root, "src/site.js")], bundle: true, minify: true, format: "esm", target: "es2022", write: false, legalComments: "none" })).outputFiles[0].text;
-const v = createHash("sha1").update(css + js).digest("hex").slice(0, 8);
-await writeFile(path.join(out, "site.css"), css);
+const v = createHash("sha1").update(js).digest("hex").slice(0, 8);
 await writeFile(path.join(out, "site.js"), js);
 // Profile photo: beside the name, and as the browser tab icon.
 const face = () => sharp(path.join(root, "src/me.png")).extract({ left: 6, top: 36, width: 150, height: 150 });
@@ -152,7 +153,7 @@ const fill = {
   film: SITE.film,
   socials: SITE.socials.map(([l, u]) => `<a href="${u}" target="_blank" rel="noreferrer">${l}</a>`).join("\n"),
   ribbon: JSON.stringify(RIBBON),
-  early: RIBBON.slice(0, 7).flatMap((id) => [["m", "min"], ["s", "max"]].map(([size, side]) => `<link rel="preload" href="tex/${id}-${size}.webp" as="fetch" crossorigin media="(${side}-width: ${side === "min" ? 760.02 : 760}px)">`)).join("\n"),
+  css: css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*/g, "\n"),
   data: JSON.stringify(data).replace(/</g, "\\u003c"),
 };
 await writeFile(path.join(out, "index.html"), tmpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
