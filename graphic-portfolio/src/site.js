@@ -1,3 +1,4 @@
+import Lenis from "lenis";
 import { startFilm } from "./film.js";
 
 const links = [...document.querySelectorAll(".piece")];
@@ -9,6 +10,8 @@ const $ = (id) => document.getElementById(id);
 for (const d of data) linkOf.get(d.id).querySelector("img").style.background = `url(data:image/webp;base64,${d.tiny}) 0 0 / 100% 100%`;
 const phone = matchMedia("(max-width: 760px)");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
+// A mouse wheel moves the page in jumps: glide between them instead.
+if (!calm.matches) new Lenis({ lerp: 0.085, autoRaf: true, prevent: (el) => el.nodeName === "DIALOG" });
 const src = (d, w) => `img/${d.id}-${w}.webp`;
 
 // --- rows: every row full, heights as close as possible to the target --------

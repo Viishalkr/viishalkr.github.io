@@ -18,14 +18,14 @@ const TAN = Math.tan((35 / 2) * (Math.PI / 180));
 const COPIES = 3;         // the tunnel is deeper than one ribbon
 
 // Scroll, in screens.
-const T = { flow: [0, 2.5], split: [1.95, 2.55], piles: [2.35, 3.35], ring: [4.5, 5.35], tunnel: [6.35, 7.1], dive: [6.5, 9.9], out: [9.3, 9.9] };
+const T = { flow: [0, 2.5], split: [1.95, 2.55], piles: [1.95, 3.3], ring: [4.4, 5.4], tunnel: [6.15, 7.1], dive: [6.5, 9.9], out: [9.3, 9.9] };
 const LENGTH = 10;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
 const span = (x, [a, b]) => clamp((x - a) / (b - a));
 const smooth = (x) => x * x * (3 - 2 * x);
-const ease = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const ease = smooth;
 const mod = (a, n) => ((a % n) + n) % n;
 
 export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
@@ -39,7 +39,8 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
 
   // --- screen text ----------------------------------------------------------
   const scenes = Object.fromEntries([...document.querySelectorAll("[data-scene]")].map((el) => [el.dataset.scene, el]));
-  const l1 = $(".l1"), l2 = $(".l2"), sub = $(".sub"), hint = $(".hint"), rush = $("#rush-blur");
+  const l1 = $(".l1"), l2 = $(".l2"), sub = $(".sub"), hint = $(".hint");
+  const lines = [l1, l2].map((el) => ({ el, ink: el.querySelector("b"), blurs: [] }));
   const words = $("#words");
   const wordSpans = [];
   const split = (node, strong) => {
@@ -62,6 +63,45 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     el.style.opacity = v;
     el.style.visibility = v ? "visible" : "hidden";
   };
+  // Two blurred copies of each headline line, drawn once: a soft one for when the
+  // ribbon passes in front and a wide one for speed. Fading between pictures is
+  // free; blurring live text this big made the page freeze.
+  const smear = () => {
+    const PAD = 90, S = 1.5;
+    for (const line of lines) {
+      line.blurs.forEach((b) => b.remove());
+      const base = line.el.getBoundingClientRect(), walk = document.createTreeWalker(line.ink, NodeFilter.SHOW_TEXT), range = document.createRange();
+      const letters = [];
+      while (walk.nextNode()) {
+        const node = walk.currentNode, style = getComputedStyle(node.parentElement);
+        for (let i = 0; i < node.length; i++) {
+          range.setStart(node, i); range.setEnd(node, i + 1);
+          const r = range.getBoundingClientRect();
+          if (r.width && node.data[i].trim()) letters.push({ c: node.data[i], x: r.left - base.left, y: r.top - base.top, right: r.right - base.left, bottom: r.bottom - base.top, font: `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`, fill: style.color });
+        }
+      }
+      const x0 = Math.min(...letters.map((l) => l.x)) - PAD, x1 = Math.max(...letters.map((l) => l.right)) + PAD;
+      const y0 = Math.min(...letters.map((l) => l.y)) - PAD / 3, y1 = Math.max(...letters.map((l) => l.bottom)) + PAD / 3;
+      const sheet = () => { const c = document.createElement("canvas"); c.width = (x1 - x0) * S; c.height = (y1 - y0) * S; const g = c.getContext("2d"); g.scale(S, S); return [c, g]; };
+      const [sharp, g] = sheet();
+      for (const l of letters) { g.font = l.font; g.fillStyle = l.fill; g.fillText(l.c, l.x - x0, l.y - y0 + g.measureText(l.c).fontBoundingBoxAscent); }
+      const spread = (from, dx, dy, n) => {
+        const [c, p] = sheet();
+        let total = 0;
+        for (let i = -n; i <= n; i++) total += Math.exp(-3 * (i / n) ** 2);
+        p.globalCompositeOperation = "lighter";
+        for (let i = -n; i <= n; i++) { p.globalAlpha = Math.exp(-3 * (i / n) ** 2) / total; p.drawImage(from, (dx * i) / n, (dy * i) / n, x1 - x0, y1 - y0); }
+        return c;
+      };
+      line.blurs = [spread(spread(sharp, 7, 0, 7), 0, 7, 7), spread(spread(sharp, 16, 0, 8), 64, 0, 12)];
+      for (const b of line.blurs) {
+        b.setAttribute("aria-hidden", "true");
+        Object.assign(b.style, { left: `${x0}px`, top: `${y0}px`, width: `${x1 - x0}px`, height: `${y1 - y0}px` });
+        line.el.append(b);
+      }
+    }
+  };
+  const fade = (el, o) => { o = +o.toFixed(3); if (el._o !== o) { el._o = o; el.style.opacity = o; } };
   const tone = (t) => { if (root.dataset.tone !== t) root.dataset.tone = t; };
 
   // --- renderer -------------------------------------------------------------
@@ -321,10 +361,12 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     const slide = out ** 2.2 * width;
     l1.style.transform = `translateX(${slide}px)`;
     l2.style.transform = `translateX(${-slide}px)`;
-    const bx = out > 0 && out < 1 ? 4 + out * 60 : band * 3.2, by = out > 0 ? 0 : band * 3.2;
-    const f = bx > 0.3 ? "url(#rush)" : "";
-    if (f) rush.setAttribute("stdDeviation", `${bx.toFixed(1)} ${by.toFixed(1)}`);
-    if (l1.style.filter !== f) l1.style.filter = l2.style.filter = f;
+    const fast = clamp(out * 4), soft = band * (1 - fast);
+    for (const { ink, blurs } of lines) {
+      if (!blurs.length) break;
+      fade(ink, clamp(1.5 * (1 - Math.max(soft, fast))));
+      fade(blurs[0], clamp(soft * 1.5)); fade(blurs[1], clamp(fast * 1.5));
+    }
     show(sub, 1 - span(x, [2.05, 2.35]));
     show(hint, 1 - span(x, [2.1, 2.4]));
     if (still()) return;
@@ -405,14 +447,14 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
   const lagged = (t) => smooth(clamp(t * 1.6 - 0.6));
 
   // paper, then night, then blue
-  const sky = $(".sky"), deep = $(".deep"), blue = $(".blue");
+  const sky = $(".sky"), deep = $(".deep"), glow = $(".deep b"), blue = $(".blue");
   const colour = () => {
     const end = film.offsetHeight - innerHeight;
     const y = scrollY;
     if (still()) { const on = y > film.offsetHeight * 0.55; deep.style.opacity = 0; blue.style.opacity = +on; return tone(on ? "blue" : "paper"); }
     const night = span(x, [6.6, 7.0]), day = y >= end - 2 ? 1 : smooth(span(x, T.out));
     deep.style.opacity = night;
-    deep.style.setProperty("--glow", `${mix(14, 95, span(x, [7.6, 9.8]) ** 2.6)}vmax`);
+    glow.style.transform = `scale(${(mix(14, 95, span(x, [7.6, 9.8]) ** 2.6) / 30).toFixed(4)})`;
     blue.style.opacity = day;
     tone(day > 0.5 ? "blue" : night > 0.5 ? "deep" : "paper");
   };
@@ -477,10 +519,12 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     if (innerWidth === seenW && Math.abs(innerHeight - seenH) < 130) return;
     seenW = innerWidth; seenH = innerHeight;
     size();
+    if (!still()) smear();
     if (still()) draw(performance.now());
   });
   new IntersectionObserver(([e]) => { alive = e.isIntersecting; if (!still() && !alive) { x = clamp(scrollY / innerHeight, 0, LENGTH); colour(); } }).observe(film);
   size();
+  if (!still()) document.fonts.ready.then(smear);
   const begin = () => { if (!begun) { begun = true; start(); } };
   let begun = false;
   if (renderer) load().finally(begin);

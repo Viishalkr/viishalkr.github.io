@@ -20,14 +20,17 @@ h1, h2 { font-family: Display, Georgia, serif; font-weight: 400; letter-spacing:
 em { font-style: italic; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 .mono { font: 400 0.72rem/1.5 Code, ui-monospace, monospace; }
-.off, .defs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.off { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: fixed; z-index: 20; left: 1rem; top: -5rem; padding: 0.6rem 1rem; background: var(--blue); color: #fff; border-radius: 99px; }
 .skip:focus { top: 1rem; }
 
 /* --- the page changes colour behind everything ------------------------------- */
 .sky, .sky i { position: fixed; inset: 0; z-index: -1; }
 .paper { background: repeating-linear-gradient(0deg, rgb(20 21 26 / 0.022) 0 1px, transparent 1px 5px), var(--paper); }
-.deep { opacity: 0; background: radial-gradient(circle at 50% 50%, #5b7cf0 0, #4c6ddf calc(var(--glow, 14vmax) * 0.45), #1b2a6b calc(var(--glow, 14vmax) * 0.95), var(--night) calc(var(--glow, 14vmax) * 1.5)); }
+.deep, .blue { will-change: opacity; }
+.deep { opacity: 0; overflow: hidden; background: var(--night); }
+/* The glow grows by scaling one picture, so nothing is repainted while you scroll. */
+.deep b { position: absolute; left: 50%; top: 50%; width: 90vmax; height: 90vmax; margin: -45vmax; background: radial-gradient(closest-side, #5b7cf0 0, #4c6ddf 30%, #1b2a6b 63.3%, var(--night) 100%); transform: scale(0.47); will-change: transform; }
 .blue { opacity: 0; background: radial-gradient(120vmax 90vmax at 50% 45%, #4f70e2 0, #4263d3 35%, #22378f 75%, #16235f 100%); }
 
 /* --- bar --------------------------------------------------------------------- */
@@ -58,6 +61,8 @@ nav a[aria-current] { background: #14151a; color: #f4f4f1; }
 .hero { z-index: 1; opacity: 1; visibility: visible; text-align: center; }
 .hero h1 { position: absolute; inset: 0; font-size: clamp(3.6rem, min(10.5vw, 19vh), 12rem); }
 .hero h1 span { position: absolute; left: 0; right: 0; will-change: transform; }
+.hero h1 b { display: block; font-weight: inherit; will-change: opacity; }
+.hero h1 canvas { position: absolute; opacity: 0; max-width: none; pointer-events: none; will-change: opacity; }
 .l1 { bottom: 56%; } .l2 { top: 53.5%; }
 .sub { position: absolute; left: 0; right: 0; top: 48.6%; transform: translateY(-50%); color: var(--blue); font-size: 0.92rem; line-height: 1.4; }
 .hint { position: absolute; left: 0; right: 0; bottom: 3.2vh; font: 400 0.68rem/1 Code, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
