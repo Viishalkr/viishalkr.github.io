@@ -1,5 +1,8 @@
-// Renders nothing until at least one testimonial is published in Studio.
-export default function Testimonials({ testimonials = [] }) {
+import { LOCAL_TESTIMONIALS } from "../content/testimonials";
+
+// Quotes from content/testimonials.js first, then any published in Studio.
+export default function Testimonials({ testimonials: published = [] }) {
+  const testimonials = [...LOCAL_TESTIMONIALS, ...published];
   if (testimonials.length === 0) return null;
 
   return (
