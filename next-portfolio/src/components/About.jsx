@@ -15,7 +15,7 @@ const CAPABILITIES = [
   ["Tools", ["Premiere Pro", "After Effects", "Photoshop", "AI image & video tools"]],
 ];
 
-const CLIENTS = ["Doerte", "Shopfloor", "kashreyy", "NuVista AI", "Verasana", "GoSwagger", "Lenzzz", "Matrix"];
+const CLIENTS = ["Doerte", "Shopfloor", "kashreyy", "NuVista AI", "Verasana", "Pantheon", "Matrix"];
 
 export default function About() {
   const ref = useRef(null);

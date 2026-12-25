@@ -1,6 +1,9 @@
 "use client";
 
+import { UIUX_URL } from "../lib/site";
+
 const SOCIALS = [
+  { label: "UI/UX design", href: UIUX_URL },
   { label: "Instagram", href: "https://www.instagram.com/viishal.kr" },
   { label: "Behance", href: "https://www.behance.net/vishalkumar240" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-kumar-3a81271a1" },
@@ -16,7 +19,7 @@ export default function Footer({ whatsappNumber }) {
     <footer className="px-5 md:px-10 pb-6 pt-6 text-[13px] md:text-sm">
       <div className="border-t border-line pt-5 grid grid-cols-2 md:grid-cols-4 gap-6">
         <p className="text-mute">© 2026 Vishal Kumar</p>
-        <nav aria-label="Social links" className="md:col-span-2 flex flex-wrap gap-x-6 gap-y-1">
+        <nav aria-label="More work and social links" className="md:col-span-2 flex flex-wrap gap-x-6 gap-y-1">
           {links.map((l) => (
             <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="py-1 hover:text-mute transition-colors">
               {l.label}

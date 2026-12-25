@@ -53,23 +53,20 @@ const LOCAL_PROJECTS = [
     tagline: "A personal short film series, written and directed by me",
     category: "VIDEO",
     featured: true,
-    cover: ["cover.jpg", 1080, 1350],
+    cover: ["p1.jpg", 1080, 1350],
     video: true,
     client: "Personal project",
     role: "Writer, Director, Editor & Poster Design",
     year: "2026",
     objective:
-      "A Hindi short film series where each episode tells one relationship story, based on true events. I wanted every episode to feel like its own small film, with its own look and its own poster.",
+      "A Hindi short film series where each episode tells one relationship story, based on true events. I wanted every episode to feel like its own small film, with its own look.",
     engineering:
-      "I wrote, shot, directed and edited each episode, graded every one to its own mood, from neon pink and purple to warm café light, and wrote the handwritten-style subtitles. The series poster uses close-up eyes, torn paper and a stacked red-and-black title, and each episode gets a minimal poster of its own.",
+      "I wrote, shot, directed and edited each episode, graded every one to its own mood, from neon pink and purple to warm café light, and wrote the handwritten-style subtitles. The series poster uses close-up eyes, torn paper and a stacked red-and-black title.",
     result:
-      "Episode 1, “Koi Iktara”, and Episode 2, “Chand”, are finished, with a series poster in three variations and episode posters for Chand and Payal.",
+      "Episode 1, “Koi Iktara”, and Episode 2, “Chand”, are finished, with a poster for the series.",
     software: ["Premiere Pro", "Photoshop"],
     gallery: [
-      ["p1.jpg", 1080, 1350, "My Seven Evil Exes poster, red version"],
-      ["p4.jpg", 1080, 1350, "My Seven Evil Exes poster, dark version"],
-      ["chand.jpg", 900, 1600, "Chand episode poster"],
-      ["payal.jpg", 900, 1600, "Payal episode poster"],
+      ["p1.jpg", 1080, 1350, "My Seven Evil Exes series poster"],
       ["ep1.jpg", 640, 480, "Still from Episode 1, Koi Iktara", "EP 1 — Koi Iktara"],
       ["s30.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
       ["s100.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
@@ -90,7 +87,7 @@ const LOCAL_PROJECTS = [
     objective:
       "Pantheon is BIT Mesra's technology fest, \"celebrating next-gen technology\". It needed a whole identity for 2026: a logo, a system that works from Instagram to letterheads, posters for every event, merch, and a teaser to announce the fest was coming.",
     engineering:
-      "I drew a custom geometric wordmark and a column-and-laurel emblem, then built the system around deep purple and black with a cosmic thread running through it. Each event got its own poster: Heritage Night in red, the Quiz in violet. I designed the official merch drop and the letterhead, and animated the coming-soon teaser in After Effects: a fast cyberpunk collage that snaps to white and lands on the wordmark and 2026.",
+      "I drew a custom geometric wordmark and a column-and-laurel emblem, then built the system around deep purple and black with a cosmic thread running through it. The event posters share one grid, like the Quiz in violet. I designed the official merch drop and the letterhead, and animated the coming-soon teaser in After Effects: a fast cyberpunk collage that snaps to white and lands on the wordmark and 2026.",
     result:
       "One identity carried across the whole fest: logo and emblem, Instagram launch, event posters, merch, stationery and the coming-soon teaser.",
     software: ["Illustrator", "Photoshop", "After Effects", "Premiere Pro"],
@@ -103,11 +100,9 @@ const LOCAL_PROJECTS = [
     gallery: [
       ["logo-purple.jpg", 1600, 1600, "Pantheon wordmark and emblems on the purple launch background", "Identity"],
       ["logo-black.jpg", 1600, 363, "Pantheon wordmark in black", "Wordmark"],
-      ["heritage-night.jpg", 1281, 1600, "Heritage Night event poster", "Heritage Night"],
       ["quiz.jpg", 1280, 1600, "Pantheon Quiz event poster", "Pantheon Quiz"],
       ["merch.jpg", 900, 1600, "Official merch coming soon post", "Merch drop"],
       ["insta-notice.jpg", 900, 1600, "Instagram notice template", "Instagram system"],
-      ["core-team.jpg", 1280, 1600, "CORE team announcement poster", "Core team"],
       ["letterhead.jpg", 1130, 1600, "Pantheon '26 letterhead", "Letterhead"],
     ],
   },
@@ -176,31 +171,6 @@ const LOCAL_PROJECTS = [
       ["slide-3.jpg", 1080, 1350, "Carousel slide 3"],
       ["slide-4.jpg", 1080, 1350, "Carousel slide 4"],
       ["slide-5.jpg", 1080, 1350, "Carousel slide 5"],
-    ],
-  },
-  {
-    slug: "lenzzz-brand-merch",
-    title: "Lenzzz — Merch & Vehicle Graphics",
-    tagline: "Branded apparel, gear and van wraps for a data company",
-    category: "DESIGN",
-    featured: true,
-    cover: ["cover.jpg", 1600, 1066],
-    client: "Lenzzz",
-    role: "Brand & Merch Design",
-    year: "2026",
-    objective:
-      "Lenzzz wanted its brand on everything its team wears and drives, from t-shirts to a Sprinter van, without losing the clean, premium look of the logo.",
-    engineering:
-      "Built a navy-and-gold system around the tagline “Right Data. Right Place. All the Time.”, with a dotted gradient and a single gold accent line. Each item has a presentation board with front, back and detail views, specs, colours and sizes.",
-    result:
-      "Presentation boards for a full merch range (t-shirt, hoodie, windbreaker, drinkware, bags and stationery) and magnetic vehicle graphics for a van and a bus boat.",
-    software: ["Photoshop", "AI image generation"],
-    ai: "AI image generation helped make the product scenes. The brand system, layouts and boards are mine.",
-    gallery: [
-      ["g2.jpg", 1600, 1066, "Lenzzz merch range"],
-      ["g3.jpg", 1600, 1066, "Lenzzz premium t-shirt board"],
-      ["g4.jpg", 1600, 1066, "Lenzzz premium hoodie board"],
-      ["g5.jpg", 1600, 1066, "Lenzzz windbreaker board"],
     ],
   },
   {
@@ -282,31 +252,6 @@ const LOCAL_PROJECTS = [
     gallery: [],
   },
   {
-    slug: "goswagger-tee-designs",
-    title: "GoSwagger — Tee Designs",
-    tagline: "Illustrated print designs and mockups",
-    category: "DESIGN",
-    featured: true,
-    cover: ["mockup-sol-luna.jpg", 2000, 1200],
-    client: "GoSwagger (goswagger.in)",
-    role: "Graphic Design",
-    year: "2026",
-    objective:
-      "New print designs for GoSwagger's personalised tees, each with space for the buyer's name.",
-    engineering:
-      "Detailed, vintage-style illustrations: a Born Wild tiger, a Leo zodiac crest and a Sol & Luna couple set that pairs as sun and moon. Each was prepared as print-ready artwork, then placed on photo mockups.",
-    result: "Four print designs and three product mockups.",
-    software: ["Photoshop"],
-    gallery: [
-      ["mockup-born-wild.jpg", 1666, 2000, "Born Wild tee mockup"],
-      ["mockup-leo.jpg", 1666, 2000, "Leo tee mockup"],
-      ["01_Born_Wild_Tiger.jpg", 1200, 1500, "Born Wild tiger design"],
-      ["02_Leo_Zodiac.jpg", 1200, 1500, "Leo zodiac design"],
-      ["03_Couple_Sol_Sun.jpg", 1200, 1500, "Sol couple design"],
-      ["04_Couple_Luna_Moon.jpg", 1200, 1500, "Luna couple design"],
-    ],
-  },
-  {
     slug: "nuvista-new-year-film",
     title: "NuVista AI — New Year Film",
     tagline: "Year-in-review brand film",
@@ -331,23 +276,6 @@ const LOCAL_PROJECTS = [
     ],
   },
   {
-    slug: "doerte-character-design",
-    title: "DOERTE — Character Design",
-    tagline: "Mascot turnaround and expression sheet",
-    category: "DESIGN",
-    featured: true,
-    cover: ["sheet.jpg", 1600, 1066],
-    client: "Doerte",
-    role: "Character Design",
-    year: "2026",
-    objective:
-      "A recurring character for the Doerte channel: a small astronaut kid who can react to everything the videos explain.",
-    engineering:
-      "A full model sheet so the character stays consistent across every video: front, three-quarter, side and back views, five expressions (happy, nervous, shocked, amazed, “dead”) and a cracked-helmet danger state.",
-    result: "One character sheet, used to keep every scene on model.",
-    gallery: [],
-  },
-  {
     slug: "nuvista-aws-rising-star",
     title: "NuVista AI — AWS Rising Star Finalist",
     tagline: "Announcement motion graphic",
@@ -366,29 +294,6 @@ const LOCAL_PROJECTS = [
       ["g3.jpg", 1600, 899, "Announcement frame"],
       ["g8.jpg", 1600, 899, "Announcement frame"],
       ["g16.jpg", 1600, 899, "Announcement frame"],
-    ],
-  },
-  {
-    slug: "turtle-time-farms-merch",
-    title: "Turtle Time Farms — Merch Collection",
-    tagline: "Outdoor apparel and vehicle graphics for a farm in Mentone, Alabama",
-    category: "DESIGN",
-    cover: ["cover.jpg", 1600, 1066],
-    client: "Turtle Time Farms",
-    role: "Brand & Merch Design",
-    year: "2026",
-    objective:
-      "Turn the Turtle Time Farms logo into a merch line that feels outdoorsy, calm and made to last: “Live slow. Stay curious.”",
-    engineering:
-      "Worked in a sage, forest-green and cream palette with mountain and pine illustrations. Designed polos, a windbreaker, hats, drinkware, bags and camping gear, plus magnetic panels for a van and a bus boat, each shown on a lifestyle board.",
-    result: "A full collection of product boards and a vehicle graphics package.",
-    software: ["Photoshop", "AI image generation"],
-    ai: "AI image generation helped make the product scenes. The brand system, layouts and boards are mine.",
-    gallery: [
-      ["g1.jpg", 1600, 1280, "Turtle Time Farms windbreaker board"],
-      ["g4.jpg", 1600, 1280, "Turtle Time Farms polo shirt"],
-      ["g5.jpg", 1600, 1280, "Turtle Time Farms merch range"],
-      ["g3.jpg", 1600, 1066, "Turtle Time Farms vehicle graphics"],
     ],
   },
   {

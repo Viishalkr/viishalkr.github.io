@@ -13,7 +13,7 @@ import Testimonials from "../components/Testimonials";
 import { sanityFetch } from "../sanity/lib/fetch";
 import { SETTINGS_QUERY, TESTIMONIALS_QUERY } from "../sanity/lib/queries";
 import { getProject, getProjects, isPhotography } from "../lib/projects";
-import { resolveSettings } from "../lib/site";
+import { UIUX_URL, resolveSettings } from "../lib/site";
 import { CLIENTS, POSTER_ROWS, POSTER_ROWS_PHONE, PROOF_SLUG, TILES, WALL } from "../content/home";
 
 export const revalidate = 60;
@@ -27,6 +27,7 @@ async function safeFetch(query, fallback) {
 }
 
 const SOCIALS = [
+  ["UI/UX design", UIUX_URL],
   ["Instagram", "https://www.instagram.com/viishal.kr"],
   ["Behance", "https://www.behance.net/vishalkumar240"],
   ["LinkedIn", "https://www.linkedin.com/in/vishal-kumar-3a81271a1"],
@@ -77,7 +78,7 @@ export default async function Home() {
         <Brief email={settings.email} whatsappNumber={settings.whatsappNumber} />
         <footer className="mx-5 flex flex-col justify-between gap-3 border-t border-line pb-8 pt-5 text-sm text-mute md:mx-14 md:flex-row">
           <p>Designed and built by Vishal Kumar, © 2026</p>
-          <nav aria-label="Social links" className="flex flex-wrap gap-x-5 gap-y-1">
+          <nav aria-label="More work and social links" className="flex flex-wrap gap-x-5 gap-y-1">
             {SOCIALS.map(([n, href]) => <a key={n} href={href} target="_blank" rel="noreferrer" className="hover:text-fg">{n}</a>)}
             <a href={`mailto:${settings.email}`} className="hover:text-fg">Email</a>
           </nav>

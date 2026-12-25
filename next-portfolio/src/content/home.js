@@ -16,14 +16,12 @@ export const TILES = [
     set: ["shopfloor-agency-brand/slide-1", "shopfloor-agency-brand/slide-2", "shopfloor-agency-brand/slide-4"].map(w),
   },
   { slug: "pantheon-26-branding", tags: ["Identity", "Teaser"] },
-  { slug: "goswagger-tee-designs", tags: ["T-shirts", "Illustration"] },
   {
     slug: "my-seven-evil-exes",
-    tags: ["Short films", "Posters"],
+    tags: ["Short films", "Poster"],
     ground: "#2a0508",
-    set: ["my-seven-evil-exes/p1", "my-seven-evil-exes/p4", "my-seven-evil-exes/cover"].map(w),
+    set: ["my-seven-evil-exes/s100", "my-seven-evil-exes/p1", "my-seven-evil-exes/s130"].map(w),
   },
-  { slug: "lenzzz-brand-merch", tags: ["Merch", "Vehicles"] },
   {
     slug: "kashreyy-brand-launch",
     tags: ["Brand", "Launch"],
@@ -32,9 +30,7 @@ export const TILES = [
   },
   "posters",
   { slug: "verasana-training-videos", tags: ["Training films"] },
-  { slug: "turtle-time-farms-merch", tags: ["Merch"] },
   { slug: "nuvista-new-year-film", tags: ["Brand film"] },
-  { slug: "doerte-character-design", tags: ["Character"] },
   { slug: "nuvista-aws-rising-star", tags: ["Motion"] },
   { slug: "matrix-trade-explainers", tags: ["Titles"] },
   { slug: "bitotsav-25", tags: ["Event film"] },
@@ -49,34 +45,32 @@ const P = "pantheon-26-branding";
 const POSTERS = {
   auditions: poster("cover", 4, 5, "Dramanite Auditions"),
   teaser: poster("dramanite-teaser", 4, 5, "Dramanite ’25 teaser"),
-  heritage: poster("heritage-night", 1281, 1600, "Heritage Night", P),
   fables: poster("fables", 1, 1, "Fables in Focus"),
   flex: poster("dramanite-flex", 4, 3, "Dramanite ’25"),
   quiz: poster("quiz", 4, 5, "Pantheon Quiz", P),
   utkrisht: poster("utkrisht", 1600, 1066, "Utkrisht"),
   boarding: poster("ehsaas-auditions", 4, 5, "Ehsaas Auditions"),
-  core: poster("core-team", 4, 5, "Pantheon core team", P),
   soon: poster("dramanite-coming-soon", 4, 5, "Dramanite ’25 coming soon"),
   eid: poster("eid", 4, 5, "Eid-e-Milad"),
 };
 const rows = (list) => list.map((r) => r.split(" ").map((k) => POSTERS[k]));
 // Posters are never cropped: each row is as tall as its posters allow.
-export const POSTER_ROWS = rows(["auditions teaser heritage fables", "flex quiz utkrisht", "boarding core soon eid"]);
-export const POSTER_ROWS_PHONE = rows(["auditions teaser", "heritage fables", "flex", "quiz boarding", "utkrisht", "core soon eid"]);
+export const POSTER_ROWS = rows(["auditions teaser fables boarding soon", "flex quiz utkrisht eid"]);
+export const POSTER_ROWS_PHONE = rows(["auditions teaser", "fables boarding", "flex", "quiz soon eid", "utkrisht"]);
 
 // The bending columns beside the opening: outer left, inner left, inner right, outer right.
 export const REELS = [
-  ["ehsaas-tee-design/tee", "doerte-space-explainers/cover", "kashreyy-brand-launch/slide-1", "my-seven-evil-exes/s130", "goswagger-tee-designs/mockup-leo", "pantheon-26-branding/heritage-night", "turtle-time-farms-merch/g4"],
-  ["pantheon-26-branding/logo-purple", "event-poster-design/dramanite-flex", "shopfloor-agency-brand/slide-2", "goswagger-tee-designs/03_Couple_Sol_Sun", "verasana-training-videos/f8", "lenzzz-brand-merch/g2", "event-poster-design/fables", "doerte-space-explainers/g3", "matrix-trade-explainers/cover"],
-  ["goswagger-tee-designs/mockup-sol-luna", "event-poster-design/ehsaas-auditions", "nuvista-aws-rising-star/cover", "my-seven-evil-exes/p4", "doerte-character-design/sheet", "event-poster-design/utkrisht", "kashreyy-brand-launch/profile", "pantheon-26-branding/quiz", "turtle-time-farms-merch/g1"],
-  ["my-seven-evil-exes/cover", "shopfloor-agency-brand/slide-1", "doerte-space-explainers/g2", "event-poster-design/cover", "goswagger-tee-designs/02_Leo_Zodiac", "lenzzz-brand-merch/cover", "nuvista-new-year-film/g5"],
+  ["ehsaas-tee-design/tee", "doerte-space-explainers/cover", "kashreyy-brand-launch/slide-1", "my-seven-evil-exes/s130", "pantheon-26-branding/merch", "nuvista-new-year-film/cover", "shopfloor-agency-brand/slide-4"],
+  ["pantheon-26-branding/logo-purple", "event-poster-design/dramanite-flex", "shopfloor-agency-brand/slide-2", "event-poster-design/eid", "verasana-training-videos/f8", "kashreyy-brand-launch/slide-4", "event-poster-design/fables", "doerte-space-explainers/g3", "matrix-trade-explainers/cover"],
+  ["event-poster-design/dramanite-teaser", "event-poster-design/ehsaas-auditions", "nuvista-aws-rising-star/cover", "my-seven-evil-exes/p1", "doerte-space-explainers/g4", "event-poster-design/utkrisht", "kashreyy-brand-launch/profile", "pantheon-26-branding/quiz", "kashish/s2"],
+  ["my-seven-evil-exes/s30", "shopfloor-agency-brand/slide-1", "doerte-space-explainers/g2", "event-poster-design/cover", "pantheon-26-branding/letterhead", "event-poster-design/dramanite-coming-soon", "nuvista-new-year-film/g5"],
 ].map((r) => r.map(w));
 
 // The dark room at the end of the page.
 export const WALL = [
-  "ehsaas-tee-design/tee", "doerte-space-explainers/cover", "event-poster-design/dramanite-flex", "shopfloor-agency-brand/slide-1", "goswagger-tee-designs/mockup-born-wild", "verasana-training-videos/f8", "pantheon-26-branding/heritage-night", "turtle-time-farms-merch/cover",
-  "my-seven-evil-exes/p4", "kashreyy-brand-launch/slide-1", "doerte-character-design/sheet", "event-poster-design/fables", "nuvista-new-year-film/g5", "goswagger-tee-designs/02_Leo_Zodiac", "lenzzz-brand-merch/g2", "event-poster-design/eid",
-  "matrix-trade-explainers/cover", "event-poster-design/cover", "doerte-space-explainers/g1", "goswagger-tee-designs/mockup-sol-luna", "my-seven-evil-exes/s30", "pantheon-26-branding/quiz", "shopfloor-agency-brand/logo", "event-poster-design/utkrisht",
+  "ehsaas-tee-design/tee", "doerte-space-explainers/cover", "event-poster-design/dramanite-flex", "shopfloor-agency-brand/slide-1", "event-poster-design/dramanite-teaser", "verasana-training-videos/f8", "pantheon-26-branding/logo-purple", "shopfloor-agency-brand/slide-2",
+  "my-seven-evil-exes/p1", "kashreyy-brand-launch/slide-1", "doerte-space-explainers/g3", "event-poster-design/fables", "nuvista-new-year-film/g5", "event-poster-design/ehsaas-auditions", "kashish/s2", "event-poster-design/eid",
+  "matrix-trade-explainers/cover", "event-poster-design/cover", "doerte-space-explainers/g1", "nuvista-aws-rising-star/cover", "my-seven-evil-exes/s30", "pantheon-26-branding/quiz", "shopfloor-agency-brand/logo", "event-poster-design/utkrisht",
 ].map(w);
 
 // Who I've worked with. The role and year come from the project.
@@ -86,8 +80,6 @@ export const CLIENTS = [
   ["Verasana", "verasana-training-videos", "verasana-training-videos/f8"],
   ["Shopfloor", "shopfloor-agency-brand", "shopfloor-agency-brand/logo"],
   ["kashreyy", "kashreyy-brand-launch", "kashreyy-brand-launch/profile"],
-  ["Lenzzz", "lenzzz-brand-merch", "lenzzz-brand-merch/g5"],
-  ["GoSwagger", "goswagger-tee-designs", "goswagger-tee-designs/03_Couple_Sol_Sun"],
   ["Matrix Trade Institute", "matrix-trade-explainers", "matrix-trade-explainers/cover"],
   ["Pantheon, BIT Mesra", "pantheon-26-branding", "pantheon-26-branding/logo-purple"],
   ["Ehsaas Dramatics Society", "event-poster-design", "event-poster-design/dramanite-teaser"],

@@ -60,10 +60,10 @@ const STEPS = [
   {
     name: "Refine",
     title: "You react, I refine",
-    text: "You see real versions, not descriptions. The My Seven Evil Exes poster went through three before it was right.",
+    text: "You see real versions, not descriptions. For Doerte I began with a style test, then refined the astronaut until the look was approved.",
     art: (
       <div className="flex w-full max-w-md gap-3">
-        {["p1", "p4", "cover"].map((f) => <div key={f} className="w-1/3">{pic(`my-seven-evil-exes/${f}`, "aspect-[4/5] w-full rounded-md object-cover")}</div>)}
+        {["process-1", "process-2", "process-3"].map((f) => <div key={f} className="w-1/3">{pic(`doerte-space-explainers/${f}`, "aspect-[4/5] w-full rounded-md object-cover")}</div>)}
       </div>
     ),
   },

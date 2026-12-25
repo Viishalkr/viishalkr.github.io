@@ -11,7 +11,7 @@ const load = async (path) =>
 
 export default async function Image() {
   const [a, b, c, d, e, f] = await Promise.all(
-    ["ehsaas-tee-design/tee", "doerte-space-explainers/cover", "goswagger-tee-designs/03_Couple_Sol_Sun", "shopfloor-agency-brand/slide-1", "my-seven-evil-exes/p4", "pantheon-26-branding/heritage-night"].map((p) => load(`work/${p}.jpg`))
+    ["ehsaas-tee-design/tee", "doerte-space-explainers/cover", "event-poster-design/ehsaas-auditions", "shopfloor-agency-brand/slide-1", "my-seven-evil-exes/p1", "pantheon-26-branding/quiz"].map((p) => load(`work/${p}.jpg`))
   );
   const photo = await load("assets/profile.jpg");
   const card = (src, left, top) => (
