@@ -103,7 +103,7 @@ const code = js.outputFiles[0].text;
 await writeFile(path.join(out, "site.js"), code);
 const v = createHash("sha1").update(code).digest("hex").slice(0, 8);
 const host = process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
-const posters = ["heritage-night", "sol", "leo"];
+const posters = ["dramanite-auditions", "seven-exes-eyes", "pantheon-quiz"];
 await Promise.all(posters.map((n) => sharp(path.join(root, "../graphic-portfolio/images", `${n}.jpg`)).resize(480, 600, { position: "top" }).webp({ quality: 80 }).toFile(path.join(out, `c/${n}.webp`))));
 const ctx = { posters, SITE, PROJECTS, cards, all, css, v, host, TILE, COLS };
 await writeFile(path.join(out, "index.html"), home(ctx));
