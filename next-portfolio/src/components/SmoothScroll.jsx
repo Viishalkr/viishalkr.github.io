@@ -13,7 +13,7 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
-    const lenis = new Lenis({ duration: 1.15, anchors: { offset: -64 } });
+    const lenis = new Lenis({ lerp: 0.085, anchors: { offset: -64 } });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);

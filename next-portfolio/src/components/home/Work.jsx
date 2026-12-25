@@ -71,6 +71,9 @@ export default function Work({ groups, posterRows, posterRowsPhone }) {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
+      // Wheel scrolling is already smoothed, so tiles follow it exactly. Touch
+      // scrolling is not, so there they ease after the finger.
+      const scrub = ScrollTrigger.isTouch === 1 ? 0.35 : true;
       gsap.utils.toArray(".tile").forEach((el) => {
         if (!el.offsetParent) return;
         const box = el.getBoundingClientRect();
@@ -78,7 +81,7 @@ export default function Work({ groups, posterRows, posterRowsPhone }) {
         gsap.fromTo(
           el,
           { xPercent: off * 46, y: 110, z: 170, rotateX: -16, transformPerspective: 900, zIndex: 2 },
-          { xPercent: 0, y: 0, z: 0, rotateX: 0, zIndex: 0, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 108%", end: "top 62%", scrub: 0.5 } }
+          { xPercent: 0, y: 0, z: 0, rotateX: 0, zIndex: 0, ease: "sine.out", force3D: true, scrollTrigger: { trigger: el, start: "top 112%", end: "top 38%", scrub } }
         );
       });
     },
