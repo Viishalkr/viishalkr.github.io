@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import sharp from "sharp";
 import { build } from "esbuild";
-import { SITE, CLIENTS, PIECES, SECTIONS, RIBBON, STORIES, FIRST } from "./src/work.mjs";
+import { SITE, CLIENTS, PIECES, SECTIONS, RIBBON, STORIES, FIRST, QUOTES } from "./src/work.mjs";
 
 const root = import.meta.dirname;
 const out = path.join(root, "dist");
@@ -111,6 +111,8 @@ const half = RIBBON.filter((id) => !STORIES.includes(id));
 const rows = [half.slice(0, 14), half.slice(14, 28)].map((ids) => `<div class="row">${[...ids, ...ids].map((id) => plain(id, "15vw")).join("")}</div>`).join("\n");
 const stories = STORIES.map((id) => plain(id, "300px")).join("\n");
 
+const quotes = QUOTES.map((q) => `<figure><blockquote>“${esc(q.quote)}”</blockquote><figcaption>${esc(q.name)}<span>${esc(q.about)}</span></figcaption></figure>`).join("\n");
+
 const data = placed.map((id) => {
   const p = by[id];
   const c = CLIENTS[p.client];
@@ -138,7 +140,7 @@ const fill = {
   title: `${SITE.name}, graphic designer`,
   description: esc(description),
   meta: host ? `<link rel="canonical" href="${host}/">\n<meta property="og:url" content="${host}/">\n<meta property="og:image" content="${host}/share.jpg">` : "",
-  v, wall, menu, chips, pulls, rows, stories, mail,
+  v, wall, menu, chips, pulls, rows, stories, quotes, mail,
   count: PIECES.length,
   clients: Object.keys(CLIENTS).length,
   kinds: SECTIONS.length,
