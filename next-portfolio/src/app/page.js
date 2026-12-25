@@ -13,7 +13,7 @@ import Testimonials from "../components/Testimonials";
 import { sanityFetch } from "../sanity/lib/fetch";
 import { SETTINGS_QUERY, TESTIMONIALS_QUERY } from "../sanity/lib/queries";
 import { getProject, getProjects, isPhotography } from "../lib/projects";
-import { UIUX_URL, resolveSettings } from "../lib/site";
+import { BRAND_URL, UIUX_URL, resolveSettings } from "../lib/site";
 import { CLIENTS, POSTER_ROWS, POSTER_ROWS_PHONE, PROOF_SLUG, TILES, WALL } from "../content/home";
 
 export const revalidate = 60;
@@ -27,6 +27,7 @@ async function safeFetch(query, fallback) {
 }
 
 const SOCIALS = [
+  ["Brand design", BRAND_URL],
   ["UI/UX design", UIUX_URL],
   ["Instagram", "https://www.instagram.com/viishal.kr"],
   ["Behance", "https://www.behance.net/vishalkumar240"],

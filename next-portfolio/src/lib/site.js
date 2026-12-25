@@ -4,7 +4,8 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://vishalkr.vercel.app"
 ).replace(/\/$/, "");
 
-// The separate UI/UX portfolio, linked from the footers.
+// The separate brand and UI/UX portfolios, linked from the footers.
+export const BRAND_URL = "https://vishalkrbrand.vercel.app";
 export const UIUX_URL = "https://vishalkruiux.vercel.app";
 
 export const SITE_NAME = "Vishal Kumar";

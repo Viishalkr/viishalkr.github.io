@@ -1,8 +1,9 @@
 "use client";
 
-import { UIUX_URL } from "../lib/site";
+import { BRAND_URL, UIUX_URL } from "../lib/site";
 
 const SOCIALS = [
+  { label: "Brand design", href: BRAND_URL },
   { label: "UI/UX design", href: UIUX_URL },
   { label: "Instagram", href: "https://www.instagram.com/viishal.kr" },
   { label: "Behance", href: "https://www.behance.net/vishalkumar240" },
