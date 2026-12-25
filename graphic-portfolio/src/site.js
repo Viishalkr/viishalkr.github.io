@@ -230,3 +230,14 @@ startFilm({
   busy: () => viewer.open,
   open: (id) => { history.pushState(null, "", `#${id}`); pushed = true; sync(); },
 });
+
+// --- light and dark ---
+document.querySelector(".mode").addEventListener("click", () => {
+  const { classList } = document.documentElement;
+  classList.add("turning");
+  const night = classList.toggle("night");
+  document.querySelector("[name=theme-color]").content = night ? "#101116" : "#ecebe6";
+  try { localStorage.theme = night ? "dark" : "light"; } catch {}
+  dispatchEvent(new Event("mode"));
+  setTimeout(() => classList.remove("turning"), 430);
+});

@@ -12,6 +12,7 @@ export const SITE = {
   email: "kumarvishal1627@gmail.com",
   whatsapp: "916203899720",
   film: "https://vishalkr.vercel.app",
+  brand: "https://vishalkrbrand.vercel.app",
   uiux: "https://vishalkruiux.vercel.app",
   socials: [
     ["Instagram", "https://www.instagram.com/viishal.kr"],

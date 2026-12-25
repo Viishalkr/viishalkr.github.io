@@ -152,6 +152,7 @@ const fill = {
   email: SITE.email,
   whatsapp: `https://wa.me/${SITE.whatsapp}`,
   film: SITE.film,
+  brand: SITE.brand,
   uiux: SITE.uiux,
   socials: SITE.socials.map(([l, u]) => `<a href="${u}" target="_blank" rel="noreferrer">${l}</a>`).join("\n"),
   ribbon: JSON.stringify(RIBBON),

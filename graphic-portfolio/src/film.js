@@ -104,6 +104,8 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
   const fade = (el, o) => { o = +o.toFixed(3); if (el._o !== o) { el._o = o; el.style.opacity = o; } };
   const tone = (t) => { if (root.dataset.tone !== t) root.dataset.tone = t; };
 
+  const haze = () => renderer.fog(root.classList.contains("night") ? [0.16, 0.23, 0.51] : [0.3, 0.43, 0.87]);
+
   // --- renderer -------------------------------------------------------------
   const vertex = `uniform mat4 projectionMatrix, viewMatrix; in vec3 position; in vec2 local; out vec2 vP; out vec2 vX;
     void main(){ vP = local; gl_Position = projectionMatrix * viewMatrix * vec4(position,1.); vX = gl_Position.xy / max(gl_Position.w,.001); }`;
@@ -128,7 +130,7 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
   let renderer;
   try {
     renderer = new Cards(canvas, { vertex, fragment, uniforms: ["ar", "ready", "alpha", "shadow", "fog", "dim", "tall"] });
-    renderer.fog([0.3, 0.43, 0.87]);
+    haze();
   } catch { root.classList.add("flat"); }
   const still = () => calm.matches || !renderer;
   const camera = new Camera(), CENTRE = new Vector3();
@@ -524,6 +526,11 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     if (still()) draw(performance.now());
   });
   new IntersectionObserver(([e]) => { alive = e.isIntersecting; if (!still() && !alive) { x = clamp(scrollY / height, 0, LENGTH); colour(); } }).observe(film);
+  // the headline's blurred copies and the haze in the tunnel are drawn in the page's colours
+  addEventListener("mode", () => {
+    if (renderer) haze();
+    if (still()) draw(performance.now()); else setTimeout(smear, 450);
+  });
   size();
   if (!still()) document.fonts.ready.then(smear);
   const begin = () => { if (!begun) { begun = true; start(); } };
