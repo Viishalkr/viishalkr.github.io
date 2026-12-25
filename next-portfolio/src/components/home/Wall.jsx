@@ -81,7 +81,7 @@ export default function Wall({ pictures, whatsapp }) {
   }, []);
 
   return (
-    <section ref={root} aria-label="Get in touch" className="sticky bottom-0 z-0 h-[84svh] overflow-hidden bg-ink text-white">
+    <section ref={root} aria-label="Get in touch" className="sticky bottom-0 z-0 h-[84svh] overflow-hidden bg-night text-white">
       <div aria-hidden className="absolute inset-0">
         <div className="absolute left-1/2 top-1/2">
           {Array.from({ length: ROWS * COLS }, (_, i) => (
@@ -94,13 +94,13 @@ export default function Wall({ pictures, whatsapp }) {
       </div>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
         <h2 className="text-lg tracking-[-0.02em]">Let’s make yours</h2>
-        <a href={whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-full bg-white py-2 pl-2 pr-8 text-ink transition-transform duration-500 ease-[var(--ease-expo)] hover:scale-[1.05]">
+        <a href={whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-full bg-white py-2 pl-2 pr-8 text-night transition-transform duration-500 ease-[var(--ease-expo)] hover:scale-[1.05]">
           <span className="relative h-14 w-14 overflow-hidden rounded-full">
             <Image src="/assets/profile.jpg" alt="" fill sizes="56px" className="object-cover object-[50%_30%]" />
           </span>
           <span className="leading-tight">
             <span className="block text-lg tracking-[-0.02em]">Message me</span>
-            <span className="block font-mono text-xs text-mute">On WhatsApp</span>
+            <span className="block font-mono text-xs text-night/65">On WhatsApp</span>
           </span>
         </a>
       </div>

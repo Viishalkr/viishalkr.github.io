@@ -21,7 +21,7 @@ export default function Proof({ project }) {
   return (
     <section id={`w-${project.slug}`} className="proof relative scroll-mt-16 px-6 py-28 md:py-48">
       <div className="mx-auto grid max-w-[68rem] items-center gap-12 md:grid-cols-[1.05fr_1fr] md:gap-20">
-        <Link ref={box} href={`/work/${project.slug}`} aria-label="Open the KASHISH reel" className="relative block aspect-[5/4] overflow-hidden rounded-2xl bg-ink shadow-[0_30px_80px_oklch(0.3_0.03_280/0.22)] ring-[6px] ring-white">
+        <Link ref={box} href={`/work/${project.slug}`} aria-label="Open the KASHISH reel" className="relative block aspect-[5/4] overflow-hidden rounded-2xl bg-night shadow-[0_30px_80px_oklch(0.3_0.03_280/0.22)] ring-[6px] ring-white">
           {shots.map((s, i) => {
             const d = (i - at + shots.length) % shots.length;
             return (

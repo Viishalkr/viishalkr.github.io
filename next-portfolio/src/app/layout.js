@@ -26,10 +26,14 @@ export const viewport = {
   themeColor: "#ffffff",
 };
 
+// Runs before anything is drawn, so a dark page never flashes white.
+const DARK = `try{if(localStorage.theme==="dark"&&!location.pathname.startsWith("/studio")){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#121216")}}catch{}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${dm.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${dm.variable} ${dmMono.variable}`} suppressHydrationWarning>
       <body className="bg-bg text-fg font-sans">
+        <script dangerouslySetInnerHTML={{ __html: DARK }} />
         <SmoothScroll />
         {children}
       </body>

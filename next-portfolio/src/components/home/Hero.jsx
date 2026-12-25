@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Reels from "./Reels";
 import Showreel from "./Showreel";
+import ThemeToggle from "../ThemeToggle";
 import { REELS } from "../../content/home";
 
 export default function Hero({ whatsapp }) {
@@ -8,6 +9,7 @@ export default function Hero({ whatsapp }) {
     <section className="desk relative" aria-label="Introduction">
       <div className="desk-sheet relative h-[100svh] min-h-[560px]">
         <Reels reels={REELS} />
+        <ThemeToggle className="float absolute right-4 top-4 z-20 bg-bg shadow-[0_10px_40px_oklch(0.3_0.03_280/0.16)] md:right-6 md:top-6" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-[17vw] pb-[6vh] text-center md:px-6">
           <span className="rise relative h-24 w-24 overflow-hidden rounded-full md:h-28 md:w-28">
             <Image src="/assets/profile.jpg" alt="Vishal Kumar" fill sizes="112px" preload className="object-cover object-[50%_30%]" />

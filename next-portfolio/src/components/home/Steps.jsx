@@ -46,7 +46,7 @@ const STEPS = [
     title: "I design it, or cut it",
     text: "Posters and brands in Photoshop and Illustrator, films in Premiere Pro and After Effects.",
     art: (
-      <div className="w-full max-w-md rounded-xl bg-ink p-3">
+      <div className="w-full max-w-md rounded-xl bg-night p-3">
         {pic("doerte-space-explainers/g2", "aspect-video w-full rounded-md object-cover")}
         <div className="relative mt-3 space-y-1.5">
           {[[["#7c6cf0", 24], ["#7c6cf0", 38], ["#7c6cf0", 30]], [["#e0a93b", 46], ["#e0a93b", 22]], [["#3fae8a", 94]]].map((row, i) => (
@@ -109,7 +109,7 @@ export default function Steps() {
               onClick={() => { setAt(i); setAuto("off"); }}
               className={`relative shrink-0 overflow-hidden rounded-full px-4 py-2.5 text-[15px] transition-colors md:px-5 ${i === at ? "bg-line text-fg" : "text-mute hover:text-fg"}`}
             >
-              {i === at && running && <i key={at} onAnimationEnd={() => setAt((at + 1) % STEPS.length)} className="tab-bar absolute inset-0 bg-[oklch(0.84_0.03_265)]" />}
+              {i === at && running && <i key={at} onAnimationEnd={() => setAt((at + 1) % STEPS.length)} className="tab-bar absolute inset-0 bg-tab" />}
               <span className="relative">{x.name}</span>
             </button>
           ))}
@@ -119,7 +119,7 @@ export default function Steps() {
             <h3 className="text-2xl tracking-[-0.03em] md:text-[1.9rem]">{s.title}</h3>
             <p className="max-w-[42ch] leading-relaxed text-mute md:min-h-[4.9em]">{s.text}</p>
           </div>
-          <div className="flex min-h-[21rem] items-center justify-center bg-[oklch(0.94_0.01_262)] p-6 md:p-10">
+          <div className="flex min-h-[21rem] items-center justify-center bg-stage p-6 md:p-10">
             <div key={`a${at}`} className="step-in flex w-full justify-center">{s.art}</div>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
   ["Work", "/#work"],
@@ -28,7 +29,7 @@ export default function SiteHeader({ late = false }) {
 
   return (
     <header className={`fixed left-1/2 top-4 z-50 -translate-x-1/2 transition-[translate,opacity,visibility] duration-700 ease-[var(--ease-expo)] ${shown ? "" : "invisible -translate-y-20 opacity-0"}`}>
-      <nav aria-label="Pages" className="flex items-center gap-1 rounded-full bg-bg p-1.5 text-[15px] shadow-[0_10px_40px_oklch(0.3_0.03_280/0.16)]">
+      <nav aria-label="Pages" className="float flex items-center gap-1 rounded-full bg-bg p-1.5 text-[15px] shadow-[0_10px_40px_oklch(0.3_0.03_280/0.16)]">
         <Link href="/" aria-label="Vishal Kumar, home" className="relative mr-1 h-10 w-10 overflow-hidden rounded-full">
           <Image src="/assets/profile.jpg" alt="" fill sizes="40px" className="object-cover object-[50%_30%]" />
         </Link>
@@ -37,6 +38,7 @@ export default function SiteHeader({ late = false }) {
             {label}
           </Link>
         ))}
+        <ThemeToggle />
       </nav>
     </header>
   );

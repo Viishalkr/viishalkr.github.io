@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* White sheet. Soft ink on white, pale blue panels, the work brings the
    colour. See DESIGN.md. */
@@ -10,12 +11,38 @@
   --color-line: oklch(0.905 0.008 265);
   --color-desk: oklch(0.94 0.001 265);
   --color-ink: oklch(0.15 0.006 280);
+  /* the same in both modes: film, the wall of work, text on white */
+  --color-night: oklch(0.15 0.006 280);
+  --color-stage: oklch(0.94 0.01 262);
+  --color-tab: oklch(0.84 0.03 265);
+  --color-hello: oklch(0.5 0.1 170);
+  --color-alert: oklch(0.5 0.19 25);
 
   --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* The dark sheet: the same page at night, still cool grey, still quiet. */
+.dark {
+  color-scheme: dark;
+  --color-bg: oklch(0.178 0.008 280);
+  --color-bg-raised: oklch(0.226 0.01 278);
+  --color-fg: oklch(0.935 0.006 270);
+  --color-mute: oklch(0.7 0.014 275);
+  --color-line: oklch(0.315 0.012 278);
+  --color-desk: oklch(0.13 0.006 280);
+  --color-ink: oklch(0.955 0.004 270);
+  --color-stage: oklch(0.262 0.014 275);
+  --color-tab: oklch(0.43 0.035 268);
+  --color-hello: oklch(0.8 0.1 172);
+  --color-alert: oklch(0.74 0.15 25);
+}
+.turning, .turning * { transition: background-color 0.45s, color 0.45s, border-color 0.45s !important; }
+.dark .pen-mark > span { color: var(--color-night); transition: color 0.4s 0.35s; }
+.dark .pen-mark:not(.on) > span { color: inherit; }
+.dark .float { box-shadow: 0 0 0 1px var(--color-line), 0 14px 44px oklch(0.05 0.01 280 / 0.6); }
 
 html {
   font-family: var(--font-sans);

@@ -59,7 +59,7 @@ export default function Brief({ email, whatsappNumber }) {
               <form className="mt-7 space-y-2" noValidate onSubmit={(e) => { e.preventDefault(); send("whatsapp"); }}>
                 <label className="block"><span className="sr-only">Your name</span><input className={field} autoComplete="name" placeholder="Your name or company" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
                 <label className="block"><span className="sr-only">About the project</span><textarea className={`${field} block resize-none`} rows={3} placeholder="A line or two about it" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></label>
-                {error && <p role="alert" className="px-2 text-sm text-[oklch(0.5_0.19_25)]">{error}</p>}
+                {error && <p role="alert" className="px-2 text-sm text-alert">{error}</p>}
                 <div className="flex flex-col gap-2 pt-2 sm:flex-row">
                   <button type="submit" className="flex-1 rounded-full bg-ink px-5 py-4 text-[15px] text-bg transition-transform hover:scale-[1.02]">Send on WhatsApp</button>
                   <button type="button" onClick={() => send("email")} className="flex-1 rounded-full bg-bg px-5 py-4 text-[15px] transition-colors hover:bg-line">Send by email</button>

@@ -23,10 +23,10 @@ export default function Showreel() {
         aria-label="Showreel"
         onClose={() => setOpen(false)}
         onClick={(e) => e.target === e.currentTarget && dialog.current.close()}
-        className="m-auto w-[min(94vw,calc(84svh*16/9),76rem)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-ink/85"
+        className="m-auto w-[min(94vw,calc(84svh*16/9),76rem)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-night/85"
       >
-        {open && <video src="/reel/showreel.mp4" autoPlay muted controls playsInline className="block aspect-video w-full rounded-xl bg-ink" />}
-        <button type="button" onClick={() => dialog.current.close()} aria-label="Close the reel" className="absolute -top-14 right-0 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl leading-none text-ink">×</button>
+        {open && <video src="/reel/showreel.mp4" autoPlay muted controls playsInline className="block aspect-video w-full rounded-xl bg-night" />}
+        <button type="button" onClick={() => dialog.current.close()} aria-label="Close the reel" className="absolute -top-14 right-0 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl leading-none text-night">×</button>
       </dialog>
     </>
   );

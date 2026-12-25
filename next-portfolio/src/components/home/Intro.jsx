@@ -24,7 +24,7 @@ function Pen({ kind, color, wait = 0.2, children }) {
     line: { d: "M1 10 C26 5 48 14 72 8 S96 9 99 7", box: "inset-x-0 -bottom-[0.16em] h-[0.3em] w-full", width: "3px" },
   }[kind];
   return (
-    <span ref={ref} className="pen" style={{ "--wait": `${wait}s` }}>
+    <span ref={ref} className={`pen pen-${kind}`} style={{ "--wait": `${wait}s` }}>
       <svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden className={shape.box}>
         <path d={shape.d} stroke={color} vectorEffect={kind === "mark" ? undefined : "non-scaling-stroke"} style={{ strokeWidth: kind === "mark" ? 14 : shape.width, strokeLinecap: kind === "mark" ? "butt" : "round" }} />
       </svg>
@@ -56,10 +56,10 @@ export default function Intro({ whatsapp, email }) {
         </p>
         <p>
           You don&rsquo;t need two freelancers, and your poster will always match your film.{" "}
-          <a href="#brief" className="text-[oklch(0.5_0.1_170)]"><Pen kind="line" color="#7fd6c2" wait={0.7}>Let&rsquo;s talk.</Pen></a>
+          <a href="#brief" className="text-hello"><Pen kind="line" color="#7fd6c2" wait={0.7}>Let&rsquo;s talk.</Pen></a>
         </p>
       </div>
-      <ul className="mx-auto mt-14 flex w-fit gap-2 rounded-[1.4rem] p-2.5 shadow-[0_18px_50px_oklch(0.3_0.03_280/0.1)]">
+      <ul className="mx-auto mt-14 float flex w-fit gap-2 rounded-[1.4rem] p-2.5 shadow-[0_18px_50px_oklch(0.3_0.03_280/0.1)]">
         {icons.map(([name, href, color, art]) => (
           <li key={name}>
             <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={name} title={name} className="block h-11 w-11 overflow-hidden rounded-xl transition-transform duration-300 ease-[var(--ease-expo)] hover:-translate-y-1.5 md:h-12 md:w-12" style={{ background: color }}>

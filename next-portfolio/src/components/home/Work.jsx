@@ -18,7 +18,7 @@ function Label({ name, tags }) {
       <span className="text-lg tracking-[-0.02em] md:text-2xl">{name}</span>
       <span className="flex flex-wrap justify-end gap-1.5">
         {tags.map((t) => (
-          <span key={t} className="whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-xs text-ink">{t}</span>
+          <span key={t} className="whitespace-nowrap rounded-full bg-white/90 px-2.5 py-1 text-xs text-night">{t}</span>
         ))}
       </span>
     </span>
