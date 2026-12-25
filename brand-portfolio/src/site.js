@@ -37,18 +37,14 @@ const seen = (els, cls, margin = "0px 0px -18% 0px") => {
 };
 
 // --- colour, copying, changing words ------------------------------------------------
-$$("[data-mode]").forEach((b) => {
-  const set = () => b.setAttribute("aria-pressed", String((b.dataset.mode === "light") === root.classList.contains("light")));
-  set();
-  b.onclick = () => {
-    root.classList.add("turning");
-    root.classList.toggle("light", b.dataset.mode === "light");
-    try { localStorage.theme = b.dataset.mode; } catch {}
-    $$("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    dispatchEvent(new Event("mode"));
-    setTimeout(() => root.classList.remove("turning"), 700);
-  };
-});
+$(".mode").onclick = () => {
+  root.classList.add("turning");
+  const light = root.classList.toggle("light");
+  $("[name=theme-color]").content = light ? "#e9e8e3" : "#0a0a0a";
+  try { localStorage.theme = light ? "light" : "dark"; } catch {}
+  dispatchEvent(new Event("mode"));
+  setTimeout(() => root.classList.remove("turning"), 700);
+};
 $$("[data-copy]").forEach((b) => (b.onclick = async () => {
   const s = $("span", b), was = b.dataset.copy;
   try { await navigator.clipboard.writeText(was); s.textContent = "Copied"; } catch { getSelection().selectAllChildren(s); return; }

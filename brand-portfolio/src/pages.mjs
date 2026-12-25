@@ -28,7 +28,7 @@ ${host ? `<link rel="canonical" href="${host}/${url}"><meta property="og:url" co
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js");try{if(localStorage.theme==="light"&&!document.documentElement.classList.contains("brand"))document.documentElement.classList.add("light")}catch{}</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.theme==="light"){document.documentElement.classList.add("light");document.querySelector("[name=theme-color]").content="#e9e8e3"}}catch{}</script>
 <style>${css}</style>
 <script type="module" src="site.js?v=${v}"></script>
 </head>`;
@@ -42,7 +42,8 @@ const nav = (ctx, here) => `
     <span class="links"><a href="${here ? "./" : ""}#work">Work</a><a href="${here ? "./" : ""}#about">About</a></span>
     <span class="marks">${ctx.BRANDS.map((b) => `<a href="${b.id}" aria-label="${esc(b.name)}"${here === b ? ' aria-current="page"' : ""} style="--cut:var(--bar)">${symbol(ctx, b, "currentColor", "var(--cut)")}</a>`).join("")}</span>
   </span>
-  <a class="go" href="${mail(ctx.SITE)}">Email me</a>
+  <button class="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="moon" d="M16.500 11.800A7 7 0 0 1 8.200 3.500a7 7 0 1 0 8.300 8.300z"/><g><circle cx="10" cy="10" r="3.300"/><path d="M10 2.200v1.600M10 16.200v1.600M2.200 10h1.600M16.200 10h1.600M4.500 4.500l1.100 1.100M14.400 14.400l1.100 1.100M4.500 15.500l1.100-1.100M14.400 5.600l1.100-1.100"/></g></svg></button>
+  <a class="go" href="${mail(ctx.SITE)}" aria-label="Email me"><span>Email me</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v10.500H3zM3.500 5.500L10 11l6.500-5.500"/></svg></a>
 </nav>`;
 
 const contact = (ctx, small) => {
@@ -84,7 +85,6 @@ export const home = (ctx) => {
 <body id="top">
 <div class="sheet" aria-hidden="true"><p class="name">Vishal Kumar<sup>©</sup></p><i>0%</i></div>
 ${nav(ctx)}
-<div class="mode" role="group" aria-label="Colour"><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="light">Light</button></div>
 <a class="hint" href="#work"><span>Scroll to explore</span><b>${arrow}</b></a>
 <main>
 <section class="hero"><div class="pin">
@@ -197,7 +197,7 @@ const play = {
 export const brandPage = (ctx, b, next) => {
   const { all, logos } = ctx, p = play[b.id](ctx), hero = all.find((s) => s.b === b && s.file === b.hero);
   const word = (x) => logos[x.word].replace("<svg ", `<svg role="img" aria-label="${esc(x.name)}" `);
-  return `${head(ctx, { title: `${b.name}, brand identity by Vishal Kumar`, text: `${b.says}. ${b.about}`, url: b.id, cls: "brand", vars: `--bg:${b.bg};--ink:${b.ink};--hi:${b.accent};--on:${b.on};--panel:${b.panel};--face:'${b.font}';--fw:${b.weight}` })}
+  return `${head(ctx, { title: `${b.name}, brand identity by Vishal Kumar`, text: `${b.says}. ${b.about}`, url: b.id, cls: "brand", vars: `--d-bg:${b.bg};--d-ink:${b.ink};--d-hi:${b.accent};--d-on:${b.on};--l-hi:${b.day};--l-on:${b.dayOn};--panel:${b.panel};--face:'${b.font}';--fw:${b.weight}` })}
 <body id="top" data-brand="${b.id}">
 ${nav(ctx, b)}
 <main>
