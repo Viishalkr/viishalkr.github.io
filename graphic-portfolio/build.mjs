@@ -130,8 +130,8 @@ await writeFile(path.join(out, "site.js"), js);
 const face = () => sharp(path.join(root, "src/me.png")).extract({ left: 6, top: 36, width: 150, height: 150 });
 const circle = Buffer.from('<svg width="96" height="96"><circle cx="48" cy="48" r="48"/></svg>');
 await face().resize(108).webp({ quality: 90 }).toFile(path.join(out, "me.webp"));
-await face().resize(180).png().toFile(path.join(out, "apple-icon.png"));
-await face().resize(96).composite([{ input: circle, blend: "dest-in" }]).png().toFile(path.join(out, "icon.png"));
+await face().resize(180).png({ palette: true }).toFile(path.join(out, "apple-icon.png"));
+await face().resize(96).composite([{ input: circle, blend: "dest-in" }]).png({ palette: true }).toFile(path.join(out, "icon.png"));
 
 // Vercel sets the production address during its build. Set SITE_URL elsewhere.
 const host = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || "";

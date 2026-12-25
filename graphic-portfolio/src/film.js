@@ -317,7 +317,8 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     const list = b.dataset.ids.split(" ").map((id) => ids.indexOf(id));
     const small = half < 0.9;
     // the free area between the text and the list
-    const [x0, x1, y0, y1] = small ? [-0.88, 0.88, -0.3, 0.46] : [-0.3, 0.6, -0.62, 0.56];
+    const line = (y) => 1 - (2 * y) / height, title = scenes.piles.querySelector("h2"), names = scenes.piles.querySelector(".pulls");
+    const [x0, x1, y0, y1] = small ? [-0.88, 0.88, line(names.offsetTop - 18), Math.min(0.46, line(title.offsetTop + title.offsetHeight + 18))] : [-0.3, 0.6, -0.62, 0.56];
     const z = 3, H = (EYE - z) * TAN, W = H * half;
     const w = (x1 - x0) * W, h = (y1 - y0) * H, gap = 0.12;
     let best = null;
@@ -342,6 +343,8 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
 
   // --- each frame -----------------------------------------------------------------
   const pointer = new Vector2(), tilt = new Vector2();
+  // `height` is the tallest the screen gets. A phone's own height changes as its
+  // address bar hides, and the film would jump with it.
   let at0 = null, x = 0, last = 0, width = 0, height = 0, wait = 0;
   const size = () => {
     width = pin.clientWidth; height = pin.clientHeight;
@@ -449,7 +452,7 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
   // paper, then night, then blue
   const sky = $(".sky"), deep = $(".deep"), glow = $(".deep b"), blue = $(".blue");
   const colour = () => {
-    const end = film.offsetHeight - innerHeight;
+    const end = film.offsetHeight - height;
     const y = scrollY;
     if (still()) { const on = y > film.offsetHeight * 0.55; deep.style.opacity = 0; blue.style.opacity = +on; return tone(on ? "blue" : "paper"); }
     const night = span(x, [6.6, 7.0]), day = y >= end - 2 ? 1 : smooth(span(x, T.out));
@@ -463,7 +466,7 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
     if (!alive || busy()) return;
-    const goal = clamp(scrollY / innerHeight, 0, LENGTH);
+    const goal = clamp(scrollY / height, 0, LENGTH);
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     x = Math.abs(goal - x) < 0.0005 || Math.abs(goal - x) > 3 ? goal : x + (goal - x) * (1 - Math.exp(-dt * 9));
     text(now); draw(now); colour();
@@ -509,20 +512,18 @@ export function startFilm({ ids, byId, src, calm, phone, busy, open }) {
     size();
     cancelAnimationFrame(raf);
     if (still()) { x = 0; text(0); draw(performance.now()); colour(); }
-    else { x = clamp(scrollY / innerHeight, 0, LENGTH); raf = requestAnimationFrame(frame); }
+    else { x = clamp(scrollY / height, 0, LENGTH); raf = requestAnimationFrame(frame); }
   };
   addEventListener("scroll", () => { if (still()) colour(); }, { passive: true });
   calm.addEventListener("change", start);
-  let seenW = innerWidth, seenH = innerHeight;
   addEventListener("resize", () => {
-    // phones change height as the address bar hides: ignore small changes
-    if (innerWidth === seenW && Math.abs(innerHeight - seenH) < 130) return;
-    seenW = innerWidth; seenH = innerHeight;
+    // the address bar hiding on a phone changes neither of these
+    if (pin.clientWidth === width && pin.clientHeight === height) return;
     size();
     if (!still()) smear();
     if (still()) draw(performance.now());
   });
-  new IntersectionObserver(([e]) => { alive = e.isIntersecting; if (!still() && !alive) { x = clamp(scrollY / innerHeight, 0, LENGTH); colour(); } }).observe(film);
+  new IntersectionObserver(([e]) => { alive = e.isIntersecting; if (!still() && !alive) { x = clamp(scrollY / height, 0, LENGTH); colour(); } }).observe(film);
   size();
   if (!still()) document.fonts.ready.then(smear);
   const begin = () => { if (!begun) { begun = true; start(); } };
