@@ -50,20 +50,20 @@ ${host ? `<link rel="canonical" href="${host}/${url}">\n<meta property="og:url" 
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="site.js?v=${v}">
-<script>document.documentElement.className="js"</script>
+<script>{const r=document.documentElement;r.className="js";try{if(localStorage.theme==="dark"){r.classList.add("night");document.querySelector("[name=theme-color]").content="#151516"}}catch{}}</script>
 <style>${css}</style>
 </head>`;
 const nav = (SITE, home) => `<header class="nav">
 <a class="who" href="${home ? "#top" : "./"}"><img src="me.webp" width="108" height="108" alt=""><b>${SITE.name}</b></a>
 <nav aria-label="Main"><a href="${home ? "" : "./"}#work">Work</a><a href="${home ? "" : "./"}#screens">Screens</a><a href="${home ? "" : "./"}#systems">Systems</a><a href="${home ? "" : "./"}#contact">Contact</a></nav>
-<a class="pill dark" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Vishal, I saw your UI and UX portfolio. ")}" target="_blank" rel="noopener">Start a project</a>
+<div class="tools"><button class="mode" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="moon" d="M16.500 11.800A7 7 0 0 1 8.200 3.500a7 7 0 1 0 8.300 8.300z"/><g><circle cx="10" cy="10" r="3.300"/><path d="M10 2.200v1.600M10 16.200v1.600M2.200 10h1.600M16.200 10h1.600M4.500 4.500l1.100 1.100M14.400 14.400l1.100 1.100M4.500 15.500l1.100-1.100M14.400 5.600l1.100-1.100"/></g></svg></button><a class="pill dark" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Vishal, I saw your UI and UX portfolio. ")}" target="_blank" rel="noopener">Start a project</a></div>
 </header>`;
 const footer = (SITE, PROJECTS) => `<footer class="foot"><div>
 <p class="h4">Every product here starts with a question.</p>
 <p>Bring me one people keep asking, and I’ll design the answer.</p>
 </div>
 <nav aria-label="Projects">${PROJECTS.map((p) => `<a href="${p.id}">${p.name}</a>`).join("")}</nav>
-<nav aria-label="Other portfolios"><a href="${SITE.graphic}">Graphic design</a><a href="${SITE.film}">Film and motion</a></nav>
+<nav aria-label="Other portfolios"><a href="${SITE.graphic}">Graphic design</a><a href="${SITE.brand}">Brand design</a><a href="${SITE.film}">Film and motion</a></nav>
 <nav aria-label="Contact"><a href="mailto:${SITE.email}">Email</a><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>${SITE.socials.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</nav>
 <small>All five projects are self-initiated concepts. The people, companies and figures in them are made up. Photos from Pexels.</small>
 </footer>`;
@@ -118,7 +118,7 @@ ${tag(0, 0, "Will it fit?", by.perch, "l")}${tag(0, 7, "38 km ahead", by.longsha
 
 <section class="ends wide" id="contact">
 <div class="end me"><img src="portrait.webp" width="1000" height="1250" alt="Vishal Kumar" loading="lazy"><div><h2>Have a question people keep asking?</h2><p>Let’s design the answer.</p><p class="go"><a class="pill" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Vishal, I saw your UI and UX portfolio. ")}" target="_blank" rel="noopener">WhatsApp</a><a class="pill clear" href="mailto:${SITE.email}">${SITE.email}</a></p></div></div>
-<div class="end more"><div class="posters" aria-hidden="true">${ctx.posters.map((n) => `<img src="c/${n}.webp" width="480" height="600" alt="" loading="lazy">`).join("")}</div><h2>I also make posters, brands and films</h2><p>The same person can design the product, its launch poster and the video that explains it.</p><p class="go"><a class="pill dark" href="${SITE.graphic}">Graphic design</a><a class="pill" href="${SITE.film}">Film and motion</a></p></div>
+<div class="end more"><div class="posters" aria-hidden="true">${ctx.posters.map((n) => `<img src="c/${n}.webp" width="480" height="600" alt="" loading="lazy">`).join("")}</div><h2>I also make posters, brands and films</h2><p>The same person can design the product, its launch poster and the video that explains it.</p><p class="go"><a class="pill dark" href="${SITE.graphic}">Graphic design</a><a class="pill" href="${SITE.brand}">Brand design</a><a class="pill" href="${SITE.film}">Film and motion</a></p></div>
 </section>
 </main>
 ${footer(SITE, PROJECTS)}

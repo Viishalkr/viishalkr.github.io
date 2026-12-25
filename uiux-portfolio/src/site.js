@@ -193,3 +193,13 @@ if (view) {
   frame.addEventListener("click", (e) => { if (e.target === frame) view.close(); });
   view.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(at + 1); if (e.key === "ArrowLeft") show(at - 1); });
 }
+
+// --- light and dark -------------------------------------------------------------------
+document.querySelector(".mode").addEventListener("click", () => {
+  const { classList } = document.documentElement;
+  classList.add("turning");
+  const night = classList.toggle("night");
+  document.querySelector("[name=theme-color]").content = night ? "#151516" : "#fafafa";
+  try { localStorage.theme = night ? "dark" : "light"; } catch {}
+  setTimeout(() => classList.remove("turning"), 500);
+});
