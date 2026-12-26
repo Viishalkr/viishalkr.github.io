@@ -149,6 +149,16 @@ await writeFile(path.join(out, "index.html"), tmpl.replace(/\{\{(\w+)\}\}/g, (_,
   if (!(k in fill)) throw new Error(`page.html uses unknown field ${k}`);
   return fill[k];
 }));
+// Missing pages, and the list of pages for search engines.
+await writeFile(path.join(out, "404.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found, Vishal Kumar</title><meta name="robots" content="noindex"><meta name="theme-color" content="#f4f4f1"><link rel="icon" href="/icon.png">
+<script>try{if(localStorage.theme==="dark")document.documentElement.className="alt"}catch{}</script>
+<style>@font-face{font-family:Head;src:url(/fonts/serif.woff2) format("woff2");font-weight:200 700;font-display:swap}@font-face{font-family:Text;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#f4f4f1;--ink:#14151a}.alt{--bg:#101116;--ink:#f4f4f1}html{background:var(--bg);color:var(--ink)}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;box-sizing:border-box;font:400 17px/1.55 Text,system-ui,sans-serif}h1{font:400 clamp(40px,6vw,96px)/1.05 Head,Georgia,serif;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}p{margin:0 0 30px;max-width:30em;opacity:.75;text-wrap:balance}a{color:var(--bg);background:var(--ink);text-decoration:none;font-weight:600;padding:14px 24px;border-radius:12px}a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}</style></head>
+<body><h1>This page isn’t here.</h1><p>The link may be old or mistyped. All the work is on the home page.</p><a href="/">See the work</a></body></html>`);
+if (host) {
+  await writeFile(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${host}/sitemap.xml\n`);
+  await writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[""].map((u) => `<url><loc>${host}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+}
 console.log(`Built ${PIECES.length} designs in ${SECTIONS.length} sections`);
 
 if (process.argv.includes("--serve")) {

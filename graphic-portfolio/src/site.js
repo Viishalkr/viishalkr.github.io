@@ -187,7 +187,7 @@ tabs.forEach((a) => a.addEventListener("click", () => pick(a.dataset.pick)));
 // --- messages: written here, sent from the visitor's own WhatsApp or email ---
 const { email, phone: number } = document.body.dataset;
 const send = (text, via) => {
-  if (via === "email") location.href = `mailto:${email}?subject=${encodeURIComponent("Design project")}&body=${encodeURIComponent(text)}`;
+  if (via === "email") location.href = `mailto:${email}?subject=${encodeURIComponent("Design project")}&body=${encodeURIComponent(text.replace(/\r?\n/g, "\r\n"))}`;
   else open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 };
 $("brief").addEventListener("submit", (e) => {
