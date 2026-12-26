@@ -88,7 +88,7 @@ await sharp({ create: { width: COLS * TILE, height: Math.ceil(all.length / COLS)
 // --- photos, fonts ---------------------------------------------------------------
 await sharp(path.join(root, "src/me.png")).extract({ left: 6, top: 36, width: 150, height: 150 }).resize(108).webp({ quality: 90 }).toFile(path.join(out, "me.webp"));
 await sharp(path.join(root, "src/me.png")).extract({ left: 6, top: 36, width: 150, height: 150 }).resize(128).png({ palette: true }).toFile(path.join(out, "icon.png"));
-await sharp(path.join(root, "src/profile.jpg")).resize(1000).webp({ quality: 82 }).toFile(path.join(out, "portrait.webp"));
+await sharp(path.join(root, "src/profile.jpg")).resize(1200).webp({ quality: 82 }).toFile(path.join(out, "portrait.webp"));
 const fontFile = (pkg, file) => path.join(root, "node_modules/@fontsource-variable", pkg, "files", file);
 await copyFile(fontFile("instrument-sans", "instrument-sans-latin-wght-normal.woff2"), path.join(out, "fonts/sans.woff2"));
 await Promise.all(["inter", "geist", "urbanist", "figtree"].map(async (f) => {

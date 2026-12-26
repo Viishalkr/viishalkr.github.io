@@ -117,7 +117,7 @@ ${tag(0, 0, "Will it fit?", by.perch, "l")}${tag(0, 7, "38 km ahead", by.longsha
 <div class="balls" aria-hidden="true">${Object.keys(ICONS).map((n) => `<span>${icon(n)}</span>`).join("")}</div></section>
 
 <section class="ends wide" id="contact">
-<div class="end me"><img src="portrait.webp" width="1000" height="1250" alt="Vishal Kumar" loading="lazy"><div><h2>Have a question people keep asking?</h2><p>Let’s design the answer.</p><p class="go"><a class="pill" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Vishal, I saw your UI and UX portfolio. ")}" target="_blank" rel="noopener">WhatsApp</a><a class="pill clear" href="mailto:${SITE.email}">${SITE.email}</a></p></div></div>
+<div class="end me"><img src="portrait.webp" width="1200" height="1500" alt="Vishal Kumar" loading="lazy"><div><h2>Have a question people keep asking?</h2><p>Let’s design the answer.</p><p class="go"><a class="pill" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Vishal, I saw your UI and UX portfolio. ")}" target="_blank" rel="noopener">WhatsApp</a><a class="pill clear" href="mailto:${SITE.email}">${SITE.email}</a></p></div></div>
 <div class="end more"><div class="posters" aria-hidden="true">${ctx.posters.map((n) => `<img src="c/${n}.webp" width="480" height="600" alt="" loading="lazy">`).join("")}</div><h2>I also make posters, brands and films</h2><p>The same person can design the product, its launch poster and the video that explains it.</p><p class="go"><a class="pill dark" href="${SITE.graphic}">Graphic design</a><a class="pill" href="${SITE.brand}">Brand design</a><a class="pill" href="${SITE.film}">Film and motion</a></p></div>
 </section>
 </main>
