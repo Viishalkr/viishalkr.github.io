@@ -6,6 +6,7 @@ export const SITE = {
   whatsapp: "916203899720",
   film: "https://vishalkr.vercel.app",
   brand: "https://vishalkrbrand.vercel.app",
+  merch: "https://vishalkrmerch.vercel.app",
   graphic: "https://vishalkr-design.vercel.app",
   socials: [
     ["Instagram", "https://www.instagram.com/viishal.kr"],
