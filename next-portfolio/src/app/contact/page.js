@@ -7,8 +7,8 @@ import { resolveSettings } from "../../lib/site";
 
 export const revalidate = 60;
 export const metadata = {
-  title: "Contact — Vishal Kumar",
-  description: "Tell Vishal about your project: brand, design, editing or motion.",
+  title: "Contact Vishal Kumar",
+  description: "Tell Vishal about your project: brand, posters, app or website, merch, editing or motion.",
 };
 
 export default async function ContactPage() {

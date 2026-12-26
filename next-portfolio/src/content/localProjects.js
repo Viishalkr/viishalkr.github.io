@@ -348,7 +348,26 @@ export const HIDDEN_SANITY_SLUGS = [
 // Fields written here replace the same fields of a Sanity project, for
 // copy and stills that are easier to keep in code. Gallery files live in
 // public/work/<slug>/.
+const photo = (tagline) => ({ tagline, objective: null, engineering: null, software: [] });
 const SANITY_OVERRIDES = {
+  "crossing-paths": photo("A crowded street, seen from inside the crowd"),
+  afterglow: photo("The sun going down over open country"),
+  solitude: photo("One bird on the tallest bamboo"),
+  unsaid: photo("A paperback left in the grass, saying it out loud"),
+  transit: photo("A child on a shoulder, under the lights"),
+  "festival-street-portrait": photo("A masked performer in full costume, out on the street"),
+  "bitotsav-25": {
+    tagline: "A teaser for our college’s annual festival",
+    objective: "Get students looking forward to the festival with one short film, made to be watched on Instagram.",
+    engineering: "Short shots, cut quickly to the music. The sound design carries each one into the next, so the pace keeps building.",
+    software: ["Premiere Pro"],
+  },
+  "warevolt-logo-animation": {
+    tagline: "An animated logo for a tech brand",
+    objective: "Give Warevolt’s logo an entrance that feels quick and modern.",
+    engineering: "Built in After Effects with shape layers and motion paths. Most of the work went into timing and easing, so the mark arrives with some weight.",
+    software: ["After Effects"],
+  },
   kashish: {
     title: "KASHISH — Viral Instagram Reel",
     tagline: "A 16-second reel that passed 3.6M views",

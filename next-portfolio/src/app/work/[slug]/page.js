@@ -22,11 +22,12 @@ export async function generateMetadata({ params }) {
 
   const description = project.tagline || `${project.category} project by Vishal Kumar.`;
   return {
-    title: `${project.title} — Vishal Kumar`,
+    title: `${project.title.replace(" — ", ", ")} by Vishal Kumar`,
     description,
     openGraph: {
-      title: project.title,
+      title: project.title.replace(" — ", ", "),
       description,
+      url: "./",
       images: project.src ? [{ url: project.src }] : undefined,
     },
   };
@@ -71,6 +72,8 @@ export default async function CaseStudy({ params }) {
   const next = hasNeighbours ? allProjects[(index + 1) % allProjects.length] : null;
 
   const [name, sub] = project.title.split(" — ");
+  // Two projects for one client need the second half to tell them apart.
+  const label = (p) => { const [a, b] = p.title.split(" — "); return b && allProjects.filter((q) => q.title.startsWith(a)).length > 1 ? `${a}, ${b}` : a; };
 
   return (
     <>
@@ -93,7 +96,7 @@ export default async function CaseStudy({ params }) {
         <div className="mt-10 md:mt-16 grid grid-cols-2 md:grid-cols-12 gap-6 border-t border-fg/10 pt-5 text-sm">
           <div className="col-span-2 md:col-span-4">
             <p className="text-mute mb-1">About</p>
-            <p className="text-base md:text-lg leading-snug max-w-[40ch]">{sub ? `${sub}. ` : ""}{project.tagline}</p>
+            <p className="text-base md:text-lg leading-snug max-w-[40ch]">{sub ? `${sub}. ` : ""}{project.tagline}{/[.!?”]$/.test(project.tagline ?? "") ? "" : "."}</p>
             {project.link && (
               <a href={project.link} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full bg-fg text-bg font-medium px-5 py-3 hover:scale-[1.03] transition-colors">
                 {project.linkText || "View project"} ↗
@@ -202,8 +205,8 @@ export default async function CaseStudy({ params }) {
       {hasNeighbours && (
         <nav aria-label="More projects" className="mt-24 md:mt-40 px-5 md:px-10">
           <div className="flex justify-between border-t border-fg/10 pt-5 text-sm">
-            <Link href={`/work/${prev.slug}`} className="text-mute hover:text-fg transition-colors">← {prev.title.split(" — ")[0]}</Link>
-            <span className="text-mute">Next project</span>
+            <Link href={`/work/${prev.slug}`} className="-my-3 py-3 text-mute hover:text-fg transition-colors">← {label(prev)}</Link>
+            <span className="text-mute">Next{label(next).includes(", ") ? `: ${label(next).split(", ")[1]}` : " project"}</span>
           </div>
           <Link href={`/work/${next.slug}`} className="group block py-10 md:py-16">
             <span className="block text-[13vw] md:text-[9vw] font-light tracking-[-0.055em] leading-[0.86] -ml-[0.04em] transition-colors duration-500 group-hover:text-mute">
@@ -216,7 +219,7 @@ export default async function CaseStudy({ params }) {
       <div className="px-5 md:px-10 pb-6">
         <div className="border-t border-fg/10 pt-5 flex flex-col md:flex-row justify-between gap-4 text-sm">
           <p className="text-mute">Have a project in mind?</p>
-          <Link href="/contact" className="hover:text-mute transition-colors">Start a conversation →</Link>
+          <Link href="/contact" className="-my-3 py-3 hover:text-mute transition-colors">Start a conversation →</Link>
         </div>
       </div>
     </article>

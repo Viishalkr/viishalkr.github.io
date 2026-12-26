@@ -2,14 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const DEFAULT_PROJECT_TYPES = [
-  "Brand identity & design",
-  "Social media content",
-  "Motion graphics / reels",
-  "Video editing",
-  "Photography",
-  "Something else",
-];
+const DEFAULT_PROJECT_TYPES = ["Brand & logo", "Posters & social", "App or website design", "T-shirts & merch", "Video editing", "Motion graphics", "Photography", "Something else"];
 
 const BUDGETS = ["Not sure yet", "Under $500", "$500–1,500", "$1,500–5,000", "$5,000+"];
 
@@ -74,8 +67,8 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
 
   const sendEmail = () => {
     if (!validate()) return;
-    const subject = `Project enquiry: ${form.projectType} — ${form.name.trim()}`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeMessage())}`;
+    const subject = `Project enquiry: ${form.projectType}, ${form.name.trim()}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeMessage().replace(/\n/g, "\r\n"))}`;
   };
 
   return (
@@ -85,22 +78,22 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
         <p className="text-mute">Usually replies within a day</p>
       </div>
 
-      <h2 className="text-[15vw] md:text-[11.5vw] font-light tracking-[-0.055em] leading-[0.85] -ml-[0.04em]">
+      <h1 className="text-[15vw] md:text-[11.5vw] font-light tracking-[-0.055em] leading-[0.85] -ml-[0.04em]">
         Let&apos;s make<br />something.
-      </h2>
+      </h1>
 
       <div className="mt-16 md:mt-28 grid grid-cols-1 md:grid-cols-12 gap-14 md:gap-6">
         <div className="md:col-span-4 space-y-8 text-sm">
           <div>
             <p className="text-mute mb-2">Email</p>
-            <a href={`mailto:${email}`} className="text-xl md:text-2xl font-light tracking-[-0.02em] break-all hover:text-mute transition-colors">
+            <a href={`mailto:${email}`} className="text-xl md:text-2xl inline-block py-1.5 font-light tracking-[-0.02em] break-all hover:text-mute transition-colors">
               {email}
             </a>
           </div>
           <div>
             <p className="text-mute mb-2">WhatsApp</p>
-            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer" className="text-xl md:text-2xl font-light tracking-[-0.02em] hover:text-mute transition-colors">
-              +{whatsappNumber}
+            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer" className="text-xl md:text-2xl inline-block py-1.5 font-light tracking-[-0.02em] hover:text-mute transition-colors">
+              +{whatsappNumber.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}
             </a>
           </div>
           {calendlyUrl && (

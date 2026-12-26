@@ -8,7 +8,7 @@ import { posterUrl } from "../../lib/media";
 import { prefersReducedMotion } from "../../lib/motion";
 
 // How many pixels the rows travel for each pixel scrolled.
-const PACE = 1.7;
+const PACE = 1.9;
 
 // Every piece, never cropped. On a wide screen the list stays put while two
 // rows of cards travel past as you scroll; on a phone they are a plain grid.

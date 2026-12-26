@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 
 const STEPS = [
-  { key: "type", ask: "What can I help you with?", options: ["Brand & logo", "Posters & social", "Video editing", "Motion graphics", "T-shirts & merch", "Something else"] },
+  { key: "type", ask: "What can I help you with?", options: ["Brand & logo", "Posters & social", "App or website design", "T-shirts & merch", "Video editing", "Motion graphics", "Photography", "Something else"] },
   { key: "budget", ask: "Do you have a budget in mind?", options: ["Not sure yet", "Under $500", "$500–1,500", "$1,500–5,000", "$5,000+"] },
   { key: "when", ask: "When do you need it?", options: ["As soon as possible", "In 2 to 4 weeks", "In 1 to 3 months", "I’m flexible"] },
 ];
@@ -22,7 +22,7 @@ export default function Brief({ email, whatsappNumber }) {
   const send = (how) => {
     if (!form.name.trim()) return setError("Please add your name so I know who’s writing.");
     setError("");
-    if (how === "email") window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Project: ${form.type}`)}&body=${encodeURIComponent(compose())}`;
+    if (how === "email") window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Project: ${form.type}`)}&body=${encodeURIComponent(compose().replace(/\n/g, "\r\n"))}`;
     else window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(compose())}`, "_blank", "noopener,noreferrer");
   };
 
@@ -66,7 +66,7 @@ export default function Brief({ email, whatsappNumber }) {
             )}
           </div>
           <div className="mt-8 flex items-center justify-center gap-4 text-sm text-mute">
-            <button type="button" onClick={() => setAt(at - 1)} disabled={at === 0} className="px-2 py-1 hover:text-fg disabled:invisible">← back</button>
+            <button type="button" onClick={() => setAt(at - 1)} disabled={at === 0} className="-my-2 px-3 py-3 hover:text-fg disabled:invisible">← back</button>
             <span>{at + 1} of 4</span>
             <span aria-hidden className="flex gap-1.5">{[0, 1, 2, 3].map((i) => <i key={i} className={`h-[3px] w-5 rounded-full ${i <= at ? "bg-fg" : "bg-line"}`} />)}</span>
           </div>

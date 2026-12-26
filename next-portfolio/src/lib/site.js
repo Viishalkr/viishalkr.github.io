@@ -11,9 +11,9 @@ export const UIUX_URL = "https://vishalkruiux.vercel.app";
 export const MERCH_URL = "https://vishalkrmerch.vercel.app";
 
 export const SITE_NAME = "Vishal Kumar";
-export const SITE_TITLE = "Vishal Kumar — Designer & Video Editor";
+export const SITE_TITLE = "Vishal Kumar, designer and video editor";
 export const SITE_DESCRIPTION =
-  "Brand design and video editing from one person: launch carousels, merch and motion for agencies, YouTube explainers, and a reel that passed 3.6M views. Open for global commissions.";
+  "Brands, posters, apps, merch and films from one person. Launch carousels for agencies, YouTube explainers, and a reel that passed 3.6M views. Open for work worldwide.";
 
 // Fallbacks used until the matching fields are filled in Site Settings.
 export const DEFAULTS = {

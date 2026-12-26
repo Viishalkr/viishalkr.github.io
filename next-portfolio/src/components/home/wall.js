@@ -125,7 +125,28 @@ export function startWall({ canvas, cards, url, phone, calm, onMove }) {
     }
   };
   // Pictures arrive as their card comes near, the closest first.
-  let busy = 0;
+  // One goes to the graphics card per frame, and those far out of view are let
+  // go, so the wall stays light however many cards it has.
+  const KEEP = phone ? 20 : 36, ready = [];
+  let busy = 0, count = 0;
+  const place = () => {
+    const next = ready.shift();
+    if (next) {
+      const { it, b } = next;
+      it.map = texture(b, true);
+      it.back = cover(b.width, b.height);
+      it.crop = it.whole ? contain(b.width, b.height) : it.back;
+      b.close();
+      count++;
+    }
+    if (count <= KEEP) return;
+    for (const it of items) {
+      if (!it.map || it.near < Infinity || it.video) continue;
+      gl.deleteTexture(it.map);
+      it.map = null; it.asked = false; it.shown = 0;
+      if (--count <= KEEP) return;
+    }
+  };
   const load = () => {
     while (busy < 4 && !dead) {
       let it = null;
@@ -137,11 +158,8 @@ export function startWall({ canvas, cards, url, phone, calm, onMove }) {
         .then((r) => (r.ok ? r.blob() : Promise.reject()))
         .then((b) => createImageBitmap(b))
         .then((b) => {
-          if (dead) return;
-          it.map = texture(b, true);
-          it.back = cover(b.width, b.height);
-          it.crop = it.whole ? contain(b.width, b.height) : it.back;
-          b.close();
+          if (dead) return b.close();
+          ready.push({ it, b });
           wake();
         })
         .catch(() => {})   // the card stays empty
@@ -227,6 +245,7 @@ export function startWall({ canvas, cards, url, phone, calm, onMove }) {
       if (x > W + 60 || x + w < -60 || y > H + 60 || y + h + LABEL < -60) return;
       seen.push({ it, x, y, key, far });
     });
+    place();
     load();
     films(seen);
     gl.useProgram(pic.p);
@@ -280,9 +299,9 @@ export function startWall({ canvas, cards, url, phone, calm, onMove }) {
     draw();
     onMove(pos);
     const moving = calm && Math.abs(aim.x - pos.x) + Math.abs(aim.y - scroll - pos.y) > 0.5;
-    if ((running || moving) && !dead) raf = requestAnimationFrame(frame);
+    if ((running || moving || ready.length) && !dead) raf = requestAnimationFrame(frame);
   };
-  function wake() { if (!raf && !dead && (running || calm)) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf && !dead && (running || calm || ready.length)) raf = requestAnimationFrame(frame); }
 
   const hit = (e) => {
     const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;

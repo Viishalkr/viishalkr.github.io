@@ -10,8 +10,8 @@ import { resolveSettings } from "../../lib/site";
 
 export const revalidate = 60;
 export const metadata = {
-  title: "About — Vishal Kumar",
-  description: "Vishal Kumar is a designer and video editor from India who builds the brand and cuts the film.",
+  title: "About Vishal Kumar",
+  description: "Vishal Kumar is a designer and video editor from India who builds the brand and cuts the film. He also designs apps, websites and merch.",
 };
 
 async function safeFetch(query, fallback) {

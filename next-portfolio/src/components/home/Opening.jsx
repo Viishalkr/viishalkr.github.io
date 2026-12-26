@@ -158,7 +158,7 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
             </div>
             <div ref={ring} aria-hidden className="dragger"><span>Drag</span></div>
           </div>
-          <nav ref={dock} aria-label="My portfolios" className="dock absolute left-1/2 z-10 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-0.5 rounded-full border border-line bg-bg/80 p-1.5 text-[13px] backdrop-blur-xl md:gap-1 md:text-[15px]">
+          <nav ref={dock} aria-label="My portfolios" className="dock absolute left-1/2 z-10 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-0.5 rounded-full border border-line bg-bg/90 p-1.5 text-[13px] md:gap-1 md:text-[15px]">
             <a href="#work" className="whitespace-nowrap rounded-full bg-line px-2.5 py-2.5 min-[380px]:px-3 md:px-5">All work</a>
             {portfolios.map(([name, href]) => (
               <a key={href} href={href} className="whitespace-nowrap rounded-full px-1.5 py-2.5 transition-colors hover:bg-line min-[380px]:px-2 md:px-3 lg:px-5">{name.replace(" design", "")}<span className="max-md:hidden"> {name.endsWith("design") && "design"} <span className="text-mute">↗</span></span></a>

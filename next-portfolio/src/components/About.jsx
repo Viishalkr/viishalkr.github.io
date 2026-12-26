@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import { PORTFOLIOS } from "../lib/site";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -11,11 +12,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CAPABILITIES = [
   ["Video", ["Editing", "Motion graphics", "YouTube explainers", "Short films", "AI video"]],
-  ["Design", ["Brand identity", "Social launches", "Posters", "Print & merch"]],
-  ["Tools", ["Premiere Pro", "After Effects", "Photoshop", "AI image & video tools"]],
+  ["Design", ["Brand identity", "Social launches", "Posters", "Apps & websites", "T-shirts & merch"]],
+  ["Tools", ["Premiere Pro", "After Effects", "Photoshop", "Illustrator", "Figma", "AI image & video tools"]],
 ];
 
-const CLIENTS = ["Doerte", "Shopfloor", "kashreyy", "NuVista AI", "Verasana", "Pantheon", "Matrix"];
+const CLIENTS = ["Doerte", "Shopfloor", "kashreyy", "NuVista AI", "Verasana", "Pantheon", "Matrix Trade Institute", "Ehsaas Dramatics Society"];
 
 export default function About() {
   const ref = useRef(null);
@@ -40,8 +41,8 @@ export default function About() {
   return (
     <section ref={ref} id="about" className="px-5 md:px-10 pt-32 pb-24 md:pt-44 md:pb-40">
       <div className="flex items-end justify-between border-t border-line pt-5 mb-12 md:mb-20 text-[13px] md:text-sm">
-        <p className="font-medium">About</p>
-        <a href="/vishal-kumar-cv.pdf" target="_blank" rel="noreferrer" className="text-mute hover:text-fg transition-colors">Download CV ↗</a>
+        <h1 className="font-medium">About</h1>
+        <a href="/vishal-kumar-cv.pdf" target="_blank" rel="noreferrer" className="-my-3 py-3 text-mute hover:text-fg transition-colors">Download CV ↗</a>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-6">
@@ -61,7 +62,7 @@ export default function About() {
                 I started behind a camera, running my college photography club, making short films and leading publicity for Bitotsav ’26. That campaign reached 5.3M+ on Instagram, and about 10,000 people came on the final day.
               </p>
               <p>
-                Now I make launch carousels and merch for agencies, explainers for YouTube channels, and reels that travel. I take commissions worldwide.
+                Now I make launch carousels and merch for agencies, explainers for YouTube channels, and reels that travel. I also design apps, brands and merch as my own concept projects, and each has its own portfolio. I take commissions worldwide.
               </p>
             </div>
           </div>
@@ -80,6 +81,10 @@ export default function About() {
           <div className="about-reveal border-t border-line pt-5 text-sm">
             <p className="text-mute mb-3">Worked with</p>
             <p className="leading-relaxed">{CLIENTS.join(", ")}</p>
+            <p className="mb-1 mt-8 text-mute">My other portfolios</p>
+            <p className="flex flex-wrap gap-x-6">
+              {PORTFOLIOS.map(([name, href]) => <a key={href} href={href} className="py-2 transition-colors hover:text-mute">{name} ↗</a>)}
+            </p>
           </div>
         </div>
       </div>
