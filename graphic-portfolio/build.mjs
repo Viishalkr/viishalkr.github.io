@@ -139,6 +139,7 @@ const fill = {
   film: SITE.film,
   brand: SITE.brand,
   uiux: SITE.uiux,
+  merch: SITE.merch,
   socials: SITE.socials.map(([l, u]) => `<a href="${u}" target="_blank" rel="noreferrer">${l}</a>`).join("\n"),
   ribbon: JSON.stringify(RIBBON),
   css: css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s*/g, "\n"),

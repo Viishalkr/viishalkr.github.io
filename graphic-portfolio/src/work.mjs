@@ -14,6 +14,7 @@ export const SITE = {
   film: "https://vishalkr.vercel.app",
   brand: "https://vishalkrbrand.vercel.app",
   uiux: "https://vishalkruiux.vercel.app",
+  merch: "https://vishalkrmerch.vercel.app",
   socials: [
     ["Instagram", "https://www.instagram.com/viishal.kr"],
     ["Behance", "https://www.behance.net/vishalkumar240"],
