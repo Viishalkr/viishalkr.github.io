@@ -21,7 +21,7 @@ const POSTERS = "event-poster-design";
 export const CARDS = [
   card("ehsaas-tee-design", "tee", "Ehsaas tee", "T-shirt", "tee"),
   concept(BRAND, "awhile", "Awhile", "Concept tea brand", "awhile-shop-sign"),
-  card("my-seven-evil-exes", "film", "My Seven Evil Exes", "Short films", "s130"),
+  card("my-seven-evil-exes", "film", "My Seven Evil Exes", "Short films", "headphones"),
   concept(UIUX, "lull", "Lull", "Concept finance app", "lull-welcome"),
   card(POSTERS, "poster", "Dramanite Auditions", "Poster", "cover"),
   card("doerte-space-explainers", "film", "Doerte", "YouTube explainers", "g3"),
@@ -109,7 +109,7 @@ export const CREDITS = [
 
 // The turning fan behind "Four portfolios".
 export const FAN = [
-  "event-poster-design/cover", "pantheon-26-branding/logo-purple", "ehsaas-tee-design/tee", "concepts/lull-welcome", "my-seven-evil-exes/s130", "event-poster-design/fables",
+  "event-poster-design/cover", "pantheon-26-branding/logo-purple", "ehsaas-tee-design/tee", "concepts/lull-welcome", "my-seven-evil-exes/headphones", "event-poster-design/fables",
   "doerte-space-explainers/g3", "concepts/samesy-stacked-mugs", "shopfloor-agency-brand/slide-2", "concepts/bedside-hello", "event-poster-design/dramanite-teaser", "concepts/mag-6-poster",
 ].map(w);
 

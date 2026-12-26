@@ -70,7 +70,7 @@ const LOCAL_PROJECTS = [
       ["ep1.jpg", 640, 480, "Still from Episode 1, Koi Iktara", "EP 1 — Koi Iktara"],
       ["s30.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
       ["s100.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
-      ["s130.jpg", 1440, 1080, "Still from Episode 2, Chand", "EP 2 — Chand"],
+      ["headphones.jpg", 1296, 972, "Still from Episode 2, Chand", "EP 2 — Chand"],
     ],
   },
   {
