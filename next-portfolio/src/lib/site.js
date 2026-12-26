@@ -4,7 +4,8 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://vishalkr.vercel.app"
 ).replace(/\/$/, "");
 
-// The separate brand and UI/UX portfolios, linked from the footers.
+// The separate portfolios, linked from the opening, the menu and the footers.
+export const DESIGN_URL = "https://vishalkr-design.vercel.app";
 export const BRAND_URL = "https://vishalkrbrand.vercel.app";
 export const UIUX_URL = "https://vishalkruiux.vercel.app";
 
@@ -35,3 +36,9 @@ export function resolveSettings(settings) {
     clients: s.clients ?? [],
   };
 }
+
+export const PORTFOLIOS = [
+  ["Graphic design", DESIGN_URL, "Posters, T-shirts and social"],
+  ["Brand design", BRAND_URL, "Logos and identities"],
+  ["UI/UX design", UIUX_URL, "Apps and websites"],
+];

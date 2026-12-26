@@ -1,10 +1,9 @@
 import "./globals.css";
-import { DM_Sans, DM_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import SmoothScroll from "../components/SmoothScroll";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "../lib/site";
 
-const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm" });
-const dmMono = DM_Mono({ subsets: ["latin"], weight: "400", variable: "--font-dm-mono" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,17 +22,18 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#080706",
 };
 
-// Runs before anything is drawn, so a dark page never flashes white.
-const DARK = `try{if(localStorage.theme==="dark"&&!location.pathname.startsWith("/studio")){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#121216")}}catch{}`;
+// The page is dark unless the visitor chose light. Runs before anything is
+// drawn, so a light page never flashes black. The Studio keeps its own look.
+const LIGHT = `try{if(localStorage.theme==="light"||location.pathname.startsWith("/studio")){document.documentElement.classList.remove("dark");document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#fbfaf8")}}catch{}`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${dm.variable} ${dmMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${geist.variable}`} suppressHydrationWarning>
       <body className="bg-bg text-fg font-sans">
-        <script dangerouslySetInnerHTML={{ __html: DARK }} />
+        <script dangerouslySetInnerHTML={{ __html: LIGHT }} />
         <SmoothScroll />
         {children}
       </body>

@@ -34,7 +34,7 @@ export async function generateMetadata({ params }) {
 
 function Section({ kicker, children }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 border-t border-fg/10 pt-5">
+    <div className="rise grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 border-t border-fg/10 pt-5">
       <h2 className="md:col-span-3 text-sm text-mute">{kicker}</h2>
       <p className="md:col-span-7 md:col-start-5 text-lg md:text-2xl leading-[1.35] tracking-[-0.015em] whitespace-pre-line max-w-[60ch]">{children}</p>
     </div>
@@ -75,7 +75,7 @@ export default async function CaseStudy({ params }) {
   return (
     <>
     <SiteHeader />
-    <article className="panel-in relative mx-2 mb-2 mt-[4.75rem] min-h-screen overflow-hidden rounded-[2rem] bg-bg-raised pt-6 md:mx-4 md:mb-4 md:mt-[5.75rem] md:pt-8">
+    <article className="panel-in relative mx-2 mb-2 mt-[4.75rem] min-h-screen overflow-clip rounded-2xl bg-bg-raised pt-6 md:mx-4 md:mb-4 md:mt-[5.75rem] md:pt-8">
       <Link
         href={project.category === "PHOTOGRAPHY" ? "/about#extra-skills" : `/#w-${slug}`}
         aria-label="Close project"
@@ -86,7 +86,7 @@ export default async function CaseStudy({ params }) {
       <div className="px-5 md:px-10">
         <p className="text-sm text-mute">{project.category === "VIDEO" ? "film & motion" : project.category === "PHOTOGRAPHY" ? "photography" : "brand & design"}</p>
 
-        <h1 className="mt-6 md:mt-10 text-[13vw] md:text-[8.5vw] font-medium tracking-[-0.055em] leading-[0.86] -ml-[0.04em] break-words">
+        <h1 className="mt-6 md:mt-10 text-[13vw] md:text-[8.5vw] font-light tracking-[-0.055em] leading-[0.86] -ml-[0.04em] break-words">
           {name}
         </h1>
 
@@ -117,13 +117,13 @@ export default async function CaseStudy({ params }) {
 
       {/* Main media */}
       <div className="mt-12 md:mt-20 px-5 md:px-10 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
-        <div className="flex items-center justify-center overflow-hidden rounded-3xl bg-bg">
+        <div className={`flex items-center justify-center overflow-hidden rounded-3xl ${project.category === "VIDEO" && project.videoUrl ? "" : "bg-bg"}`}>
           {project.category === "VIDEO" && project.videoUrl ? (
-            <CaseVideo
-              src={project.videoUrl}
-              poster={posterUrl(project.src, 1200)}
-              className="w-full h-auto max-h-[90svh] object-contain bg-bg"
-            />
+              <CaseVideo
+                src={project.videoUrl}
+                poster={posterUrl(project.src, 1200)}
+                className="block h-auto max-h-[80svh] w-auto max-w-[min(68rem,100%)] bg-black"
+              />
           ) : project.src ? (
             <SanityImage
               src={project.src}
@@ -151,7 +151,7 @@ export default async function CaseStudy({ params }) {
               <div key={s._key}>
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="block text-5xl md:text-7xl font-medium tracking-[-0.05em] leading-none">{s.value}</span>
+                  <span className="block text-5xl md:text-7xl font-light tracking-[-0.05em] leading-none">{s.value}</span>
                   <span className="block mt-3 text-sm text-mute">{s.label}</span>
                 </dd>
               </div>
@@ -180,7 +180,7 @@ export default async function CaseStudy({ params }) {
         <section aria-label="Project gallery" className="px-5 md:px-10 mt-20 md:mt-32">
           <div className="columns-1 md:columns-2 gap-4 md:gap-6">
             {gallery.map((img) => (
-              <figure key={img._key} className="break-inside-avoid mb-4 md:mb-6">
+              <figure key={img._key} className="rise break-inside-avoid mb-4 md:mb-6">
                 <SanityImage
                   src={img.src}
                   alt={img.alt || img.caption || `${project.title}, gallery image`}
@@ -206,7 +206,7 @@ export default async function CaseStudy({ params }) {
             <span className="text-mute">Next project</span>
           </div>
           <Link href={`/work/${next.slug}`} className="group block py-10 md:py-16">
-            <span className="block text-[13vw] md:text-[9vw] font-medium tracking-[-0.055em] leading-[0.86] -ml-[0.04em] transition-colors duration-500 group-hover:text-mute">
+            <span className="block text-[13vw] md:text-[9vw] font-light tracking-[-0.055em] leading-[0.86] -ml-[0.04em] transition-colors duration-500 group-hover:text-mute">
               {next.title.split(" — ")[0]} →
             </span>
           </Link>

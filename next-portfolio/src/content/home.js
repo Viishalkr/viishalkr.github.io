@@ -1,76 +1,124 @@
 // What the home page shows and in which order. The projects themselves live in
 // localProjects.js and Sanity; this file only says how each one is presented.
 
+import { BRAND_URL, UIUX_URL } from "../lib/site";
+
 const w = (path) => `/work/${path}.jpg`;
 
-// The big tiles, two per row. A tile shows the project's cover (or its preview
-// clip). `set` shows several upright pieces side by side on a colour instead,
-// so nothing gets cropped. `at` moves the crop of a cover.
-export const TILES = [
-  { slug: "ehsaas-tee-design", at: "50% 60%", tags: ["T-shirt"] },
-  { slug: "doerte-space-explainers", tags: ["YouTube", "Editing"] },
-  {
-    slug: "shopfloor-agency-brand",
-    tags: ["Brand", "Launch"],
-    ground: "#0b2a55",
-    set: ["shopfloor-agency-brand/slide-1", "shopfloor-agency-brand/slide-2", "shopfloor-agency-brand/slide-4"].map(w),
-  },
-  { slug: "pantheon-26-branding", tags: ["Identity", "Teaser"] },
-  {
-    slug: "my-seven-evil-exes",
-    tags: ["Short films", "Poster"],
-    ground: "#2a0508",
-    set: ["my-seven-evil-exes/s100", "my-seven-evil-exes/p1", "my-seven-evil-exes/s130"].map(w),
-  },
-  {
-    slug: "kashreyy-brand-launch",
-    tags: ["Brand", "Launch"],
-    ground: "#0c4a2a",
-    set: ["kashreyy-brand-launch/slide-1", "kashreyy-brand-launch/slide-3", "kashreyy-brand-launch/slide-4"].map(w),
-  },
-  "posters",
-  { slug: "verasana-training-videos", tags: ["Training films"] },
-  { slug: "nuvista-new-year-film", tags: ["Brand film"] },
-  { slug: "nuvista-aws-rising-star", tags: ["Motion"] },
-  { slug: "matrix-trade-explainers", tags: ["Titles"] },
-  { slug: "bitotsav-25", tags: ["Event film"] },
-  { slug: "warevolt-logo-animation", tags: ["Logo animation"] },
+// Every card, in order. The opening wall and the "All the work" row both use
+// this list. `kind` is the filter it sits under. A film plays its preview clip.
+// Leave `file` out to use the project's own cover. On the opening wall a design
+// is shown whole; a film fills its card unless it is in WHOLE (it has words).
+const card = (slug, kind, name, what, file) => ({ slug, kind, name, what, src: file ? w(`${slug}/${file}`) : null });
+
+// My own concept projects. They live on the brand and UI/UX sites, so the card
+// opens the project there. Always say "concept": none of these are clients.
+const BRAND = ["brand", BRAND_URL], UIUX = ["ui", UIUX_URL];
+const concept = ([kind, site], project, name, what, file, wide = false) => ({ slug: project, kind, name, what, src: w(`concepts/${file}`), href: `${site}/${project}`, wide });
+// Short films and reels from my Instagram. The card opens the reel there.
+const reel = (id, file, name, what, wide = true) => ({ slug: file, kind: "film", name, what, src: w(`reels/${file}`), clip: `/work/reels/${file}.mp4`, href: `https://www.instagram.com/reel/${id}/`, away: true, wide });
+const POSTERS = "event-poster-design";
+export const CARDS = [
+  card("ehsaas-tee-design", "tee", "Ehsaas tee", "T-shirt", "tee"),
+  concept(BRAND, "awhile", "Awhile", "Concept tea brand", "awhile-shop-sign"),
+  card("my-seven-evil-exes", "film", "My Seven Evil Exes", "Short films", "s130"),
+  concept(UIUX, "lull", "Lull", "Concept finance app", "lull-welcome"),
+  card(POSTERS, "poster", "Dramanite Auditions", "Poster", "cover"),
+  card("doerte-space-explainers", "film", "Doerte", "YouTube explainers", "g3"),
+  card("shopfloor-agency-brand", "brand", "Shopfloor", "Brand and launch", "slide-1"),
+  concept(UIUX, "tidewater", "Tidewater", "Concept dashboard", "tidewater-renewals", true),
+  reel("DLPp77CNrtT", "baarish", "Baarish", "Reel, rain in Mesra"),
+  card("pantheon-26-branding", "film", "Pantheon ’26", "Identity and teaser", "cover"),
+  concept(BRAND, "samesy", "samesy", "Concept coffee brand", "samesy-stacked-mugs"),
+  concept(BRAND, "still-good", "Still Good", "Concept repair shop", "still-good-toaster-with-tag", true),
+  card("shopfloor-agency-brand", "brand", "Shopfloor", "Launch, slide 4", "slide-4"),
+  card(POSTERS, "poster", "Fables in Focus", "Poster", "fables"),
+  concept(BRAND, "mag-6", "Mag 6", "Concept festival", "mag-6-tickets-and-wristband", true),
+  reel("CzWHkgTPmmg", "dil-akhir-tu", "Dil Akhir Tu", "Poem on film"),
+  card("kashish", "film", "KASHISH", "3.6M views reel", "s2"),
+  concept(UIUX, "bedside", "Bedside", "Concept health app", "bedside-screens", true),
+  card("kashreyy-brand-launch", "brand", "kashreyy", "Brand and launch", "slide-1"),
+  concept(BRAND, "ahem", "Ahem", "Concept brand", "ahem-symbol-3d"),
+  card(POSTERS, "poster", "Dramanite ’25, teaser", "Poster", "dramanite-teaser"),
+  concept(UIUX, "perch", "Perch", "Concept chair shop", "perch-order", true),
+  reel("DQWMUXHD538", "romanticizing-life", "Never stop romanticizing life", "Reel", false),
+  card("nuvista-new-year-film", "film", "NuVista AI", "New Year film", "cover"),
+  concept(BRAND, "awhile", "Awhile", "Tins, concept", "awhile-five-tins", true),
+  card("pantheon-26-branding", "poster", "Pantheon Quiz", "Poster", "quiz"),
+  concept(UIUX, "lull", "Lull", "Lock screen, concept", "lull-lock"),
+  card("my-seven-evil-exes", "poster", "My Seven Evil Exes", "Film poster", "p1"),
+  concept(BRAND, "still-good", "Still Good", "Tags, concept", "still-good-repair-tags"),
+  reel("DP9c6YPEaQL", "hum-dost-the", "Hum Dost The", "Short reel"),
+  card("verasana-training-videos", "film", "Verasana", "Training films", "f8"),
+  concept(UIUX, "longshade", "Longshade", "Planner, concept", "longshade-planner", true),
+  card(POSTERS, "poster", "Ehsaas Auditions", "Poster", "ehsaas-auditions"),
+  concept(BRAND, "samesy", "samesy", "Cups, concept", "samesy-cup-queue", true),
+  card("pantheon-26-branding", "tee", "Pantheon merch", "T-shirt", "merch"),
+  concept(UIUX, "tidewater", "Tidewater", "Phone, concept", "tidewater-lock"),
+  card("shopfloor-agency-brand", "brand", "Shopfloor", "Launch, slide 2", "slide-2"),
+  concept(BRAND, "mag-6", "Mag 6", "Poster, concept", "mag-6-poster"),
+  card(POSTERS, "poster", "Dramanite ’25", "Poster", "dramanite-flex"),
+  concept(UIUX, "perch", "Perch", "Phone, concept", "perch-screens", true),
+  card("nuvista-aws-rising-star", "film", "NuVista AI", "AWS Rising Star", "cover"),
+  concept(BRAND, "ahem", "Ahem", "App, concept", "ahem-three-phones", true),
+  card("pantheon-26-branding", "brand", "Pantheon ’26", "Logo and emblem", "logo-purple"),
+  concept(UIUX, "bedside", "Bedside", "Video hello, concept", "bedside-hello"),
+  card(POSTERS, "poster", "Eid-e-Milad", "Poster", "eid"),
+  concept(BRAND, "awhile", "Awhile", "App, concept", "awhile-brewing-app"),
+  reel("Dg5PE6is1u4", "jindagi-ka-maqsad", "Jindagi Ka Maqsad", "Motion piece"),
+  card("matrix-trade-explainers", "film", "Matrix Trade Institute", "Animated titles", "cover"),
+  concept(UIUX, "lull", "Lull", "Screens, concept", "lull-screens", true),
+  card("kashreyy-brand-launch", "brand", "kashreyy", "Launch, slide 3", "slide-3"),
+  concept(BRAND, "still-good", "Still Good", "Symbol, concept", "still-good-steel-symbol"),
+  card(POSTERS, "poster", "Dramanite ’25, coming soon", "Poster", "dramanite-coming-soon"),
+  concept(UIUX, "longshade", "Longshade", "Driving, concept", "longshade-driving"),
+  card("bitotsav-25", "film", "BITOTSAV ’25", "Event film"),
+  concept(BRAND, "samesy", "samesy", "App, concept", "samesy-app"),
+  concept(UIUX, "longshade", "Longshade", "Concept trip app", "longshade-welcome"),
+  concept(UIUX, "tidewater", "Tidewater", "Movement, concept", "tidewater-movement", true),
+  card(POSTERS, "poster", "Utkrisht", "Poster", "utkrisht"),
+  concept(BRAND, "ahem", "Ahem", "Billboard, concept", "ahem-billboard", true),
+  card("warevolt-logo-animation", "film", "Warevolt", "Logo animation"),
+  concept(BRAND, "mag-6", "Mag 6", "Bus shelter, concept", "mag-6-bus-shelter"),
+  card("kashreyy-brand-launch", "brand", "kashreyy", "Launch, slide 4", "slide-4"),
+  card("pantheon-26-branding", "brand", "Pantheon ’26", "Letterhead", "letterhead"),
+];
+export const WHOLE = ["matrix-trade-explainers", "verasana-training-videos", "nuvista-new-year-film", "nuvista-aws-rising-star", "warevolt-logo-animation", "bitotsav-25", "pantheon-26-branding"];
+export const WIDE = ["dramanite-flex", "utkrisht"];
+export const KINDS = [["all", "Everything"], ["film", "Films"], ["poster", "Posters"], ["brand", "Brand"], ["ui", "UI/UX"], ["tee", "T-shirts"], ["photo", "Photos"]];
+
+// Numbers over the reel. All real: see the KASHISH and Verasana projects.
+export const NUMBERS = [
+  [3.6, "M+", "views on one reel, all organic"],
+  [20, "", "training videos for Verasana"],
+  [10, "k", "people at the festival I led publicity for"],
 ];
 
-// Shown in its own section with the view count, so not repeated as a tile.
-export const PROOF_SLUG = "kashish";
+// The credit under the screen, and the second each shot starts. It must match
+// /reel/loop.mp4 (loop-small.mp4 has the same cut).
+export const CREDITS = [
+  [0, "Bitotsav ’25", "Festival teaser"],
+  [0.97, "Mood Indigo ’24", "Festival film for Ehsaas"],
+  [2.57, "My Seven Evil Exes", "Episode 2, Chand"],
+  [7.63, "Bitotsav ’25", "Festival teaser"],
+  [8.57, "Dil Akhir Tu", "Poem on film"],
+  [9.87, "My Seven Evil Exes", "Episode 2, Chand"],
+  [10.87, "Dramanite ’25", "Theatre teaser"],
+  [11.6, "My Seven Evil Exes", "Episode 2, Chand"],
+  [17.3, "Bitotsav ’25", "Festival teaser"],
+];
 
-const poster = (file, width, height, title, slug = "event-poster-design") => ({ src: `/work/${slug}/${file}.jpg`, ratio: width / height, title, slug });
-const P = "pantheon-26-branding";
-const POSTERS = {
-  auditions: poster("cover", 4, 5, "Dramanite Auditions"),
-  teaser: poster("dramanite-teaser", 4, 5, "Dramanite ’25 teaser"),
-  fables: poster("fables", 1, 1, "Fables in Focus"),
-  flex: poster("dramanite-flex", 4, 3, "Dramanite ’25"),
-  quiz: poster("quiz", 4, 5, "Pantheon Quiz", P),
-  utkrisht: poster("utkrisht", 1600, 1066, "Utkrisht"),
-  boarding: poster("ehsaas-auditions", 4, 5, "Ehsaas Auditions"),
-  soon: poster("dramanite-coming-soon", 4, 5, "Dramanite ’25 coming soon"),
-  eid: poster("eid", 4, 5, "Eid-e-Milad"),
-};
-const rows = (list) => list.map((r) => r.split(" ").map((k) => POSTERS[k]));
-// Posters are never cropped: each row is as tall as its posters allow.
-export const POSTER_ROWS = rows(["auditions teaser fables boarding soon", "flex quiz utkrisht eid"]);
-export const POSTER_ROWS_PHONE = rows(["auditions teaser", "fables boarding", "flex", "quiz soon eid", "utkrisht"]);
-
-// The bending columns beside the opening: outer left, inner left, inner right, outer right.
-export const REELS = [
-  ["ehsaas-tee-design/tee", "doerte-space-explainers/cover", "kashreyy-brand-launch/slide-1", "my-seven-evil-exes/s130", "pantheon-26-branding/merch", "nuvista-new-year-film/cover", "shopfloor-agency-brand/slide-4"],
-  ["pantheon-26-branding/logo-purple", "event-poster-design/dramanite-flex", "shopfloor-agency-brand/slide-2", "event-poster-design/eid", "verasana-training-videos/f8", "kashreyy-brand-launch/slide-4", "event-poster-design/fables", "doerte-space-explainers/g3", "matrix-trade-explainers/cover"],
-  ["event-poster-design/dramanite-teaser", "event-poster-design/ehsaas-auditions", "nuvista-aws-rising-star/cover", "my-seven-evil-exes/p1", "doerte-space-explainers/g4", "event-poster-design/utkrisht", "kashreyy-brand-launch/profile", "pantheon-26-branding/quiz", "kashish/s2"],
-  ["my-seven-evil-exes/s30", "shopfloor-agency-brand/slide-1", "doerte-space-explainers/g2", "event-poster-design/cover", "pantheon-26-branding/letterhead", "event-poster-design/dramanite-coming-soon", "nuvista-new-year-film/g5"],
-].map((r) => r.map(w));
+// The turning fan behind "Four portfolios".
+export const FAN = [
+  "event-poster-design/cover", "pantheon-26-branding/logo-purple", "ehsaas-tee-design/tee", "concepts/lull-welcome", "my-seven-evil-exes/s130", "event-poster-design/fables",
+  "doerte-space-explainers/g3", "concepts/samesy-stacked-mugs", "shopfloor-agency-brand/slide-2", "concepts/bedside-hello", "event-poster-design/dramanite-teaser", "concepts/mag-6-poster",
+].map(w);
 
 // The dark room at the end of the page.
 export const WALL = [
-  "ehsaas-tee-design/tee", "doerte-space-explainers/cover", "event-poster-design/dramanite-flex", "shopfloor-agency-brand/slide-1", "event-poster-design/dramanite-teaser", "verasana-training-videos/f8", "pantheon-26-branding/logo-purple", "shopfloor-agency-brand/slide-2",
-  "my-seven-evil-exes/p1", "kashreyy-brand-launch/slide-1", "doerte-space-explainers/g3", "event-poster-design/fables", "nuvista-new-year-film/g5", "event-poster-design/ehsaas-auditions", "kashish/s2", "event-poster-design/eid",
-  "matrix-trade-explainers/cover", "event-poster-design/cover", "doerte-space-explainers/g1", "nuvista-aws-rising-star/cover", "my-seven-evil-exes/s30", "pantheon-26-branding/quiz", "shopfloor-agency-brand/logo", "event-poster-design/utkrisht",
+  "ehsaas-tee-design/tee", "concepts/awhile-five-tins", "event-poster-design/dramanite-flex", "shopfloor-agency-brand/slide-1", "concepts/lull-lock", "verasana-training-videos/f8", "pantheon-26-branding/logo-purple", "concepts/still-good-repair-tags",
+  "my-seven-evil-exes/p1", "kashreyy-brand-launch/slide-1", "doerte-space-explainers/g3", "event-poster-design/fables", "nuvista-new-year-film/g5", "event-poster-design/ehsaas-auditions", "concepts/longshade-planner", "event-poster-design/eid",
+  "matrix-trade-explainers/cover", "event-poster-design/cover", "concepts/tidewater-renewals", "nuvista-aws-rising-star/cover", "concepts/ahem-symbol-3d", "pantheon-26-branding/quiz", "shopfloor-agency-brand/logo", "event-poster-design/utkrisht",
 ].map(w);
 
 // Who I've worked with. The role and year come from the project.

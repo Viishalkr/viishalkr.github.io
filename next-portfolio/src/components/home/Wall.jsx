@@ -94,13 +94,13 @@ export default function Wall({ pictures, whatsapp }) {
       </div>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
         <h2 className="text-lg tracking-[-0.02em]">Let’s make yours</h2>
-        <a href={whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-full bg-white py-2 pl-2 pr-8 text-night transition-transform duration-500 ease-[var(--ease-expo)] hover:scale-[1.05]">
+        <a href={whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-full bg-white py-2 pl-2 pr-8 text-night transition-transform duration-500 ease-[var(--ease-expo)] hover:scale-[1.02]">
           <span className="relative h-14 w-14 overflow-hidden rounded-full">
             <Image src="/assets/profile.jpg" alt="" fill sizes="56px" className="object-cover object-[50%_30%]" />
           </span>
           <span className="leading-tight">
             <span className="block text-lg tracking-[-0.02em]">Message me</span>
-            <span className="block font-mono text-xs text-night/65">On WhatsApp</span>
+            <span className="block text-xs text-night/65">On WhatsApp</span>
           </span>
         </a>
       </div>

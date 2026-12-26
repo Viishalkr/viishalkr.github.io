@@ -14,7 +14,7 @@ export default function Testimonials({ testimonials: published = [] }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-16">
         {testimonials.map((t) => (
           <figure key={t._id}>
-            <blockquote className="text-2xl md:text-3xl leading-[1.2] tracking-[-0.025em] font-medium">
+            <blockquote className="text-2xl md:text-3xl leading-[1.2] tracking-[-0.025em] font-light">
               &ldquo;{t.quote}&rdquo;
             </blockquote>
             <figcaption className="mt-6 text-sm">

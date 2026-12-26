@@ -21,7 +21,7 @@ export default async function Image() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#ffffff", color: "#2b2b38", fontFamily: "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#080706", color: "#efece6", fontFamily: "sans-serif" }}>
         {card(a, -20, -60)}
         {card(b, -20, 206)}
         {card(c, -20, 472)}
@@ -31,7 +31,7 @@ export default async function Image() {
         <div style={{ position: "absolute", left: 190, right: 190, top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <img src={photo} width={130} height={130} style={{ borderRadius: 65, objectFit: "cover" }} />
-          <div style={{ fontSize: 30, color: "#777788", marginTop: 26 }}>Vishal Kumar, designer & video editor</div>
+          <div style={{ fontSize: 30, color: "#9a9aa4", marginTop: 26 }}>Vishal Kumar, designer & video editor</div>
           <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08, marginTop: 14 }}>I design the brand</div>
           <div style={{ fontSize: 84, letterSpacing: -4, lineHeight: 1.08 }}>and edit the film</div>
         </div>

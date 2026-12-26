@@ -1,10 +1,9 @@
 "use client";
 
-import { BRAND_URL, UIUX_URL } from "../lib/site";
+import { PORTFOLIOS } from "../lib/site";
 
 const SOCIALS = [
-  { label: "Brand design", href: BRAND_URL },
-  { label: "UI/UX design", href: UIUX_URL },
+  ...PORTFOLIOS.map(([label, href]) => ({ label, href })),
   { label: "Instagram", href: "https://www.instagram.com/viishal.kr" },
   { label: "Behance", href: "https://www.behance.net/vishalkumar240" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-kumar-3a81271a1" },

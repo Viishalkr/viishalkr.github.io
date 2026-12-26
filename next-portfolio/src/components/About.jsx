@@ -53,7 +53,7 @@ export default function About() {
 
         <div className="md:col-span-7 md:col-start-6 flex flex-col justify-between gap-16">
           <div>
-            <p className="about-reveal text-3xl md:text-[2.9vw] leading-[1.1] tracking-[-0.03em] font-medium">
+            <p className="about-reveal text-3xl md:text-[2.9vw] leading-[1.1] tracking-[-0.03em] font-light">
               I&apos;m Vishal, a designer and video editor from India. I build the brand and cut the film, so the two always feel like one idea.
             </p>
             <div className="about-reveal mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 text-mute leading-relaxed max-w-[68ch]">

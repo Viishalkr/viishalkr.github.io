@@ -85,7 +85,7 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
         <p className="text-mute">Usually replies within a day</p>
       </div>
 
-      <h2 className="text-[15vw] md:text-[11.5vw] font-medium tracking-[-0.055em] leading-[0.85] -ml-[0.04em]">
+      <h2 className="text-[15vw] md:text-[11.5vw] font-light tracking-[-0.055em] leading-[0.85] -ml-[0.04em]">
         Let&apos;s make<br />something.
       </h2>
 
@@ -93,13 +93,13 @@ export default function Contact({ email, whatsappNumber, calendlyUrl, services =
         <div className="md:col-span-4 space-y-8 text-sm">
           <div>
             <p className="text-mute mb-2">Email</p>
-            <a href={`mailto:${email}`} className="text-xl md:text-2xl font-medium tracking-[-0.02em] break-all hover:text-mute transition-colors">
+            <a href={`mailto:${email}`} className="text-xl md:text-2xl font-light tracking-[-0.02em] break-all hover:text-mute transition-colors">
               {email}
             </a>
           </div>
           <div>
             <p className="text-mute mb-2">WhatsApp</p>
-            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer" className="text-xl md:text-2xl font-medium tracking-[-0.02em] hover:text-mute transition-colors">
+            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer" className="text-xl md:text-2xl font-light tracking-[-0.02em] hover:text-mute transition-colors">
               +{whatsappNumber}
             </a>
           </div>

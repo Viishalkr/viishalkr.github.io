@@ -8,7 +8,7 @@ const STEPS = [
   { key: "budget", ask: "Do you have a budget in mind?", options: ["Not sure yet", "Under $500", "$500–1,500", "$1,500–5,000", "$5,000+"] },
   { key: "when", ask: "When do you need it?", options: ["As soon as possible", "In 2 to 4 weeks", "In 1 to 3 months", "I’m flexible"] },
 ];
-const field = "w-full rounded-2xl bg-bg px-5 py-4 text-base outline-none placeholder:text-mute focus:ring-2 focus:ring-[oklch(0.55_0.2_265)]";
+const field = "w-full rounded-2xl bg-bg px-5 py-4 text-base outline-none placeholder:text-mute focus:ring-2 focus:ring-fg/40";
 
 // Four short steps, then WhatsApp or email opens with the message written.
 export default function Brief({ email, whatsappNumber }) {
@@ -27,24 +27,22 @@ export default function Brief({ email, whatsappNumber }) {
   };
 
   return (
-    <section id="brief" className="scroll-mt-4 md:scroll-mt-0 px-5 py-20 md:px-14 md:py-32" aria-label="Start a project">
-      <div className="mx-auto grid max-w-[74rem] gap-12 md:grid-cols-[1fr_1.05fr] md:gap-20">
-        <div className="flex flex-col justify-between gap-12">
+    <section id="brief" className="scroll-mt-0 px-2 pb-12 pt-24 md:px-10 md:pb-20 md:pt-28" aria-label="Start a project">
+      <div className="grid gap-2 md:grid-cols-[1fr_1.35fr] md:gap-3">
+        <div className="relative isolate flex flex-col justify-between gap-16 overflow-clip rounded-2xl bg-night p-6 text-white md:p-10">
+          <Image src="/reel/lake.jpg" alt="" fill sizes="(min-width: 768px) 42vw, 96vw" className="-z-20 object-cover object-[62%_50%]" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-night/80 via-night/45 to-night/60" />
           <div>
-            <h2 className="text-[clamp(2rem,3.7vw,3.4rem)] leading-[1.08] tracking-[-0.045em]">
-              Have a project in mind? <span className="block text-mute">Tell me in 4 quick steps.</span>
-            </h2>
-            <p className="mt-5 text-mute">Or write to <a href={`mailto:${email}`} className="text-fg underline decoration-line underline-offset-4 hover:decoration-fg">{email}</a></p>
+            <h2 className="text-[clamp(2.3rem,4vw,4.1rem)] font-light leading-[1] tracking-[-0.05em]">Have a project in mind?</h2>
+            <p className="mt-5 max-w-[26ch] text-lg leading-snug">Tell me in 4 quick steps. I read every message myself, and you’ll usually hear back within a day.</p>
           </div>
-          <div className="flex items-end gap-3">
-            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
-              <Image src="/assets/profile.jpg" alt="" fill sizes="40px" className="object-cover object-[50%_30%]" />
-            </span>
-            <p className="rounded-2xl rounded-bl-md bg-bg-raised px-5 py-3.5 leading-snug">I read every message myself.<br />You’ll usually hear back within a day.</p>
-          </div>
+          <a href={`mailto:${email}`} className="flex items-center gap-3 self-start rounded-full bg-white py-1.5 pl-1.5 pr-5 text-[15px] text-night transition-opacity duration-300 hover:opacity-85">
+            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full"><Image src="/assets/profile.jpg" alt="" fill sizes="40px" className="object-cover object-[50%_30%]" /></span>
+            {email}
+          </a>
         </div>
 
-        <div className="flex min-h-[25rem] flex-col rounded-3xl bg-bg-raised p-5 md:p-9">
+        <div className="flex min-h-[25rem] flex-col rounded-2xl bg-bg-raised p-5 md:p-10">
           <div key={at} className="step-in flex-1">
             <h3 className="text-center text-xl tracking-[-0.025em]">{step ? step.ask : "Last one. Who’s writing?"}</h3>
             {step ? (
@@ -61,13 +59,13 @@ export default function Brief({ email, whatsappNumber }) {
                 <label className="block"><span className="sr-only">About the project</span><textarea className={`${field} block resize-none`} rows={3} placeholder="A line or two about it" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></label>
                 {error && <p role="alert" className="px-2 text-sm text-alert">{error}</p>}
                 <div className="flex flex-col gap-2 pt-2 sm:flex-row">
-                  <button type="submit" className="flex-1 rounded-full bg-ink px-5 py-4 text-[15px] text-bg transition-transform hover:scale-[1.02]">Send on WhatsApp</button>
+                  <button type="submit" className="flex-1 rounded-full bg-ink px-5 py-4 text-[15px] text-bg transition-opacity duration-300 hover:opacity-85">Send on WhatsApp</button>
                   <button type="button" onClick={() => send("email")} className="flex-1 rounded-full bg-bg px-5 py-4 text-[15px] transition-colors hover:bg-line">Send by email</button>
                 </div>
               </form>
             )}
           </div>
-          <div className="mt-8 flex items-center justify-center gap-4 font-mono text-xs text-mute">
+          <div className="mt-8 flex items-center justify-center gap-4 text-sm text-mute">
             <button type="button" onClick={() => setAt(at - 1)} disabled={at === 0} className="px-2 py-1 hover:text-fg disabled:invisible">← back</button>
             <span>{at + 1} of 4</span>
             <span aria-hidden className="flex gap-1.5">{[0, 1, 2, 3].map((i) => <i key={i} className={`h-[3px] w-5 rounded-full ${i <= at ? "bg-fg" : "bg-line"}`} />)}</span>

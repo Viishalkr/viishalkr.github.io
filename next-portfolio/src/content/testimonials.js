@@ -8,27 +8,27 @@ export const LOCAL_TESTIMONIALS = [
     quote:
       "Thank you so much for the wonderful video. It has turned out really great once again! Now our viewers just need to recognize the high quality being delivered here.",
     name: "Doerte",
-    role: "Space explainer videos on YouTube",
+    role: "My client, space explainer videos on YouTube",
   },
   {
     _id: "local-ashutosh",
     // Three messages in a row, 12 April 2026.
     quote: "The hook is perfect. Insane video bro. So well produced.",
     name: "Ashutosh",
-    role: "Works with me on client videos",
+    role: "My work partner, on client videos",
   },
   {
     _id: "local-lindsey",
     // 8 May 2026, about the intro animation.
     quote: "I love it.",
     name: "Lindsey, Verasana",
-    role: "On the intro animation",
+    role: "My client, on the intro animation",
   },
   {
     _id: "local-mert",
     // 22 December 2026, passed on by Ashutosh.
     quote: "Great.",
     name: "Mert, passionfitfood.com",
-    role: "On a short video",
+    role: "My client, on a short video",
   },
 ];
