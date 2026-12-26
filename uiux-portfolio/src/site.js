@@ -7,6 +7,8 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 const mix = (a, b, t) => a + (b - a) * t;
+// Answers the first bit of scroll at once, and still settles gently.
+const ease = (t) => mix(t, smooth(t), 0.6);
 
 // Headlines rise in once they are on screen.
 const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
@@ -51,20 +53,20 @@ if (film) {
     ];
   };
   const draw = (now, dt) => {
-    const goal = clamp(-film.getBoundingClientRect().top / range) * 3.45;
+    const goal = clamp(-film.getBoundingClientRect().top / range) * 3.12;
     pos = pos === null || still ? goal : mix(pos, goal, 1 - Math.exp(-dt / 90));
-    const p = Math.min(pos, 2.9999), k = Math.floor(p), f = clamp((p - k - 0.16) / 0.84);
+    const p = Math.min(pos, 2.9999), k = Math.floor(p), f = clamp((p - k - 0.03) / 0.97);
     const born = still ? 1 : clamp((now - start) / 1500);
     const place = [];
     for (let i = 0; i < N; i++) {
-      const t = still ? +(f > 0.5) : smooth(clamp(f * 1.25 - (i / N) * 0.25)), a = plan[k](i), b = plan[k + 1](i);
+      const t = still ? +(f > 0.5) : ease(clamp(f * 1.25 - (i / N) * 0.25)), a = plan[k](i), b = plan[k + 1](i);
       const g = 1 - Math.pow(1 - clamp(born * 1.5 - 0.25 - Math.abs(i - MID) * 0.03), 4), up = 1 - Math.pow(1 - clamp(born * 2.6), 4);
       const q = { x: mix(a.x, b.x, t) * g, y: mix(a.y, b.y, t) + (1 - up) * H * 0.7, r: mix(a.r, b.r, t) * g, s: mix(a.s, b.s, t) };
       place.push(q);
       cards[i].style.transform = `translate3d(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px,0) rotate(${q.r.toFixed(2)}deg) scale(${q.s.toFixed(4)})`;
     }
     folder.style.opacity = k === 2 ? clamp((f - 0.45) * 3) : 0;
-    const scene = k + (f > 0.5 ? 1 : 0);
+    const scene = f < 0.26 ? k : f > 0.6 ? k + 1 : -1;   // no words while the cards cross their place
     if (scene !== active) { active = scene; scenes.forEach((s, i) => { s.classList.toggle("on", i === scene); s.inert = i !== scene; }); }
     for (const t of tags) {
       const n = +t.dataset.scene, near = n === k ? 1 - f * 5 : n === k + 1 ? f * 5 - 4 : 0, o = clamp(near) * (n ? 1 : clamp(born * 4 - 3)), q = place[t.dataset.card];

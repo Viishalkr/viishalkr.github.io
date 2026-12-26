@@ -46,7 +46,7 @@ main>section{scroll-margin-top:84px}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 
 /* opening film */
-.film{height:580vh;background:radial-gradient(60vw 40vh at 85% 8vh,#0000000a,#0000),radial-gradient(50vw 60vh at 5% 60vh,#0000000b,#0000)}
+.film{height:300vh;background:radial-gradient(60vw 40vh at 85% 8vh,#0000000a,#0000),radial-gradient(50vw 60vh at 5% 60vh,#0000000b,#0000)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
 /* the address bar hides and shows a little more page: let shadows run into it */
 @media (max-width:760px){.stage{overflow:clip visible}}
