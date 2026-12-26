@@ -190,31 +190,12 @@ const send = (text, via) => {
   if (via === "email") location.href = `mailto:${email}?subject=${encodeURIComponent("Design project")}&body=${encodeURIComponent(text)}`;
   else open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 };
-$("ask").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const input = $("ask-in");
-  send(`Hi Vishal, I need: ${input.value.trim() || input.placeholder}`);
-});
 $("brief").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   const who = f.get("who").trim();
   send(`Hi Vishal${who ? `, this is ${who}` : ""}. ${f.get("need").trim()}`, e.submitter?.dataset.via);
 });
-
-// --- phone: the next story every few seconds, only while it is on screen -----
-const stories = [...document.querySelectorAll("#phone img")];
-stories[0].classList.add("up");
-let story = 0, timer = 0;
-new IntersectionObserver(([e]) => {
-  clearInterval(timer);
-  document.querySelector(".belt").classList.toggle("run", e.isIntersecting);
-  if (e.isIntersecting && !calm.matches) timer = setInterval(() => {
-    stories[story].classList.remove("up");
-    story = (story + 1) % stories.length;
-    stories[story].classList.add("up");
-  }, 2600);
-}).observe($("phone"));
 
 let lastWidth = innerWidth;
 addEventListener("resize", () => {

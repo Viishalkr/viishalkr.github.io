@@ -99,22 +99,10 @@ const wall = [FIRST, ...placed.filter((id) => id !== FIRST)].map(piece).join("\n
 const menu = SECTIONS.map((f) => `<a href="#work" data-pick="${f.id}">${esc(f.tab)}</a>`).join("\n");
 const picks = [["all", "All", placed.length], ...SECTIONS.map((f) => [f.id, f.tab, f.pieces.length])];
 const chips = picks.map(([id, tab, n], i) => `<button type="button" data-pick="${id}" aria-pressed="${!i}">${esc(tab)}<sup>${n}</sup></button>`).join("\n");
-// The list beside the piles: kinds of work, then who it was for.
-const pullable = [
-  ...SECTIONS.map((f) => [f.tab, f.pieces]),
-  ...Object.entries(CLIENTS).map(([key, c]) => [c.name.split(",")[0], placed.filter((id) => by[id].client === key)]),
-];
-const pulls = pullable
-  .filter(([, all]) => all.some((id) => RIBBON.includes(id)))
-  .map(([name, all]) => `<li><button type="button" data-ids="${all.filter((id) => RIBBON.includes(id)).slice(0, 4).join(" ")}">${esc(name)}<sup>${all.length}</sup></button></li>`)
-  .join("\n");
 const plain = (id, sizes) => { const p = by[id]; return `<img src="img/${id}-480.webp" sizes="${sizes}" srcset="${srcset(p)}" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async" style="--ar:${ratio(p)}">`; };
-const half = RIBBON.filter((id) => !STORIES.includes(id));
-const mid = Math.ceil(half.length / 2);
-const rows = [half.slice(0, mid), half.slice(mid)].map((ids) => `<div class="row">${[...ids, ...ids].map((id) => plain(id, "15vw")).join("")}</div>`).join("\n");
-const stories = STORIES.map((id) => plain(id, "300px")).join("\n");
+const stories = STORIES.map((id) => `<div class="phone">${plain(id, "300px")}</div>`).join("\n");
 
-const quotes = QUOTES.map((q) => `<figure><blockquote>“${esc(q.quote)}”</blockquote><figcaption>${esc(q.name)}<span>${esc(q.about)}</span></figcaption></figure>`).join("\n");
+const quotes = QUOTES.map((q) => `<figure><blockquote>“${esc(q.quote)}”</blockquote><figcaption>${esc(q.name)}<span>${esc(q.role)}</span><span>${esc(q.about)}</span></figcaption></figure>`).join("\n");
 
 const data = placed.map((id) => {
   const p = by[id];
@@ -142,10 +130,7 @@ const fill = {
   title: `${SITE.name}, graphic designer`,
   description: esc(description),
   meta: host ? `<link rel="canonical" href="${host}/">\n<meta property="og:url" content="${host}/">\n<meta property="og:image" content="${host}/share.jpg">` : "",
-  v, wall, menu, chips, pulls, rows, stories, quotes, mail,
-  count: PIECES.length,
-  clients: Object.keys(CLIENTS).length,
-  kinds: SECTIONS.length,
+  v, wall, menu, chips, stories, quotes, mail,
   phone: SITE.whatsapp,
   page: PAGE,
   name: SITE.name,

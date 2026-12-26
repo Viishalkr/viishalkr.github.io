@@ -1,6 +1,6 @@
 # Graphic design portfolio
 
-One page. It opens with a 3D film moved by scrolling: a ribbon of designs flies through the headline, stacks into two piles (point at a name to pull its designs out), forms a ring, then a tunnel, and comes out in the blue gallery with every design. Separate from `next-portfolio`.
+One page. It opens with a 3D film moved by scrolling: the designs line the wall of a well with the headline in the middle, run round the wall and out as a snake through the headline, then one sentence, then the blue gallery with every design. Separate from `next-portfolio`.
 
 - `npm install`, then `npm run dev` builds it and serves http://localhost:3100 (restart after edits)
 - `npm run build` writes the finished site to `dist/`

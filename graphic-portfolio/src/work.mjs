@@ -35,10 +35,10 @@ export const CLIENTS = {
 // Only people's real words, with their permission. The same people are quoted
 // in the main portfolio (next-portfolio/src/content/testimonials.js).
 export const QUOTES = [
-  { quote: "Thank you so much for the wonderful video. It has turned out really great once again! Now our viewers just need to recognize the high quality being delivered here.", name: "Doerte", about: "Space explainer videos on YouTube" },
-  { quote: "Very very very impressive. I’m glad I found you.", name: "Ashutosh", about: "Works with me, on my design portfolio" },
-  { quote: "I love it.", name: "Lindsey, Verasana", about: "On the intro animation" },
-  { quote: "Great.", name: "Mert, passionfitfood.com", about: "On a short video" },
+  { quote: "Thank you so much for the wonderful video. It has turned out really great once again! Now our viewers just need to recognize the high quality being delivered here.", name: "Doerte", role: "My client", about: "Space explainer videos on YouTube" },
+  { quote: "Very very very impressive. I’m glad I found you.", name: "Ashutosh", role: "My work partner", about: "On my design portfolio" },
+  { quote: "I love it.", name: "Lindsey, Verasana", role: "My client", about: "On the intro animation" },
+  { quote: "Great.", name: "Mert, passionfitfood.com", role: "My client", about: "On a short video" },
 ];
 
 const p = (id, type, client, title, note, extra) => ({ id, type, client, title, note, ...extra });
@@ -122,5 +122,5 @@ export const RIBBON = [
 // The first design in the gallery.
 export const FIRST = "ehsaas-tee";
 
-// Real 9:16 designs, shown in the phone.
+// Real 9:16 designs, shown in the phones.
 export const STORIES = ["pantheon-merch", "pantheon-story"];
