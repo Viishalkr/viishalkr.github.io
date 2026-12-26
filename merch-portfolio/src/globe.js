@@ -52,12 +52,19 @@ export const globe = (canvas, name, still) => {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE);
     const img = new Image();
     img.onload = async () => {
-      const bmp = await createImageBitmap(img).catch(() => img);
-      sheet = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sheet); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, bmp); bmp.close?.();
-      gl.generateMipmap(gl.TEXTURE_2D);
+      // The sheet goes to the graphics card in strips, one per frame, so the page never waits for it.
+      const w = img.naturalWidth, h = img.naturalHeight, map = gl.createTexture(), n = 8, tall = Math.ceil(h / n);
+      const next = () => new Promise((r) => { const t = setTimeout(r, 120); requestAnimationFrame(() => { clearTimeout(t); r(); }); });
+      gl.bindTexture(gl.TEXTURE_2D, map); gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGB8, w, h);
+      for (let y = 0; y < h; y += tall) {
+        const part = await createImageBitmap(img, 0, y, w, Math.min(tall, h - y)); await next(); if (lost) return;
+        gl.bindTexture(gl.TEXTURE_2D, map); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, gl.RGB, gl.UNSIGNED_BYTE, part); part.close();
+      }
+      await next(); if (lost) return;
+      gl.bindTexture(gl.TEXTURE_2D, map); gl.generateMipmap(gl.TEXTURE_2D);
       for (const [k, v] of [["MIN_FILTER", "LINEAR_MIPMAP_LINEAR"], ["MAG_FILTER", "LINEAR"], ["WRAP_S", "CLAMP_TO_EDGE"], ["WRAP_T", "CLAMP_TO_EDGE"]]) gl.texParameteri(gl.TEXTURE_2D, gl[`TEXTURE_${k}`], gl[v]);
       const x = gl.getExtension("EXT_texture_filter_anisotropic"); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-      ready = true;
+      sheet = map; ready = true;
     };
     img.onerror = () => { if (img.src.endsWith(".avif")) img.src = `${name}.webp`; };
     img.src = `${name}.avif`;

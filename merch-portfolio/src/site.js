@@ -75,7 +75,9 @@ if (wall) {
   const lift = (i, t) => { const v = t.toFixed(3); if (was[i] !== v) { was[i] = v; lays[i].style.setProperty("--t", v); } };
   let on = null, mx = 50, my = 40, tx = 50, ty = 40;
   const aim = (e) => { const r = on.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width) * 100; ty = clamp((e.clientY - r.top) / (r.width * 1.25)) * 100; };
-  cards.forEach((c) => {
+  // Only the garment being looked at is clipped: clipping all ten at once redraws the whole wall.
+  cards.forEach((c, i) => {
+    for (const n of ["pointerenter", "focus"]) c.addEventListener(n, () => lays[i].classList.add("held"));
     c.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; on = c; aim(e); mx = tx; my = ty; });
     c.addEventListener("pointermove", (e) => { if (on === c) aim(e); }, { passive: true });
     c.addEventListener("pointerleave", () => { if (on === c) on = null; });
@@ -88,7 +90,7 @@ if (wall) {
       if (on) { const k = 1 - 0.002 ** dt; mx += (tx - mx) * k; my += (ty - my) * k; const l = $(".lay", on).style; l.setProperty("--mx", `${mx.toFixed(2)}%`); l.setProperty("--my", `${my.toFixed(2)}%`); }
       const s = y / (p.height - vh);
       wall.style.setProperty("--tilt", (1 - ease(span(s, -0.15, 0.8))).toFixed(4));
-      const end = s > 0.93; if (end !== done) { done = end; wall.classList.toggle("done", end); }
+      const end = s > 0.93; if (end !== done) { done = end; wall.classList.toggle("done", end); if (!end) lays.forEach((l) => l.classList.remove("held")); }
       lays.forEach((_, i) => lift(i, 1 - ease(span(s, 0.3 + i * 0.03, 0.62 + i * 0.03))));
     },
   });
