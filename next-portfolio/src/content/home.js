@@ -107,7 +107,7 @@ export const CREDITS = [
   [16.33, "Bitotsav ’25", "Festival teaser"],
 ];
 
-// The turning fan behind "Four portfolios".
+// The turning fan behind "Five portfolios".
 export const FAN = [
   "event-poster-design/cover", "pantheon-26-branding/logo-purple", "ehsaas-tee-design/tee", "concepts/lull-welcome", "my-seven-evil-exes/headphones", "event-poster-design/fables",
   "doerte-space-explainers/g3", "concepts/samesy-stacked-mugs", "shopfloor-agency-brand/slide-2", "concepts/bedside-hello", "event-poster-design/dramanite-teaser", "concepts/mag-6-poster",

@@ -8,6 +8,7 @@ export const SITE_URL = (
 export const DESIGN_URL = "https://vishalkr-design.vercel.app";
 export const BRAND_URL = "https://vishalkrbrand.vercel.app";
 export const UIUX_URL = "https://vishalkruiux.vercel.app";
+export const MERCH_URL = "https://vishalkrmerch.vercel.app";
 
 export const SITE_NAME = "Vishal Kumar";
 export const SITE_TITLE = "Vishal Kumar — Designer & Video Editor";
@@ -41,4 +42,5 @@ export const PORTFOLIOS = [
   ["Graphic design", DESIGN_URL, "Posters, T-shirts and social"],
   ["Brand design", BRAND_URL, "Logos and identities"],
   ["UI/UX design", UIUX_URL, "Apps and websites"],
+  ["Merch design", MERCH_URL, "Tees, hoodies and jackets"],
 ];

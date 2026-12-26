@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { posterUrl } from "../../lib/media";
 import { prefersReducedMotion } from "../../lib/motion";
 
-// A slow revolving door of work behind the four ways in.
+// A slow revolving door of work behind the five ways in.
 export default function Fan({ pictures, portfolios }) {
   const root = useRef(null), door = useRef(null);
   useEffect(() => {
@@ -40,9 +40,9 @@ export default function Fan({ pictures, portfolios }) {
       </div>
       <div aria-hidden className="fan-veil absolute inset-0" />
       <div className="relative">
-        <h2 id="ways" className="rise text-[clamp(2.4rem,5vw,5rem)] font-light leading-[1] tracking-[-0.05em]">One person,<br />four portfolios</h2>
+        <h2 id="ways" className="rise text-[clamp(2.4rem,5vw,5rem)] font-light leading-[1] tracking-[-0.05em]">One person,<br />five portfolios</h2>
         <p className="mx-auto mt-5 max-w-[34rem] text-balance text-lg leading-snug">You don’t need two freelancers, and your poster will always match your film. This site has the films and a bit of everything. The rest go deeper.</p>
-        <ul className="mx-auto mt-14 grid max-w-[52rem] sm:grid-cols-3 sm:gap-6">
+        <ul className="mx-auto mt-14 grid max-w-[68rem] sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4">
           {portfolios.map(([name, href, what]) => (
             <li key={href}>
               <a href={href} className="group flex h-full items-start justify-between gap-3 border-t border-fg/30 py-4 text-left transition-colors hover:border-fg">
