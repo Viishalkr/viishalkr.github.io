@@ -161,6 +161,7 @@ export function startWall({ canvas, cards, url, phone, calm, onMove }) {
       if (on.has(it)) {
         if (!calmNow && (!it.video || it.video.paused)) continue;
         if (!it.video) {
+          if (busy) continue;   // pictures first
           it.video = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, preload: "auto", crossOrigin: "anonymous", src: it.previewUrl });
           it.clip = texture(null, false);
         }

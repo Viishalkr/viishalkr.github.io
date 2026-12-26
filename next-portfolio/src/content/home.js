@@ -97,15 +97,14 @@ export const NUMBERS = [
 // The credit under the screen, and the second each shot starts. It must match
 // /reel/loop.mp4 (loop-small.mp4 has the same cut).
 export const CREDITS = [
-  [0, "Bitotsav ’25", "Festival teaser"],
-  [0.97, "Mood Indigo ’24", "Festival film for Ehsaas"],
-  [2.57, "My Seven Evil Exes", "Episode 2, Chand"],
-  [7.63, "Bitotsav ’25", "Festival teaser"],
-  [8.57, "Dil Akhir Tu", "Poem on film"],
-  [9.87, "My Seven Evil Exes", "Episode 2, Chand"],
-  [10.87, "Dramanite ’25", "Theatre teaser"],
-  [11.6, "My Seven Evil Exes", "Episode 2, Chand"],
-  [17.3, "Bitotsav ’25", "Festival teaser"],
+  [0, "Mood Indigo ’24", "Festival film for Ehsaas"],
+  [1.6, "My Seven Evil Exes", "Episode 2, Chand"],
+  [6.66, "Bitotsav ’25", "Festival teaser"],
+  [7.6, "Dil Akhir Tu", "Poem on film"],
+  [8.9, "My Seven Evil Exes", "Episode 2, Chand"],
+  [9.9, "Dramanite ’25", "Theatre teaser"],
+  [10.63, "My Seven Evil Exes", "Episode 2, Chand"],
+  [16.33, "Bitotsav ’25", "Festival teaser"],
 ];
 
 // The turning fan behind "Four portfolios".

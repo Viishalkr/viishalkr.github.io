@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Showreel from "./Showreel";
 import { startWall } from "./wall";
-import { posterUrl } from "../../lib/media";
+import { filmUrl, posterUrl } from "../../lib/media";
 import { prefersReducedMotion } from "../../lib/motion";
 
 const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -25,12 +25,14 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
     const el = root.current, view = canvas.current, calm = prefersReducedMotion();
     el.classList.toggle("still", calm);
     const phone = window.matchMedia("(max-width: 767px)").matches;
+    // The still is on its way long before the film, so the screen never opens black.
+    film.current.poster = phone ? posterUrl("/reel/loop-small.jpg", 1080) : posterUrl("/reel/loop.jpg", 1920);
     const wall = startWall({
       canvas: view, cards, url: posterUrl, phone, calm,
       onMove: (p) => { if (say.current) say.current.style.transform = `translate(-50%, -50%) translate3d(${p.x}px, ${p.y}px, 0)`; },
     });
     const box = view.parentElement;
-    let w = window.innerWidth, h = box.clientHeight, raf = 0, before = -1;
+    let w = window.innerWidth, h = box.clientHeight, raf = 0, before = -1, asked = false;
     const at = () => {
       raf = 0;
       if (!feature.current) return;
@@ -39,7 +41,7 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
       before = y;
       wall?.scroll(calm ? 0 : y * h * 0.85, y > 0.6);
       wall?.run(!calm && !document.hidden && y < 1.05);
-      if (y > 0.3) setNear(phone ? "/reel/loop-small.mp4" : "/reel/loop.mp4");
+      if (y > 0.3 && !asked) { asked = true; setNear(filmUrl(phone ? "/reel/loop-small.mp4" : "/reel/loop.mp4")); }
       if (calm) return;
       const dark = clamp((y - 0.55) / 0.45), open = ease(clamp((y - 0.95) / 0.75)), rest = ease(clamp((y - 1.35) / 0.45));
       const f = feature.current;
@@ -71,10 +73,9 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
     document.addEventListener("visibilitychange", onHide);
     at();
 
-    // The credit under the screen follows the cut. The film starts on its
-    // second shot, because the first one fades up from black.
+    // The credit under the screen follows the cut.
     const reel = film.current;
-    let shot = 1, frame = 0;
+    let shot = 0, frame = 0;
     const name = () => {
       const i = Math.max(0, credits.findLastIndex(([from]) => reel.currentTime >= from - 0.02));
       if (i !== shot && credit.current) {
@@ -167,10 +168,10 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
           <div ref={feature} className="feature dark invisible absolute inset-0 z-20 overflow-hidden bg-night text-white">
             <div className="room">
               <div ref={screen} className="screen">
-                <video ref={film} src={near || undefined} poster={near?.replace(".mp4", ".jpg")} onLoadedMetadata={(e) => { e.currentTarget.currentTime = credits[1][0] + 0.1; }} muted loop playsInline preload="auto" aria-hidden />
+                <video ref={film} src={near || undefined} onError={() => setNear((f) => f.replace("-hevc", ""))} muted loop playsInline preload="auto" aria-hidden />
               </div>
               <div ref={foot}>
-                <p ref={credit} aria-hidden className="credit"><span><b>{credits[1][1]}</b>{credits[1][2]}</span></p>
+                <p ref={credit} aria-hidden className="credit"><span><b>{credits[0][1]}</b>{credits[0][2]}</span></p>
                 <div className="mt-7 flex flex-col gap-7 md:mt-9 md:flex-row md:items-end md:justify-between">
                   <div>
                     <h2 className="text-[clamp(2rem,3.1vw,3.2rem)] font-light leading-[1.04] tracking-[-0.045em]">Films, cut to be<br />watched twice</h2>

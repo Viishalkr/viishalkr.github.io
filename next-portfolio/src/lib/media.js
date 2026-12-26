@@ -11,3 +11,10 @@ export function posterUrl(src, width = 828) {
   }
   return src;
 }
+
+// The films in public/reel come in two formats with the same cut. HEVC needs
+// about half the data, so it goes to every browser that says it can play it.
+export function filmUrl(path) {
+  const hevc = document.createElement("video").canPlayType('video/mp4; codecs="hvc1.1.6.L123.B0"');
+  return hevc === "probably" ? path.replace(".mp4", "-hevc.mp4") : path;
+}
