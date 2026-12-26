@@ -6,6 +6,7 @@ export const SITE = {
   links: [
     ["Graphic design", "https://vishalkr-design.vercel.app"],
     ["UI and UX", "https://vishalkruiux.vercel.app"],
+    ["Merch", "https://vishalkrmerch.vercel.app"],
     ["Film and motion", "https://vishalkr.vercel.app"],
   ],
   socials: [
