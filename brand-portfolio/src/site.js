@@ -12,9 +12,9 @@ const data = $("#data") && JSON.parse($("#data").textContent);
 // --- one clock for the whole page -------------------------------------------------
 // Every moving part registers here with the section it belongs to and only runs while that section is on screen.
 const parts = [];
-let vw = innerWidth, vh = innerHeight;
+let vw = innerWidth, vh = innerHeight, tall = Infinity;
 const part = (el, o) => { const p = { el, on: false, ...o }; parts.push(p); return p; };
-const measure = () => { for (const p of parts) { const r = p.el.getBoundingClientRect(); p.top = r.top + scrollY; p.height = r.height; p.size?.(p); } };
+const measure = () => { tall = root.scrollHeight; for (const p of parts) { const r = p.el.getBoundingClientRect(); p.top = r.top + scrollY; p.height = r.height; p.size?.(p); } };
 const lenis = still ? null : new Lenis({ lerp: 0.11, anchors: { offset: 0 } });
 let last = 0;
 const frame = (now) => {
@@ -22,7 +22,7 @@ const frame = (now) => {
   lenis?.raf(now);
   const y = scrollY, dt = Math.min(50, now - last) / 1000; last = now;
   root.classList.toggle("past", y > vh * 0.42);
-  root.classList.toggle("last", y > root.scrollHeight - vh * 1.45);
+  root.classList.toggle("last", y > tall - vh * 1.45);
   for (const p of parts) if (p.top < y + vh * 1.05 && p.top + p.height > y - vh * 0.05) p.run(y - p.top, dt, now / 1000, p);
 };
 const fit = (canvas, most = 1.5) => {
@@ -300,11 +300,11 @@ if (stones) new IntersectionObserver(async ([e], io) => {
   if (!e.isIntersecting) return; io.disconnect();
   try {
     const { start } = await import("./stones.js");
-    const s = start(stones, data.stones, { still, light: () => root.classList.contains("light") });
+    const s = await start(stones, data.stones, { still, light: () => root.classList.contains("light") });
     const p = part($(".end"), { size: () => s.size(), run: (y, dt, now) => s.draw(now, clamp((y + vh) / (vh * 2)), mouse) });
     measure(); stones.classList.add("on"); void p;
   } catch (err) { console.warn("The floating logos could not start", err); }
-}, { rootMargin: "120% 0px" }).observe(stones);
+}, { rootMargin: "250% 0px" }).observe(stones);
 const mouse = { x: 0, y: 0 };
 if (stones) addEventListener("pointermove", (e) => { mouse.x = e.clientX / vw - 0.5; mouse.y = e.clientY / vh - 0.5; }, { passive: true });
 

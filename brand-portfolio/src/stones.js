@@ -16,7 +16,7 @@ const grain = () => {
 const SHORT = "M0 0C-19.43 -12.48 -19.43 -32.24 0 -52C19.43 -32.24 19.43 -12.48 0 0Z", LONG = "M0 0C-24.79 -18.72 -24.79 -48.36 0 -78C24.79 -48.36 24.79 -18.72 0 0Z";
 const ring = "M-100 0a100 100 0 1 0 200 0a100 100 0 1 0 -200 0ZM-84 0a84 84 0 1 1 168 0a84 84 0 1 1 -168 0Z";
 
-export const start = (canvas, logos, { still, light }) => {
+export const start = async (canvas, logos, { still, light }) => {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   const scene = new Scene(), camera = new PerspectiveCamera(28, 1, 1, 100); camera.position.z = 20;
@@ -28,7 +28,7 @@ export const start = (canvas, logos, { still, light }) => {
   const make = (paths, turned = []) => {
     const g = new Group();
     for (const [d, turn] of [...paths.map((d) => [d, null]), ...turned]) for (const p of loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd"${turn === null ? "" : ` transform="translate(0 16) rotate(${turn})"`} d="${d}"/></svg>`).paths)
-      g.add(new Mesh(new ExtrudeGeometry(SVGLoader.createShapes(p), { depth: 34, bevelEnabled: true, bevelThickness: 7, bevelSize: 5, bevelOffset: -4, bevelSegments: 4, curveSegments: 28 }), stone));
+      g.add(new Mesh(new ExtrudeGeometry(p.toShapes(), { depth: 34, bevelEnabled: true, bevelThickness: 7, bevelSize: 5, bevelOffset: -4, bevelSegments: 4, curveSegments: 28 }), stone));
     const box = new Box3().setFromObject(g), mid = box.getCenter(new Vector3()), size = box.getSize(new Vector3());
     g.children.forEach((m) => m.position.sub(mid)); g.scale.set(1, -1, 1).multiplyScalar(1 / Math.max(size.x, size.y));
     const outer = new Group(); outer.add(g); scene.add(outer); return outer;
@@ -36,7 +36,11 @@ export const start = (canvas, logos, { still, light }) => {
   // x, y as shares of the view, then size and resting angles
   const wide = [[-0.33, 0.2, 2.3, 0.35, -0.5], [0.33, 0.24, 2.0, 0.3, 0.55], [-0.37, -0.22, 2.7, -0.25, 0.5], [0.36, -0.2, 2.7, -0.3, -0.45], [0, -0.37, 1.7, -0.5, 0.35]];
   const tall = [[-0.28, 0.33, 1.7, 0.35, -0.5], [0.28, 0.36, 1.5, 0.3, 0.55], [-0.27, -0.36, 1.7, -0.25, 0.5], [0.29, -0.34, 1.6, -0.3, -0.45], [0, -0.46, 1.2, -0.5, 0.35]];
-  const all = [make([ring], [[SHORT, 310.5], [LONG, 46.5]]), make(logos.ahem), make(logos["still-good"]), make([...logos["mag-6"], pip]), make(logos.samesy)];
+  // Cutting a logo takes a moment, so each gets its own turn and scrolling carries on in between.
+  const rest = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 250 }) : setTimeout(r, 40)));
+  const all = [];
+  for (const cut of [() => make([ring], [[SHORT, 310.5], [LONG, 46.5]]), () => make(logos.ahem), () => make(logos["still-good"]), () => make([...logos["mag-6"], pip]), () => make(logos.samesy)]) { await rest(); all.push(cut()); }
+  await rest(); renderer.initTexture(map); await renderer.compileAsync(scene, camera);
   let H = 1, W = 1, spots = wide, px = 0, py = 0;
   return {
     size() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); H = 2 * 20 * Math.tan((14 * Math.PI) / 180); W = H * camera.aspect; spots = w < h ? tall : wide; },
