@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BUDGETS } from "@/lib/site";
 
 const DEFAULT_PROJECT_TYPES = ["Brand & logo", "Posters & social", "App or website design", "T-shirts & merch", "Video editing", "Motion graphics", "Photography", "Something else"];
-
-const BUDGETS = ["Not sure yet", "Under $500", "$500–1,500", "$1,500–5,000", "$5,000+"];
 
 const fieldClass =
   "w-full bg-transparent border-b border-line focus:border-fg outline-none py-3 text-fg text-lg placeholder:text-mute/60 transition-colors";

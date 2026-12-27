@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { BUDGETS } from "@/lib/site";
 
 const STEPS = [
   { key: "type", ask: "What can I help you with?", options: ["Brand & logo", "Posters & social", "App or website design", "T-shirts & merch", "Video editing", "Motion graphics", "Photography", "Something else"] },
-  { key: "budget", ask: "Do you have a budget in mind?", options: ["Not sure yet", "Under $500", "$500–1,500", "$1,500–5,000", "$5,000+"] },
+  { key: "budget", ask: "Do you have a budget in mind?", options: BUDGETS },
   { key: "when", ask: "When do you need it?", options: ["As soon as possible", "In 2 to 4 weeks", "In 1 to 3 months", "I’m flexible"] },
 ];
 const field = "w-full rounded-2xl bg-bg px-5 py-4 text-base outline-none placeholder:text-mute focus:ring-2 focus:ring-fg/40";

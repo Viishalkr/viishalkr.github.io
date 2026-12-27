@@ -44,3 +44,7 @@ export const PORTFOLIOS = [
   ["UI/UX design", UIUX_URL, "Apps and websites"],
   ["Merch design", MERCH_URL, "Tees, hoodies and jackets"],
 ];
+
+// Budget choices in the home and contact forms, set around usual US freelance
+// project rates: a poster or short edit, a logo or video, then larger work.
+export const BUDGETS = ["Not sure yet", "Under $100", "$100–300", "$300–800", "$800+"];
