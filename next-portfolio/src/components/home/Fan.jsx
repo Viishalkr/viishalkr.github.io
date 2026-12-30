@@ -3,28 +3,38 @@
 import { useEffect, useRef } from "react";
 import { posterUrl } from "../../lib/media";
 import { prefersReducedMotion } from "../../lib/motion";
+import { sweep } from "../../lib/sideways";
 
 // A slow revolving door of work behind the five ways in.
 export default function Fan({ pictures, portfolios }) {
   const root = useRef(null), door = useRef(null);
   useEffect(() => {
     const el = root.current, still = prefersReducedMotion();
-    let raf = 0, turn = 0, last = 0;
+    let raf = 0, turn = 0, last = 0, speed = 0, held = false;
     const put = () => { if (door.current) door.current.style.transform = `rotateY(${turn + window.scrollY * 0.045}deg)`; };
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
-      turn += Math.min(50, now - last) * 0.005;
+      const ms = Math.min(50, now - last);
+      if (!held) { turn += ms * 0.005 + speed * ms; speed *= 0.997 ** ms; }
       last = now;
       put();
     };
     put();
-    if (still) return;
+    // Swiped, dragged or pushed sideways, the door turns with the hand.
+    let at = 0;
+    const unpull = sweep(el, (dx, how) => {
+      const now = performance.now(), d = dx * 0.14;
+      turn += d;
+      if (how === "drag") { held = true; speed += (d / Math.max(8, now - at) - speed) * 0.4; at = now; }
+      if (still) put();
+    }, () => { held = false; if (performance.now() - at > 90) speed = 0; });
+    if (still) return unpull;
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
       if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); }
     });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { unpull(); io.disconnect(); cancelAnimationFrame(raf); };
   }, []);
   return (
     <section ref={root} aria-labelledby="ways" className="relative flex min-h-[100svh] items-center justify-center overflow-clip px-5 py-32 text-center">

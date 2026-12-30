@@ -8,6 +8,7 @@ import Showreel from "./Showreel";
 import { startWall } from "./wall";
 import { filmUrl, posterUrl } from "../../lib/media";
 import { prefersReducedMotion } from "../../lib/motion";
+import { page, sideways } from "../../lib/sideways";
 
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const ease = (t) => 1 - (1 - t) ** 3;
@@ -90,7 +91,9 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
     if (reel.requestVideoFrameCallback) frame = reel.requestVideoFrameCallback(name);
     else reel.addEventListener("timeupdate", name);
     const unname = () => { reel.cancelVideoFrameCallback?.(frame); reel.removeEventListener("timeupdate", name); };
-    if (!wall) return () => { unname(); window.removeEventListener("scroll", onScroll); };
+    // Over the film, left and right move it on like up and down do.
+    const unpull = calm ? () => {} : sideways(feature.current, { section: el, lenis: () => page.lenis });
+    if (!wall) return () => { unpull(); unname(); window.removeEventListener("scroll", onScroll); };
 
     const cursor = (e, text) => {
       const b = box.getBoundingClientRect(), r = ring.current;
@@ -98,16 +101,16 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
       r.firstChild.textContent = text;
       r.classList.toggle("on", e.pointerType === "mouse" && text !== "");
     };
-    let sideways = false;
+    let across = false;
     const down = (e) => {
       if (e.button || e.target.closest("a,button")) return;
-      sideways = e.pointerType !== "mouse";
+      across = e.pointerType !== "mouse";
       wall.grab(e);
-      if (!sideways) box.setPointerCapture(e.pointerId);
+      if (!across) box.setPointerCapture(e.pointerId);
     };
     const move = (e) => {
       const over = e.target.closest?.("a,button");
-      const f = wall.drag(e, sideways);
+      const f = wall.drag(e, across);
       cursor(e, over ? "" : f ? "Open" : "Drag");
     };
     const up = (e) => {
@@ -119,6 +122,14 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
     };
     const cancel = () => wall.drop();
     const out = () => { wall.leave(); ring.current?.classList.remove("on"); };
+    // A sideways trackpad swipe slides the wall, the same as dragging it.
+    const wheel = (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      e.lenisStopPropagation = true;
+      wall.slide(-e.deltaX * (e.deltaMode ? 30 : 1));
+    };
+    box.addEventListener("wheel", wheel, { passive: false });
     box.addEventListener("pointerdown", down);
     box.addEventListener("pointermove", move);
     box.addEventListener("pointerup", up);
@@ -126,12 +137,14 @@ export default function Opening({ cards, portfolios, numbers, credits }) {
     box.addEventListener("pointerleave", out);
     return () => {
       cancelAnimationFrame(raf);
+      unpull();
       unname();
       wall.end();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onSize);
       window.removeEventListener("mode", onMode);
       document.removeEventListener("visibilitychange", onHide);
+      box.removeEventListener("wheel", wheel);
       box.removeEventListener("pointerdown", down);
       box.removeEventListener("pointermove", move);
       box.removeEventListener("pointerup", up);

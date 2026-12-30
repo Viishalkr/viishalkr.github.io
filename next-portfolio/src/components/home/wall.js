@@ -333,6 +333,7 @@ export function startWall({ canvas, cards, url, phone, calm, onMove }) {
       return null;
     },
     drop() { const was = held && moved < 8; held = null; if (!was) { aim.x += vel.x * 9; aim.y += vel.y * 9; } return was; },
+    slide(dx) { aim.x += dx * 1.25; idle = 0; wake(); },
     leave() { hover = null; },
     scroll(y, hidden) { scroll = y; covered = hidden; },
     run(on) {

@@ -6,6 +6,7 @@ import SanityImage from "../SanityImage";
 import LazyVideo from "../LazyVideo";
 import { posterUrl } from "../../lib/media";
 import { prefersReducedMotion } from "../../lib/motion";
+import { page, sideways } from "../../lib/sideways";
 
 // How many pixels the rows travel for each pixel scrolled.
 const PACE = 1.9;
@@ -77,9 +78,12 @@ export default function Work({ cards, kinds }) {
     const ro = new ResizeObserver(measure);
     ro.observe(track.parentElement);
     window.addEventListener("scroll", onScroll, { passive: true });
+    // Dragged or swiped sideways, the rows stay under the hand.
+    const unpull = sideways(track.parentElement, { section: el, lenis: () => page.lenis, pace: () => 1 / PACE, swipe: () => 1 / PACE, on: () => travel > 0 });
     track.addEventListener("focusin", onFocus);
     return () => {
       ro.disconnect();
+      unpull();
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       track.removeEventListener("focusin", onFocus);

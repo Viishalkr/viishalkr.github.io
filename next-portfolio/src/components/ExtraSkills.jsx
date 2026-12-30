@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SanityImage from "./SanityImage";
+import Strip from "./Strip";
 
 // Photography sits here as an extra skill, below the main design and video work.
 export default function ExtraSkills({ photos = [] }) {
@@ -19,7 +20,7 @@ export default function ExtraSkills({ photos = [] }) {
       </div>
 
       {/* Horizontal strip; scrolls sideways on its own */}
-      <div className="flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-5 md:scroll-px-10 px-5 md:px-10 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <Strip className="flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-5 md:scroll-px-10 px-5 md:px-10 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {photos.map((item, i) => (
           <Link
             key={item._id}
@@ -46,7 +47,7 @@ export default function ExtraSkills({ photos = [] }) {
             </p>
           </Link>
         ))}
-      </div>
+      </Strip>
     </section>
   );
 }

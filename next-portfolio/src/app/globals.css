@@ -178,3 +178,7 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .panel-in, .step-in { animation: none; }
 }
+
+/* sections that can also be moved left and right */
+.strip { cursor: grab; } .strip.pulled * { cursor: grabbing; user-select: none; }
+.sideways { touch-action: pan-y pinch-zoom; } .sideways:not(a) { cursor: grab; } .sideways.pulled, .sideways.pulled * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
