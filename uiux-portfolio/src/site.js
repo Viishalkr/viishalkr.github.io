@@ -1,8 +1,9 @@
 import Lenis from "lenis";
+import { sideways, sweep } from "./sideways.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // A mouse wheel moves the page in jumps: glide between them instead.
-if (!still) new Lenis({ lerp: 0.085, autoRaf: true, prevent: (el) => el.nodeName === "DIALOG" });
+const lenis = still ? null : new Lenis({ lerp: 0.085, autoRaf: true, prevent: (el) => el.nodeName === "DIALOG" });
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -83,6 +84,8 @@ if (film) {
   document.fonts.ready.then(measure);
   start = performance.now();
   whileSeen(film, draw);
+  // the cards also move on when dragged or swiped left and right
+  if (!still) sideways(stage, { section: film, lenis: () => lenis, pace: () => (small ? 2.4 : 1.2) });
 }
 
 // --- project banner -------------------------------------------------------------
@@ -97,9 +100,15 @@ if (feature) {
   };
   picks.forEach((b, i) => b.addEventListener("click", () => go(i)));
   $$("[data-by]", feature).forEach((b) => b.addEventListener("click", () => go(now + +b.dataset.by)));
-  let x0 = null;
-  feature.addEventListener("pointerdown", (e) => { x0 = e.pointerType === "touch" ? e.clientX : null; });
-  feature.addEventListener("touchend", (e) => { const d = x0 === null ? 0 : e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) go(now - Math.sign(d)); x0 = null; }, { passive: true });
+  // one swipe, drag or trackpad push, one project
+  let far = 0, wait = 0, rest = 0;
+  sweep($(".slides", feature), (dx, how) => {
+    if (how === "drag") { far += dx; return; }
+    const t = performance.now(), fresh = t - rest > 160; rest = t;
+    if (fresh) { far = 0; wait = 0; }
+    far += dx;
+    if (!wait && Math.abs(far) > 40) { wait = 1; go(now - Math.sign(far)); far = 0; }
+  }, () => { if (Math.abs(far) > 40) go(now - Math.sign(far)); far = 0; });
 }
 
 // --- two waves made of every screen ------------------------------------------------
@@ -113,13 +122,16 @@ if (waves) {
     // only a new width: a phone's address bar hiding is a resize too
     let was = innerWidth;
     addEventListener("resize", () => { if (innerWidth === was) return; was = innerWidth; size(); paint(performance.now()); });
-    return { el, g, k };
+    const o = { el, g, k, off: 0 };
+    // each row can be pushed along by hand
+    sweep(el, (dx) => { o.off -= dx * (k ? -1 : 1); if (still) paint(performance.now()); });
+    return o;
   });
   const paint = (now) => {
     if (!sheet.complete || !sheet.naturalWidth) return;
     const t = still ? 0 : now / 1000;
-    for (const { el, g, k } of rows) {
-      const W = el.clientWidth, H = el.clientHeight, s = W > 760 ? 76 : 54, step = s * 1.22, dir = k ? -1 : 1, shift = t * 26, half = count / 2;
+    for (const { el, g, k, off } of rows) {
+      const W = el.clientWidth, H = el.clientHeight, s = W > 760 ? 76 : 54, step = s * 1.22, dir = k ? -1 : 1, shift = t * 26 + off, half = count / 2;
       g.clearRect(0, 0, W, H);
       const first = Math.floor(shift / step);
       for (let j = -1; j <= W / step + 1; j++) {
@@ -193,6 +205,13 @@ if (view) {
   $$("[data-by]", view).forEach((b) => b.addEventListener("click", () => show(at + +b.dataset.by)));
   $(".shut", view).addEventListener("click", () => view.close());
   frame.addEventListener("click", (e) => { if (e.target === frame) view.close(); });
+  let x0 = null, y0 = 0;
+  frame.addEventListener("touchstart", (e) => { x0 = e.touches.length > 1 ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  frame.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const d = e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(d) > 50 && Math.abs(d) > Math.abs(v)) show(at + (d < 0 ? 1 : -1));
+  }, { passive: true });
   view.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(at + 1); if (e.key === "ArrowLeft") show(at - 1); });
 }
 

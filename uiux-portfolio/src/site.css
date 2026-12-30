@@ -312,3 +312,6 @@ html{scroll-behavior:auto}
 .run p{animation:none}
 *{transition-duration:.01s!important;transition-delay:0s!important}
 }
+
+/* sections that can also be moved left and right */
+.sideways { touch-action: pan-y pinch-zoom; } .sideways:not(a) { cursor: grab; } .sideways.pulled, .sideways.pulled * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
