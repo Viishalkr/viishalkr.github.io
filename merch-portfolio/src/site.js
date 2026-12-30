@@ -1,5 +1,6 @@
 import Lenis from "lenis";
 import { globe } from "./globe.js";
+import { sideways } from "./sideways.js";
 
 const root = document.documentElement, $ = (q, o = document) => o.querySelector(q), $$ = (q, o = document) => [...o.querySelectorAll(q)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 761px)");
@@ -62,6 +63,7 @@ if (hero) {
     }, { passive: true });
     hero.addEventListener("pointerleave", () => { mouse = null; hero.classList.remove("over"); });
     hero.addEventListener("pointerdown", (e) => { if (e.button) return; held = { x: e.clientX, y: e.clientY, t: e.timeStamp }; moved = 0; g.grab(true); });
+    hero.addEventListener("wheel", (e) => { if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); e.lenisStopPropagation = true; g.push(-e.deltaX, 0, 16); }, { passive: false });
     const drop = () => { held = null; hero.classList.remove("held"); g.grab(false); };
     addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
     hero.addEventListener("click", (e) => { if (moved > 8) return; const n = g.hit(e.clientX, e.clientY + scrollY); if (n >= 0) location.href = tiles[n][0]; });
@@ -109,6 +111,14 @@ if (near && !still) {
   near.classList.add("curve");
   const arc = $(".arc", near), step = () => (wide.matches ? 15 : 17), last = $$("a", arc).length - 1;
   part(near, { run: (y, dt, now, p) => { const s = span(y / (p.height - vh), -0.55, 1.06), n = 0.4 + s * (last - 0.8); arc.style.transform = `rotateY(${(n * step()).toFixed(3)}deg)`; } });
+}
+
+// --- the pinned scenes also move when swiped, dragged or pushed left and right ---
+if (!still) for (const s of $$(".run, .inks, .near.curve")) {
+  const pin = $(".pin", s), arc = $(".arc", s), o = { section: s, lenis: () => lenis, on: () => getComputedStyle(pin).position === "sticky" };
+  // on the curved wall a picture stays under the finger
+  if (arc) o.pace = o.swipe = () => ((s.offsetHeight - vh) * 1.61) / (($$("a", arc).length - 1.8) * arc.offsetWidth * 1.03);
+  sideways(pin, o);
 }
 
 // --- project page: the design is printed onto the blank garment ---

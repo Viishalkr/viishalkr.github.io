@@ -135,3 +135,6 @@ figure button { display: block; width: 100%; padding: 0; cursor: zoom-in; } figu
 }
 @media (max-height: 500px) and (min-width: 761px) { .inks .say { font-size: 34px; } .open { grid-template-columns: 1fr 44vw; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
+
+/* sections that can also be moved left and right */
+.sideways { touch-action: pan-y pinch-zoom; } .sideways:not(a) { cursor: grab; } .sideways.pulled, .sideways.pulled * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
