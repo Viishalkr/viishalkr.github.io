@@ -198,3 +198,6 @@ kbd { font: 500 13px Sans; width: 28px; height: 28px; border-radius: 7px; displa
 @media (max-width: 760px), (max-height: 500px) { .find input { height: 48px; } }
 @media (max-height: 500px) { .past .corner { opacity: 0; visibility: hidden; } .quote { display: none; } .field .say { font-size: 30px; } }
 @media (max-width: 1000px) { .find kbd { display: none; } }
+
+/* sections that can also be moved left and right */
+.sideways { touch-action: pan-y pinch-zoom; } .sideways:not(a) { cursor: grab; } .sideways.pulled, .sideways.pulled * { cursor: grabbing; user-select: none; -webkit-user-select: none; }

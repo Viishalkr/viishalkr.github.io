@@ -1,4 +1,5 @@
 import Lenis from "lenis";
+import { sideways } from "./sideways.js";
 
 const root = document.documentElement, $ = (q, o = document) => o.querySelector(q), $$ = (q, o = document) => [...o.querySelectorAll(q)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,6 +26,8 @@ const frame = (now) => {
   root.classList.toggle("last", y > tall - vh * 1.45);
   for (const p of parts) if (p.top < y + vh * 1.05 && p.top + p.height > y - vh * 0.05) p.run(y - p.top, dt, now / 1000, p);
 };
+// Pinned scenes also move when swiped, dragged or pushed left and right.
+if (!still) for (const s of $$(".hero, .field")) { const pin = $(".pin", s); if (pin) sideways(pin, { section: s, lenis: () => lenis }); }
 const fit = (canvas, most = 1.5) => {
   const d = Math.min(devicePixelRatio, most), w = canvas.clientWidth, h = canvas.clientHeight;
   canvas.width = w * d; canvas.height = h * d;
@@ -281,7 +284,7 @@ if (world) {
   addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
   wave.addEventListener("click", (e) => { if (moved > 8) e.preventDefault(); }, true);
   wave.addEventListener("dragstart", (e) => e.preventDefault());
-  wave.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { pos -= e.deltaX; e.preventDefault(); } }, { passive: false });
+  wave.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { pos -= e.deltaX; e.preventDefault(); e.lenisStopPropagation = true; } }, { passive: false });
   cards.forEach((c, i) => c.addEventListener("focus", () => { if (c.matches(":focus-visible")) { pos = -i * cw * 1.32; speed = 0; wave.scrollLeft = 0; world.scrollLeft = 0; } }));
 }
 
