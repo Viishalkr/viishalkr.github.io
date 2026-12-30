@@ -1,5 +1,6 @@
 import Lenis from "lenis";
 import { startFilm } from "./film.js";
+import { sideways } from "./sideways.js";
 
 const links = [...document.querySelectorAll(".piece")];
 const data = JSON.parse(document.getElementById("data").textContent);
@@ -11,7 +12,9 @@ for (const d of data) linkOf.get(d.id).querySelector("img").style.background = `
 const phone = matchMedia("(max-width: 760px)");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 // A mouse wheel moves the page in jumps: glide between them instead.
-if (!calm.matches) new Lenis({ lerp: 0.085, autoRaf: true, prevent: (el) => el.nodeName === "DIALOG" });
+const lenis = calm.matches ? null : new Lenis({ lerp: 0.085, autoRaf: true, prevent: (el) => el.nodeName === "DIALOG" });
+// The ribbon also moves left and right, by finger, mouse or trackpad.
+if (lenis) sideways(document.querySelector("#film .pin"), { section: $("film"), lenis: () => lenis, pace: () => (phone.matches ? 2.6 : 1.4) });
 const src = (d, w) => `img/${d.id}-${w}.webp`;
 
 // --- rows: every row full, heights as close as possible to the target --------
@@ -165,6 +168,14 @@ const close = () => {
 $("v-prev").addEventListener("click", () => step(-1));
 $("v-next").addEventListener("click", () => step(1));
 $("v-close").addEventListener("click", close);
+// Swipe the picture for the next one, unless it is zoomed in.
+let x0 = null, y0 = 0;
+art.addEventListener("touchstart", (e) => { x0 = e.touches.length > 1 || art.classList.contains("in") ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+art.addEventListener("touchend", (e) => {
+  if (x0 === null) return;
+  const d = e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; x0 = null;
+  if (Math.abs(d) > 50 && Math.abs(d) > Math.abs(v)) step(d < 0 ? 1 : -1);
+}, { passive: true });
 viewer.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
 viewer.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") step(1);

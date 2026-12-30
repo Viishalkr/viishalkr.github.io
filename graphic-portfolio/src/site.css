@@ -210,3 +210,6 @@ html:has(dialog[open]) { overflow: hidden; }
   *, ::before, ::after { transition: none !important; animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* sections that can also be moved left and right */
+.sideways { touch-action: pan-y pinch-zoom; } .sideways:not(a) { cursor: grab; } .sideways.pulled, .sideways.pulled * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
