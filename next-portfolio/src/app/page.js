@@ -9,7 +9,7 @@ import Wall from "../components/home/Wall";
 import { sanityFetch } from "../sanity/lib/fetch";
 import { SETTINGS_QUERY, TESTIMONIALS_QUERY } from "../sanity/lib/queries";
 import { getProject, getProjects, isPhotography } from "../lib/projects";
-import { PORTFOLIOS, resolveSettings } from "../lib/site";
+import { BEHANCE_URL, PORTFOLIOS, resolveSettings } from "../lib/site";
 import { LOCAL_TESTIMONIALS } from "../content/testimonials";
 import { CARDS, CLIENTS, CREDITS, FAN, KINDS, NUMBERS, WALL, WHOLE, WIDE } from "../content/home";
 
@@ -26,7 +26,7 @@ async function safeFetch(query, fallback) {
 const SOCIALS = [
   ...PORTFOLIOS,
   ["Instagram", "https://www.instagram.com/viishal.kr"],
-  ["Behance", "https://www.behance.net/vishalkumar240"],
+  ["Behance", BEHANCE_URL],
   ["LinkedIn", "https://www.linkedin.com/in/vishal-kumar-3a81271a1"],
   ["GitHub", "https://github.com/Viishalkr"],
 ];

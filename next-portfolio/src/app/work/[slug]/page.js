@@ -3,6 +3,7 @@ import SiteHeader from "../../../components/SiteHeader";
 import SanityImage from "../../../components/SanityImage";
 import CaseVideo from "../../../components/CaseVideo";
 import { posterUrl } from "../../../lib/media";
+import { BEHANCE_URL } from "../../../lib/site";
 import { notFound } from "next/navigation";
 import { getProject, getProjectSlugs } from "../../../lib/projects";
 
@@ -219,7 +220,10 @@ export default async function CaseStudy({ params }) {
       <div className="px-5 md:px-10 pb-6">
         <div className="border-t border-fg/10 pt-5 flex flex-col md:flex-row justify-between gap-4 text-sm">
           <p className="text-mute">Have a project in mind?</p>
-          <Link href="/contact" className="-my-3 py-3 hover:text-mute transition-colors">Start a conversation →</Link>
+          <div className="-my-3 flex flex-wrap gap-x-8">
+            <a href={BEHANCE_URL} target="_blank" rel="noreferrer" className="py-3 text-mute transition-colors hover:text-fg">More on Behance ↗</a>
+            <Link href="/contact" className="py-3 hover:text-mute transition-colors">Start a conversation →</Link>
+          </div>
         </div>
       </div>
     </article>

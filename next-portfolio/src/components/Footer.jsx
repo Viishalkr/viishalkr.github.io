@@ -1,11 +1,11 @@
 "use client";
 
-import { PORTFOLIOS } from "../lib/site";
+import { BEHANCE_URL, PORTFOLIOS } from "../lib/site";
 
 const SOCIALS = [
   ...PORTFOLIOS.map(([label, href]) => ({ label, href })),
   { label: "Instagram", href: "https://www.instagram.com/viishal.kr" },
-  { label: "Behance", href: "https://www.behance.net/vishalkumar240" },
+  { label: "Behance", href: BEHANCE_URL },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/vishal-kumar-3a81271a1" },
   { label: "GitHub", href: "https://github.com/Viishalkr" },
 ];

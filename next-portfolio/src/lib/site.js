@@ -10,6 +10,8 @@ export const BRAND_URL = "https://vishalkrbrand.vercel.app";
 export const UIUX_URL = "https://vishalkruiux.vercel.app";
 export const MERCH_URL = "https://vishalkrmerch.vercel.app";
 
+export const BEHANCE_URL = "https://www.behance.net/vishalkumar240";
+
 export const SITE_NAME = "Vishal Kumar";
 export const SITE_TITLE = "Vishal Kumar, designer and video editor";
 export const SITE_DESCRIPTION =
